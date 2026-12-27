@@ -205,7 +205,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .rmap .hit{fill:none;stroke:transparent;stroke-width:22;cursor:pointer;pointer-events:stroke}
 .rmap .apdot{cursor:pointer}
 .rmap .apdot .d1{fill:var(--ink);transition:r .2s}
-.rmap .apdot .d2{fill:var(--map-bg)}
+.rmap .apdot .d2{fill:#fff}
 .rmap .apdot.on .d1{fill:var(--accent)}
 .rmap.anim .apdot,.rmap.play .apdot{animation:pop .4s ease both}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -624,6 +624,141 @@ tr.endmark td{border-top:2px dashed var(--muted)}
 .paper .pageend,.paper>.muted,.paper>.small{display:none}
 
 .wrap>h1.lt:first-child{margin-top:0}
+
+/* Karte */
+:root{--m-sea:#c5dcec;--m-land:#eef0e8;--m-urban:#d9d6cd;--m-road:#fff;--m-border:#8d8a94;--m-txt:#4b4a50;--m-halo:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--m-sea:#16293a;--m-land:#24272a;--m-urban:#34373b;--m-road:#474b50;--m-border:#8a8792;--m-txt:#b9bac2;--m-halo:rgba(20,22,25,.85)}}
+:root[data-theme="dark"]{--m-sea:#16293a;--m-land:#24272a;--m-urban:#34373b;--m-road:#474b50;--m-border:#8a8792;--m-txt:#b9bac2;--m-halo:rgba(20,22,25,.85)}
+.map,.rmapwrap{background:var(--surface)}
+.map svg,.rmap{background:var(--m-sea)}
+.bm{pointer-events:none}.bm *{vector-effect:non-scaling-stroke}
+.bm .land{fill:var(--m-land)}.bm .lake{fill:var(--m-sea)}.bm .urban{fill:var(--m-urban)}
+.bm .river{fill:none;stroke:var(--m-sea);stroke-width:1.6;stroke-linejoin:round}.bm .road{fill:none;stroke:var(--m-road);stroke-width:1.3;stroke-linejoin:round}
+.bm .border{fill:none;stroke:var(--m-border);stroke-width:1.1;stroke-dasharray:5 3}
+.bm .rel{mix-blend-mode:soft-light}
+.map .mapfoot{align-items:center;padding-block:4px}.map .mapfoot .link{font-size:14px}
+.mapbar .round{width:40px;height:40px;background:var(--surface-2)}
+.bm text{fill:var(--m-txt);font:600 19px var(--sans);paint-order:stroke;stroke:var(--m-halo);stroke-width:5px;stroke-linejoin:round}
+.maptxt{stroke:var(--m-halo);stroke-width:7px;font-size:24px}
+.rmap .rt.case{stroke:var(--m-halo)}
+.mapwrap{position:relative}
+.mapfoot{padding-top:12px}.mapbar{padding-top:12px}
+.mapbar .btn.sm:not(.primary){background:var(--surface-2)}
+.mapfull{position:fixed;inset:0;z-index:40;background:var(--m-sea)}
+.mapfull .lf{position:absolute;inset:0;background:var(--m-sea);font-family:var(--sans)}
+.mapfull .mtop{position:absolute;z-index:1100;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.mapfull .mtop>*{pointer-events:auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.mapfull .vclose{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:18px;margin-left:auto}
+.mapfull .seg{background:var(--surface)}.mapfull .seg button{padding:4px 14px}.mapfull .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mapfull .leaflet-relief-pane img{mix-blend-mode:soft-light}.mapfull .leaflet-relief-pane{mix-blend-mode:soft-light}
+.mapfull .leaflet-tile-pane.inv{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
+.mapfull .cl{width:auto!important;height:auto!important;white-space:nowrap;font:600 12px var(--sans);color:var(--m-txt);text-shadow:0 0 3px var(--m-halo),0 0 3px var(--m-halo),0 0 3px var(--m-halo);transform-origin:0 0;pointer-events:none}
+.mapfull .al{background:var(--surface);color:var(--ink);border:0;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.25);font:600 13px var(--mono);padding:3px 7px}.mapfull .al::before{display:none}
+.mapfull .leaflet-popup-content-wrapper,.mapfull .leaflet-popup-tip{background:var(--surface);color:var(--ink);border-radius:16px}
+.mapfull .leaflet-popup-content{margin:14px 16px;font:15px/1.4 var(--sans)}.mapfull .leaflet-popup-content .btn{margin-top:10px}
+.mapfull .leaflet-popup-close-button{display:none}
+.mapfull .leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--muted);font:11px var(--sans);padding:3px 8px;margin-bottom:env(safe-area-inset-bottom,0px)}.mapfull .leaflet-control-attribution a{color:inherit}
+/* ===== v22: ein Stil fuer alles =====
+   Karte = Radius 20, Flaeche surface. Eingabe = Radius 14, Flaeche surface-2. Schwarz/Weiss = Hauptaktion und Auswahl.
+   Akzent = Links und Schalter. Seitenkopf = Titel, Unterzeile, Aktion rechts. */
+:root{--r:20px;--ri:14px}
+.wrap{gap:26px}
+h2{font-size:18px}
+.card,.rows,.group,.toggle,.ldcard,.acc,.stat,.allcard,.bookpick,.pageend,.focus,.alert,.brief,.sample,.warnbox,.map,.rmapwrap,.sflist,.mappop,.opt,.pbig,.bklist,.card.srh,.info,.fmtpick{border-radius:var(--r)}
+input,select,textarea,.datebtn,.tfield,.result,.hint,.dashed,.counter div,.mini4 div,.dt{border-radius:var(--ri)}
+.link{color:var(--accent);text-decoration:none}
+.backlink{color:var(--accent)}
+.toggle[aria-pressed="true"] .sw,.swr[aria-pressed="true"] .sw{background:var(--accent)}
+.subseg button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.phead>div:first-child{min-width:0}
+.phead .lt{overflow-wrap:anywhere}
+.phead .psub{margin-top:6px;color:var(--muted);font-size:15px}
+.phead .pact{display:flex;gap:8px;flex:none;align-items:center}
+.round .cover.tiny{width:20px}
+.round.on{background:var(--ink)}.round.on svg{stroke:var(--bg)}
+.round svg[data-f]{fill:var(--ink);stroke:none}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero .big{margin:6px 0 0}
+.hero .months{height:92px;gap:5px;margin-top:18px}
+.hero .months i{border-radius:6px}
+.hero .months span{font-size:12px}
+.hero .months .now span{color:var(--ink)}
+.months.m12 em{font-size:11px;letter-spacing:-.04em}
+.rows{padding:0 16px}
+.ri{grid-template-columns:36px minmax(0,1fr) auto;gap:14px;min-height:64px;padding:11px 0}
+.ri .dt{background:none;padding:0;text-align:left;border-radius:0}
+.ri .dt b{font-size:21px;letter-spacing:-.04em}
+.ri .dt span{font-size:12px;letter-spacing:0;font-weight:600}
+.ri .meta{gap:6px;margin-top:2px}
+.ri .meta .dot{margin-right:0}
+.ri.same{border-bottom-color:var(--line)}
+.sfind{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:10px}
+.sfind input{background:var(--surface)}
+.sfind .round{width:50px;height:50px;border-radius:var(--ri)}
+.mhead{padding:2px}
+.mhead b{font-size:16px}
+.fsec{gap:14px}
+.fsec>.form,.fsec .stack{gap:14px}
+.fsec .ldcard{background:var(--surface-2);padding:12px}
+.fsec .ldcard .stepper,.fsec .ldcard .seg{background:var(--surface)}
+.fsec .ldcard input{background:var(--surface)}
+.fsec .ldcard .stepper button{background:var(--surface-2)}
+.fsec .toggle{padding:0;background:none;border-radius:0}
+.fsec .suggest{padding:0}
+.fsec .result{padding:12px 14px}
+.stepper button{width:40px;height:40px}
+.topbar .round{background:none;justify-self:end}
+.formpad{padding-bottom:40px}
+.savebar.fb>div{grid-template-columns:auto minmax(0,1fr);gap:16px}
+.savebar.fb .sum{display:flex;flex-direction:column;line-height:1.15;min-width:74px}
+.savebar.fb .sum b{font:600 21px var(--mono);letter-spacing:-.03em}
+.savebar.fb .sum span{font-size:13px;color:var(--muted);font-weight:600}
+.swr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);color:inherit}
+.swr:last-child{border-bottom:0}
+.swr b{display:block;font-weight:600}
+.sheet .rows{background:var(--surface-2)}
+.sheet .sw{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.sheet .pbig,.sheet .pbig:first-child{background:var(--surface-2);color:var(--ink)}
+.sheet .pbig i,.sheet .pbig:first-child i{background:var(--surface)}
+.sigbox{background:#fff;border-radius:var(--ri);padding:6px 12px}
+.sigbox img{display:block;height:84px;max-width:100%;object-fit:contain;object-position:left}
+.sigpad{display:block;width:100%;height:200px;background:#fff;border-radius:var(--ri);touch-action:none;box-shadow:inset 0 0 0 1px var(--line)}
+.maprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.maprow:last-child{border-bottom:0}
+.maprow select{height:44px;font-size:15px}
+.swr[aria-pressed="true"] .sw::after{transform:translateX(20px)}
+.fsec>:empty{display:none}
+.fsec .tfield em{display:none}
+.fsec .tfield input{font-size:20px;padding-left:12px}
+.fsec .clockbtn{width:40px;height:40px;margin-right:5px}
+.debrow{grid-template-columns:30px minmax(0,1fr) auto}
+.debrow>span:empty{display:none}
+.toast{width:max-content;max-width:calc(100vw - 40px);text-align:center;pointer-events:none}
+.chip{height:40px;position:relative}
+.chip.filebtn{display:inline-flex;align-items:center}
+.seg button{min-height:44px}
+.stepper button{width:44px;height:44px}
+.ldtop .stepper b{min-width:22px}.ldtop{gap:6px;grid-template-columns:minmax(0,1fr) auto 40px}.ldtop .x{width:44px;height:50px}
+.fsec .ldcard{padding:12px 10px}
+.mhead{min-height:44px}
+.link{padding:11px 0}.sechead .link{margin-block:-11px}.field .link{margin-top:-6px}
+.btn.sm{height:40px}
+.bullet button{width:44px;height:44px;margin:-10px 0}.bullet{grid-template-columns:24px minmax(0,1fr) 44px}
+.x{width:44px;height:44px}.lic{grid-template-columns:minmax(0,1fr) auto 44px}.lic .x{width:44px;height:44px}
+.subseg button{height:40px;padding:0 15px;border:0;background:var(--surface-2);color:var(--ink);font-size:14px}
+.subseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fsec .ldrow .subseg button{padding:0 12px}
+.tag,.pill{color:color-mix(in srgb,var(--c) 62%,var(--ink))}
+.hint{color:color-mix(in srgb,var(--warn) 75%,var(--ink))}
+.patb{font-size:12px;padding:8px;gap:7px}.patb>span:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.topbar+.wrap{padding-top:8px!important}
+.fsec .sw{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.fsec .ldcard .toggle{min-height:44px}
+.lic{gap:12px}.lic>div:first-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}.licdate{margin-left:4px}
+.tinput{height:44px}.licdate{min-height:44px}
+.debrow i{color:color-mix(in srgb,var(--c) 65%,var(--ink))}
+@media (max-width:375px){.seg button{font-size:14px;padding-inline:4px}.lt{font-size:30px}.stat b{font-size:21px}}
 </style>
 
 <div id="app"></div>
@@ -828,7 +963,7 @@ function sampleData(){
 function fresh(){ return {onboarded:false,sample:false,profile:{name:'',role:'student',lic:'PPL',home:'',medical:{cls:'2',exp:''},licenses:[]},
   settings:{fmt:'hm',theme:'system',tz:'UTC',remind:60},aircraft:[],flights:[],airports:{}}; }
 function migrate(s){
-  s.airports=s.airports||{}; s.settings.remind=s.settings.remind||60;
+  s.airports=s.airports||{}; (s.flights||[]).forEach(f=>{ f.apps=f.apps||{}; }); s.settings.remind=s.settings.remind||60;
   const p=s.profile; if(p.role==='airline') p.role='pro';
   if(!p.medical){ p.medical={cls:p.role==='pro'?'1':'2',exp:(p.docs&&p.docs.medical)||''}; }
   if(!p.licenses){ p.licenses=[]; const d=p.docs||{}; if(d.sep) p.licenses.push({id:'l1',t:'SEP',exp:d.sep,lab:''}); if(d.tr) p.licenses.push({id:'l2',t:'TR',exp:d.tr,lab:''}); if(d.lang) p.licenses.push({id:'l3',t:'LPE',exp:d.lang,lab:''}); }
@@ -840,11 +975,34 @@ function load(){
   try{ const o=localStorage.getItem(OLD); if(o){ const p=JSON.parse(o); if(p.flights&&p.flights.length&&!p.sample) s.prev={aircraft:p.aircraft,flights:p.flights}; } }catch(e){}
   return s;
 }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ toast('Speicher voll. Ein Foto ist evtl. zu groß.'); } }
+/* Fotos liegen in IndexedDB, im localStorage steht nur ein Verweis "idb:...". Ohne IndexedDB bleiben sie im Eintrag. */
+const PH=new Map(); let idbP=null;
+const idb=()=>idbP||(idbP=new Promise((ok,no)=>{ try{ const r=indexedDB.open('logbuch-fotos',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }catch(e){ no(e); } }));
+const isImg=v=>typeof v==='string'&&v.length>1500&&v.startsWith('data:image');
+async function putPhoto(u){ if(!isImg(u)||PH.has(u)) return; try{ const db=await idb(), id='idb:'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  await new Promise((ok,no)=>{ const t=db.transaction('f','readwrite'); t.objectStore('f').put(u,id); t.oncomplete=ok; t.onerror=t.onabort=()=>no(t.error); }); PH.set(u,id); }catch(e){} }
+const ser=o=>JSON.stringify(o,(k,v)=>isImg(v)&&PH.has(v)?PH.get(v):v);
+function eachImg(o,cb){ (o.flights||[]).forEach(f=>{ (f.photos||[]).forEach((p,i)=>cb(p,v=>f.photos[i]=v)); if(f.sig&&f.sig.img) cb(f.sig.img,v=>f.sig.img=v); }); (o.aircraft||[]).forEach(a=>a.photo&&cb(a.photo,v=>a.photo=v)); }
+async function offload(){ const l=[]; eachImg(S,p=>{ if(isImg(p)&&!PH.has(p)) l.push(p); }); if(!l.length) return false; for(const p of l) await putPhoto(p); return l.some(p=>PH.has(p)); }
+let photosReady=Promise.resolve();
+async function resolveRefs(o){ const l=[]; eachImg(o,(p,set)=>{ if(String(p).startsWith('idb:')) l.push([p,set]); }); if(!l.length) return [0,0]; let miss=0;
+  try{ const db=await idb(); for(const [id,set] of l){ const v=await new Promise(ok=>{ const r=db.transaction('f').objectStore('f').get(id); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null); }); if(v){ PH.set(v,id); set(v); } else miss++; } }catch(e){ miss=l.length; } return [l.length-miss,miss]; }
+async function hydrate(){ const [n]=await resolveRefs(S); if(ui.draft){ const init=ui.draftInit===JSON.stringify(ui.draft); const [m]=await resolveRefs({flights:[ui.draft]}); if(init&&ui.draft) ui.draftInit=JSON.stringify(ui.draft); if(m&&ui.view==='form'&&!ui.sheet&&!ui.wheel&&!ui.picker){ syncDraft(); render(false); } }
+  if(n&&!ui.sheet&&!ui.wheel&&!ui.picker&&ui.view!=='form'&&ui.view!=='scan') render(false); if(await offload()) save(); }
+let offT=0;
+function save(){ let ok=true; try{ localStorage.setItem(KEY,ser(S)); }catch(e){ ok=false; }
+  clearTimeout(offT); offT=setTimeout(async()=>{ if(await offload()){ try{ localStorage.setItem(KEY,ser(S)); }catch(e){} } },50); if(!ok) setTimeout(()=>toast('Speicher voll. Bitte sichere dein Logbuch und entferne ein paar Fotos.'),0); return ok; }
+/* Angefangener Flug: ueberlebt Neuladen */
+const DKEY=KEY+'-entwurf'; let drT=0;
+function keepDraft(){ clearTimeout(drT); drT=setTimeout(()=>{ try{ if(ui.view==='form'&&ui.draft){ syncDraft(); if(ui.draftInit!=null&&JSON.stringify(ui.draft)!==ui.draftInit) localStorage.setItem(DKEY,ser(ui.draft)); else localStorage.removeItem(DKEY); } }catch(e){} },400); }
+function dropDraft(){ clearTimeout(drT); try{ localStorage.removeItem(DKEY); }catch(e){} }
+const ownFlights=()=>S.flights.filter(f=>!/^s\d$/.test(f.id));
+function dropSample(){ S.flights=ownFlights(); const used=new Set(S.flights.map(f=>f.reg)); S.aircraft=S.aircraft.filter(a=>used.has(a.reg)||!['D-EKIA','D-EMHS','HB-SGN'].includes(a.reg));
+  [['LSGC','Taxiway Purple nur mit extra Freigabe'],['EDMA','Platzrunde Süd, Höhe beachten']].forEach(([c,x])=>{ const a=S.airports[c]; if(a&&a.items[0]===x) delete S.airports[c]; }); S.sample=false; }
 let S=load();
 addEventListener('resize',()=>{ if(typeof ui!=='undefined'&&S.onboarded&&isLand()!==ui.land&&!ui.sheet&&!ui.wheel&&!ui.picker) render(false); });
-let pX=null; addEventListener('touchstart',e=>{ pX=e.target.closest('.paper')?e.touches[0].clientX:null; },{passive:true});
-addEventListener('touchend',e=>{ if(pX==null) return; const dx=e.changedTouches[0].clientX-pX; pX=null; if(Math.abs(dx)<60) return; const b=document.querySelector(`[data-act=bpage][data-v="${ui.bpage+(dx<0?1:-1)}"]`); if(b&&!b.disabled) b.click(); },{passive:true});
+let pX=null,pL=true,pR=true; addEventListener('touchstart',e=>{ const bx=e.target.closest('.paper .book'); pX=e.target.closest('.paper')?e.touches[0].clientX:null; pL=!bx||bx.scrollLeft<4; pR=!bx||bx.scrollLeft+bx.clientWidth>bx.scrollWidth-4; },{passive:true});
+addEventListener('touchend',e=>{ if(pX==null) return; const dx=e.changedTouches[0].clientX-pX; pX=null; if(Math.abs(dx)<60||(dx<0&&!pR)||(dx>0&&!pL)) return; const b=document.querySelector(`[data-act=bpage][data-v="${ui.bpage+(dx<0?1:-1)}"]`); if(b&&!b.disabled) b.click(); },{passive:true});
 let ui={hist:[],flt:null,fview:'list',sub:'both',bpage:null,scan:null,tab:'home',view:null,id:null,ap:null,from:null,draft:null,askDelete:false,open:null,q:'',filter:'all',lib:'num',book:null,psub:null,sheet:null,picker:null,wheel:null,step:0,lastIcao:null};
 
 /* ================= Helfer ================= */
@@ -859,9 +1017,15 @@ const minToHm=m=>{ m=((m%1440)+1440)%1440; return pad2(Math.floor(m/60))+':'+pad
 // Zeitzone nach ICAO-Praefix (Prototyp), sonst Geraetezeitzone
 const TZP={ED:'Europe/Berlin',ET:'Europe/Berlin',LS:'Europe/Zurich',LO:'Europe/Vienna',LI:'Europe/Rome',LE:'Europe/Madrid',GC:'Atlantic/Canary',EG:'Europe/London',EI:'Europe/Dublin',
   LF:'Europe/Paris',EH:'Europe/Amsterdam',EB:'Europe/Brussels',EL:'Europe/Luxembourg',LK:'Europe/Prague',EP:'Europe/Warsaw',LJ:'Europe/Ljubljana',LD:'Europe/Zagreb',LH:'Europe/Budapest',
-  EK:'Europe/Copenhagen',ES:'Europe/Stockholm',EN:'Europe/Oslo',EF:'Europe/Helsinki',LP:'Europe/Lisbon',LG:'Europe/Athens',LT:'Europe/Istanbul',LM:'Europe/Malta',LC:'Asia/Nicosia',OM:'Asia/Dubai'};
+  EK:'Europe/Copenhagen',ES:'Europe/Stockholm',EN:'Europe/Oslo',EF:'Europe/Helsinki',LP:'Europe/Lisbon',LG:'Europe/Athens',LT:'Europe/Istanbul',LM:'Europe/Malta',LC:'Asia/Nicosia',OM:'Asia/Dubai',EE:'Europe/Tallinn',EV:'Europe/Riga',EY:'Europe/Vilnius',BI:'Atlantic/Reykjavik',LY:'Europe/Belgrade',LQ:'Europe/Sarajevo',LW:'Europe/Skopje',LA:'Europe/Tirane',LB:'Europe/Sofia',LR:'Europe/Bucharest',LZ:'Europe/Bratislava',LU:'Europe/Chisinau',UK:'Europe/Kyiv',LL:'Asia/Jerusalem',GM:'Africa/Casablanca',DT:'Africa/Tunis',DA:'Africa/Algiers',HE:'Africa/Cairo',HK:'Africa/Nairobi',HT:'Africa/Dar_es_Salaam',FA:'Africa/Johannesburg',FY:'Africa/Windhoek',OE:'Asia/Riyadh',OT:'Asia/Qatar',OB:'Asia/Bahrain',OK:'Asia/Kuwait',OO:'Asia/Muscat',VT:'Asia/Bangkok',VV:'Asia/Ho_Chi_Minh',VH:'Asia/Hong_Kong',VC:'Asia/Colombo',VR:'Indian/Maldives',VA:'Asia/Kolkata',VI:'Asia/Kolkata',VE:'Asia/Kolkata',VO:'Asia/Kolkata',WS:'Asia/Singapore',WM:'Asia/Kuala_Lumpur',RJ:'Asia/Tokyo',RO:'Asia/Tokyo',RK:'Asia/Seoul',RC:'Asia/Taipei',RP:'Asia/Manila',ZB:'Asia/Shanghai',ZS:'Asia/Shanghai',ZG:'Asia/Shanghai',NZ:'Pacific/Auckland',PH:'Pacific/Honolulu',
+  KJFK:'America/New_York',KEWR:'America/New_York',KLGA:'America/New_York',KBOS:'America/New_York',KIAD:'America/New_York',KDCA:'America/New_York',KPHL:'America/New_York',KATL:'America/New_York',KMIA:'America/New_York',KMCO:'America/New_York',KTPA:'America/New_York',KFLL:'America/New_York',KVRB:'America/New_York',KDAB:'America/New_York',KORD:'America/Chicago',KDFW:'America/Chicago',KIAH:'America/Chicago',KMSP:'America/Chicago',KDEN:'America/Denver',KPHX:'America/Phoenix',KGYR:'America/Phoenix',KLAX:'America/Los_Angeles',KSFO:'America/Los_Angeles',KSEA:'America/Los_Angeles',KLAS:'America/Los_Angeles',KSAN:'America/Los_Angeles',CYYZ:'America/Toronto',CYUL:'America/Toronto',CYVR:'America/Vancouver'};
 const devTz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'; }catch(e){ return 'UTC'; } })();
-const tzOf=icao=>TZP[(icao||'').slice(0,2)]||devTz;
+// Ohne Platz gilt die Geraetezeit. Ist die Zeitzone eines Platzes nicht hinterlegt, rechnet die App dort nur in UTC.
+const tzKnown=icao=>!icao||icao.length<4||!!(TZP[icao]||TZP[icao.slice(0,2)]);
+const tzOf=icao=>TZP[icao]||TZP[(icao||'').slice(0,2)]||(tzKnown(icao)?devTz:'UTC');
+// Datum am Platz -> UTC-Datum (dir -1 zurueck: UTC-Datum -> Datum am Platz). hm ist die UTC-Zeit.
+function utcDate(date,hm,icao){ const m=hmToMin(hm); if(m==null||!date) return date; const l=m+tzOffset(tzOf(icao),date); return l>=1440?addDays(date,-1):l<0?addDays(date,1):date; }
+function locDate(date,hm,icao){ const m=hmToMin(hm); if(m==null||!date) return date; const l=m+tzOffset(tzOf(icao),date); return l>=1440?addDays(date,1):l<0?addDays(date,-1):date; }
 function tzOffset(tz,date){ try{ const d=new Date((date||todayIso())+'T12:00:00Z');
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));
   return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-d.getTime())/6e4); }catch(e){ return 0; } }
@@ -881,6 +1045,8 @@ const fmt=m=>S.settings.fmt==='dec'?(m/60).toFixed(1).replace('.',','):Math.floo
 const fmtC=x=>x==null||x===''?'—':Number(x).toFixed(1).replace('.',',');
 const durIn=m=>m?Math.floor(m/60)+':'+pad2(m%60):'';
 function parseDur(v){ v=(v||'').trim(); if(!v) return 0; if(v.includes(':')){ const [h,m]=v.split(':').map(Number); return (h||0)*60+(m||0); } const n=parseFloat(v.replace(',','.')); return isNaN(n)?0:Math.round(n*60); }
+// Dauer im Formular: 45 = 0:45, 130 = 1:30, 1:30, 1,5 (bei Dezimalformat zaehlt jede Zahl als Stunden)
+function parseDurIn(v){ v=(v||'').trim(); if(S.settings.fmt!=='dec'&&/^\d{1,4}$/.test(v)){ const n=+v; return v.length<=2?n:Math.floor(n/100)*60+n%100; } return parseDur(v); }
 const MON=['JAN','FEB','MÄR','APR','MAI','JUN','JUL','AUG','SEP','OKT','NOV','DEZ'];
 const MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const dlong=s=>new Date(s+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -891,8 +1057,10 @@ const codesOf=f=>[f.dep,...(f.stops||[]).map(s=>s.icao),f.arr];
 const title=f=>{ const st=(f.stops||[]).map(s=>s.icao).filter(Boolean);
   if(f.dep===f.arr&&!st.length) return esc(f.dep)+' · Platzrunden';
   return esc(f.dep)+' → '+esc(f.arr)+(st.length?` <span class="via">via ${esc(st.join(', '))}</span>`:''); };
-const timeKV=(f,k,l)=>{ const u=f[k]; if(!u) return ''; const loc=toLocal(u,k==='out'?f.dep:f.arr,f.date),isU=S.settings.tz==='UTC';
-  return `<div class="kv"><span>${l}</span><b class="num">${isU?u:loc} <small class="muted">${isU?'UTC':'Lokal'}</small></b><div class="muted small num">${isU?'Lokal '+loc:'UTC '+u}</div></div>`; };
+const timeKV=(f,k,l)=>{ const u=f[k]; if(!u) return ''; const ap=k==='out'||k==='to'?f.dep:f.arr, kn=tzKnown(ap), loc=toLocal(u,ap,f.date),isU=S.settings.tz==='UTC'||!kn;
+  return `<div class="kv"><span>${l}</span><b class="num">${isU?u:loc} <small class="muted">${isU?'UTC':'Lokal'}</small></b>${kn?`<div class="muted small num">${isU?'Lokal '+loc:'UTC '+u}</div>`:''}</div>`; };
+// Datum passend zur angezeigten Zeit (UTC oder Lokal)
+const dDate=f=>isUtcAt(f.dep)?f.date:locDate(f.date,f.out,f.dep);
 const sorted=()=>[...S.flights].sort((a,b)=>(b.date+(b.out||'')).localeCompare(a.date+(a.out||'')));
 const acOf=reg=>S.aircraft.find(a=>a.reg===reg);
 const role=()=>ROLES[S.profile.role]||ROLES.student;
@@ -928,6 +1096,7 @@ const I={
   search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
   prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
 };
+I.tune='<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'; I.more='<svg viewBox="0 0 24 24" data-f><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>'; I.imp='<svg viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M5 16v2.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>';
 const chevSm='<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ================= Theme ================= */
@@ -937,24 +1106,74 @@ function applyTheme(){ const r=document.documentElement,t=S.settings.theme;
 
 /* ================= Karte ================= */
 function hav(a,b){ const R=3440.065,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r; const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+// Grundkarte aus Natural Earth (karte.js), funktioniert offline. In der Handy-Version liegen darueber Kacheln von swisstopo und OpenStreetMap.
+const ONLINE=(()=>{ try{ return window.top===window&&location.protocol==='https:'&&!/claude/.test(location.hostname); }catch(e){ return false; } })();
+const RELIEF={u:'relief.jpg',b:[[34,-12],[62,32]]};
+const TL={ grau:{u:'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',max:18,a:'© swisstopo'}, osm:{u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',max:18,a:'© OpenStreetMap-Mitwirkende'},
+  icao:{u:'https://wmts.geo.admin.ch/1.0.0/ch.bazl.luftfahrtkarten-icao/default/current/3857/{z}/{x}/{y}.png',max:11,a:'© BAZL, skyguide, swisstopo · nicht zur Navigation'} };
+const allSwiss=l=>l.length&&l.every(c=>/^LS/.test(c));
+const loadOnce={}; const loadJs=u=>loadOnce[u]||(loadOnce[u]=new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=u; e.onload=ok; e.onerror=()=>{ delete loadOnce[u]; no(); }; document.head.appendChild(e); }));
+let GD=null;
+function decLine(t){ const o=[]; let i=0,a=0,b=0; const n=()=>{ let r=0,q=0,c; do{ c=t.charCodeAt(i++)-63; r|=(c&31)<<q; q+=5; }while(c>=32); return r&1?~(r>>1):r>>1; }; while(i<t.length){ a+=n(); b+=n(); o.push([a/1000,b/1000]); } return o; }
+function geoReady(){ if(GD||!window.GEO) return !!GD; const bb=r=>{ let a=99,b=-99,c=999,d=-999; r.forEach(p=>{ if(p[0]<a)a=p[0]; if(p[0]>b)b=p[0]; if(p[1]<c)c=p[1]; if(p[1]>d)d=p[1]; }); return [a,b,c,d]; };
+  GD={city:GEO.city}; ['land','world','lake','urban'].forEach(k=>GD[k]=GEO[k].map(q=>{ const r=q.map(decLine); return {r,b:bb(r[0])}; })); ['border','wborder','river','river2','road'].forEach(k=>GD[k]=GEO[k].map(q=>{ const r=decLine(q); return {r:[r],b:bb(r)}; })); return true; }
+function needGeo(){ if(geoReady()||needGeo.t) return; needGeo.t=1; loadJs('karte.js').then(()=>{ if(geoReady()&&!ui.sheet&&!ui.wheel&&!ui.picker&&ui.view!=='form'&&document.querySelector('.map svg,.rmap')){ ui.mapDrawn=null; render(false); } }).catch(()=>{ needGeo.t=0; }); }
+const mercD=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*180/Math.PI, unmerc=y=>Math.atan(Math.exp(y*Math.PI/180))*360/Math.PI-90;
+function baseMap(F,W,H,ap){ let o=''; if(!geoReady()) needGeo(); else {
+    const c=F.lon(0),d=F.lon(W),b=F.lat(0),a=F.lat(H), hit=x=>x.b[1]>=a&&x.b[0]<=b&&x.b[3]>=c&&x.b[2]<=d, wide=d-c, lx=[-60,W+60],ly=[-60,H+60];
+    const pt=p=>F.X(p[1]).toFixed(1)+' '+F.Y(p[0]).toFixed(1), path=(l,z)=>l.filter(hit).map(x=>x.r.map(r=>{ let q='',px=1e9,py=1e9; r.forEach((p,i)=>{ const X=F.X(p[1]),Y=F.Y(p[0]); if(i&&i<r.length-1&&Math.abs(X-px)+Math.abs(Y-py)<1.2) return; px=X; py=Y; q+=(q?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1); }); return q+(z?'Z':''); }).join('')).join('');
+    const P=(k,cl,z)=>{ const q=[].concat(k).map(n=>path(GD[n],z)).join(''); return q?`<path class="${cl}" fill-rule="evenodd" d="${q}"/>`:''; };
+    o=P(['world','land'],'land',1)+(wide<9?P('urban','urban',1):'')+`<image class="rel" opacity="${Math.max(.25,Math.min(1,wide/4)).toFixed(2)}" href="${RELIEF.u}" x="${F.X(-12)}" y="${F.Y(62)}" width="${F.X(32)-F.X(-12)}" height="${F.Y(34)-F.Y(62)}" preserveAspectRatio="none"/>`
+      +P(wide<14?['river','river2']:'river2','river')+P('lake','lake',1)+(wide<7?P('road','road'):'')+P(['border','wborder'],'border');
+    const used=[...ap]; let n=0; for(const [nm,la,lo] of GD.city){ if(n>=9) break; if(la<a||la>b||lo<c||lo>d) continue; const x=F.X(lo),y=F.Y(la),w=nm.length*10.5+8,q=[x-6,y-14,x+w,y+14]; if(q[2]>W-6||q[0]<4||q[1]<4||q[3]>H-4||used.some(u=>u[0]<q[2]&&u[2]>q[0]&&u[1]<q[3]&&u[3]>q[1])) continue; used.push(q); n++; o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--m-txt)"/><text x="${(x+8).toFixed(1)}" y="${(y+6).toFixed(1)}">${esc(nm)}</text>`; }
+  }
+  return `<g class="bm">${o||`<rect width="${W}" height="${H}" fill="var(--m-land)"/>`}</g>`; }
+// Platz fuer die Beschriftung suchen: rechts, links, unten, oben. Passt nichts, bleibt nur der Punkt.
+function placeLabels(l,W,H){ const u=l.map(p=>[p.x-p.r,p.y-p.r,p.x+p.r,p.y+p.r]), w=66, out={}, box={}; l.forEach(p=>{ const c=[['start',p.x+p.r+6,p.y+8],['end',p.x-p.r-6,p.y+8],['middle',p.x,p.y+p.r+24],['middle',p.x,p.y-p.r-8]];
+    for(const [a,x,y] of c){ const x0=a==='start'?x:a==='end'?x-w:x-w/2, q=[x0,y-20,x0+w,y+5]; if(q[0]<2||q[2]>W-2||q[1]<2||q[3]>H-2||u.some(o=>o[0]<q[2]&&o[2]>q[0]&&o[1]<q[3]&&o[3]>q[1])) continue; u.push(q); out[p.c]=`<text class="maptxt" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}">${p.c}</text>`; break; } });
+  return {t:out,used:u}; }
+const zoomBtn='<svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
 function mapSvg(f){
   const named=codesOf(f).filter(c=>AP[c]),track=f.track&&f.track.length>1?f.track:null;
   const pts=track||named.map(c=>AP[c]),labels=[...new Set(named)];
   if(!pts.length) return `<div class="map"><div style="padding:36px 18px;text-align:center" class="muted small">Für diese Plätze ist noch keine Position hinterlegt. Importiere einen ForeFlight-Track beim Bearbeiten.</div></div>`;
-  const W=640,H=300,P=48,all=[...pts,...labels.map(c=>AP[c])];
-  let a=Math.min(...all.map(p=>p[0])),b=Math.max(...all.map(p=>p[0])),c=Math.min(...all.map(p=>p[1])),d=Math.max(...all.map(p=>p[1]));
-  const k=Math.cos((a+b)/2*Math.PI/180); let sx=(d-c)*k,sy=b-a;
-  if(sx<.14){const m=(c+d)/2;c=m-.07/k;d=m+.07/k;sx=.14;} if(sy<.09){const m=(a+b)/2;a=m-.045;b=m+.045;sy=.09;}
-  const sc=Math.min((W-2*P)/sx,(H-2*P)/sy),ox=(W-sx*sc)/2,oy=(H-sy*sc)/2,X=lo=>ox+(lo-c)*k*sc,Y=la=>oy+(b-la)*sc;
-  let nm=0; for(let i=1;i<pts.length;i++) nm+=hav(pts[i-1],pts[i]);
-  const line=pts.length>1?`<polyline fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>X(p[1]).toFixed(1)+','+Y(p[0]).toFixed(1)).join(' ')}"/>`:'';
-  const dots=labels.map(cd=>{ const p=AP[cd],x=X(p[1]),y=Y(p[0]),l=x>W-130;
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="var(--ink)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--map-bg)"/>
-      <text class="maptxt" x="${(l?x-18:x+18).toFixed(1)}" y="${(y+8).toFixed(1)}" text-anchor="${l?'end':'start'}">${cd}</text>`; }).join('');
+  const W=640,H=400,F=mapFrame([...pts,...labels.map(c=>AP[c])],W,H,80,.6); let nm=0; for(let i=1;i<pts.length;i++) nm+=hav(pts[i-1],pts[i]);
+  const pl=pts.map(p=>F.X(p[1]).toFixed(1)+','+F.Y(p[0]).toFixed(1)).join(' '), ln=(c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${pl}"/>`;
+  const LB=placeLabels(labels.map(c=>({c,x:F.X(AP[c][1]),y:F.Y(AP[c][0]),r:12})),W,H);
+  const dots=labels.map(cd=>`<circle cx="${F.X(AP[cd][1]).toFixed(1)}" cy="${F.Y(AP[cd][0]).toFixed(1)}" r="10" fill="var(--accent)" stroke="#fff" stroke-width="4"/>${LB.t[cd]||''}`).join('');
   const local=new Set(pts.map(p=>p.join())).size<=1;
-  return `<div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Routenkarte"><defs><pattern id="dg" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="var(--map-dot)"/></pattern></defs>
-    <rect width="${W}" height="${H}" fill="url(#dg)"/>${line}${dots}</svg>
-    <div class="mapfoot"><span>${local?'Platzrunden':'ca. '+Math.round(nm)+' NM'} · ${track?'ForeFlight-Track':'Luftlinie'}</span><span>Schematische Karte</span></div></div>`;
+  return `<div class="map"><div class="mapwrap tappable" data-act="bigmap" data-v="flight" role="button" tabindex="0" aria-label="Karte vergrößern"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Karte ${esc(labels.join(', '))}">${baseMap(F,W,H,LB.used)}${pts.length>1&&!local?ln('var(--m-halo)',10)+ln('var(--accent)',5):''}${dots}</svg></div>
+    <div class="mapfoot"><span>${local?'Platzrunden':'ca. '+Math.round(nm)+' NM'} · ${track?'ForeFlight-Track':'Luftlinie'}</span><button class="link" data-act="bigmap" data-v="flight">Vergrößern</button></div></div>`;
+}
+/* Grosse Karte zum Verschieben und Zoomen */
+async function bigMap(kind){
+  const flights=kind==='flight'?S.flights.filter(f=>f.id===ui.id):reviewData(ui.rp||'m').fl; const v=document.createElement('div'); v.className='mapfull'; const codes=[...new Set(flights.flatMap(codesOf))].filter(c=>AP[c]), sw=codes.some(c=>/^LS/.test(c));
+  let mode=S.settings.mapMode==='icao'&&ONLINE&&sw?'icao':'std';
+  v.innerHTML=`<div class="lf" role="application" aria-label="Karte"></div><div class="mtop">${ONLINE&&sw?`<div class="seg"><button data-m="std" aria-pressed="${mode==='std'}">Karte</button><button data-m="icao" aria-pressed="${mode==='icao'}">Luftfahrtkarte</button></div>`:''}<button class="vclose" aria-label="Karte schließen">✕</button></div>`;
+  document.body.appendChild(v); document.body.style.overflow='hidden'; let map=null; const close=()=>{ if(map) map.remove(); v.remove(); document.body.style.overflow=''; document.removeEventListener('keydown',key); }, key=e=>{ if(e.key==='Escape') close(); };
+  document.addEventListener('keydown',key); v.querySelector('.vclose').onclick=close;
+  try{ if(!document.querySelector('#lfcss')){ const l=document.createElement('link'); l.id='lfcss'; l.rel='stylesheet'; l.href='leaflet.css'; document.head.prepend(l); } await Promise.all([loadJs('leaflet.js'),loadJs('karte.js')]); geoReady(); }catch(e){ close(); toast('Die Karte konnte nicht geladen werden.'); return; } if(!v.isConnected) return;
+  const cs=getComputedStyle(document.documentElement), C=n=>cs.getPropertyValue(n).trim(), dark=cs.colorScheme.includes('dark')||C('--bg')==='#0b0b0c';
+  map=L.map(v.querySelector('.lf'),{zoomControl:false,minZoom:4,maxZoom:ONLINE?16:12,zoomSnap:.25,attributionControl:false}); L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map).addAttribution('Natural Earth');
+  [['geo',150],['relief',160],['geo2',170],['city',190]].forEach(([n,z])=>{ map.createPane(n).style.zIndex=z; }); map.getPane('relief').style.pointerEvents='none';
+  const rn=(p)=>L.canvas({pane:p,padding:.3}), r1=rn('geo'), r2=rn('geo2'), pg=(l,c,r,p)=>L.polygon(l.map(x=>x.r),{renderer:r,pane:p,stroke:false,fillColor:c,fillOpacity:1,interactive:false,smoothFactor:.8}), li=(l,c,w,o)=>L.polyline(l.map(x=>x.r[0]),{renderer:r2,pane:'geo2',color:c,weight:w,interactive:false,smoothFactor:.8,...o});
+  L.rectangle([[-84,-400],[84,400]],{renderer:r1,pane:'geo',stroke:false,fillColor:C('--m-sea'),fillOpacity:1,interactive:false}).addTo(map);
+  pg([...GD.world,...GD.land],C('--m-land'),r1,'geo').addTo(map); const urban=pg(GD.urban,C('--m-urban'),r1,'geo'); const rel=L.imageOverlay(RELIEF.u,RELIEF.b,{pane:'relief',interactive:false}).addTo(map), relO=()=>rel.setOpacity((dark?.6:1)*Math.max(0,Math.min(1,(11-map.getZoom())/3.5)));
+  const riv=li(GD.river,C('--m-sea'),1.6), road=li(GD.road,C('--m-road'),1.6); li(GD.river2,C('--m-sea'),1.4).addTo(map); pg(GD.lake,C('--m-sea'),r2,'geo2').addTo(map); li([...GD.border,...GD.wborder],C('--m-border'),1.2,{dashArray:'5 3'}).addTo(map);
+  const cl=L.layerGroup().addTo(map); let tiles=null;
+  const tips=[], tipFit=()=>{ const u=[]; tips.forEach(t=>{ const e=t.getElement(); if(!e) return; e.style.visibility=''; const r=e.getBoundingClientRect(); if(u.some(q=>q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top)) e.style.visibility='hidden'; else u.push(r); }); };
+  const cities=()=>{ relO(); tipFit(); cl.clearLayers(); if(tiles&&tiles.okTiles) return; const z=map.getZoom(); [[urban,7],[riv,6.5],[road,7]].forEach(([l,m])=>{ if(z>=m){ if(!map.hasLayer(l)) l.addTo(map); } else map.removeLayer(l); }); const b=map.getBounds(), used=codes.map(c=>{ const p=map.latLngToContainerPoint(AP[c].slice(0,2)); return [p.x-10,p.y-14,p.x+66,p.y+14]; }); let n=0;
+    for(const [nm,la,lo] of GD.city){ if(n>=26) break; if(!b.contains([la,lo])) continue; const p=map.latLngToContainerPoint([la,lo]),q=[p.x-3,p.y-10,p.x+nm.length*7+12,p.y+10]; if(used.some(u=>u[0]<q[2]&&u[2]>q[0]&&u[1]<q[3]&&u[3]>q[1])) continue; used.push(q); n++; L.marker([la,lo],{pane:'city',interactive:false,keyboard:false,icon:L.divIcon({className:'cl',iconAnchor:[3,9],html:'• '+esc(nm)})}).addTo(cl); } };
+  const setTiles=()=>{ if(!ONLINE) return; if(tiles) tiles.remove(); const t=mode==='icao'?TL.icao:allSwiss(codes)?TL.grau:TL.osm; tiles=L.tileLayer(t.u,{maxNativeZoom:t.max,maxZoom:16,attribution:t.a,bounds:t===TL.osm?undefined:[[45.4,5.2],[48.3,11.5]]}); tiles.on('tileload',()=>{ if(!tiles.okTiles){ tiles.okTiles=1; cities(); } }); tiles.addTo(map); map.getPane('tilePane').classList.toggle('inv',dark&&mode!=='icao'); };
+  const bnd=[]; const R={};
+  flights.forEach(f=>{ if(f.track&&f.track.length>1){ f.track.forEach(p=>bnd.push(p)); const o={smoothFactor:1}; L.polyline(f.track,{color:'#fff',weight:7,opacity:.8,...o}).addTo(map); L.polyline(f.track,{color:C('--accent'),weight:4,...o}).addTo(map); return; }
+    const cd=codesOf(f); for(let i=1;i<cd.length;i++) if(AP[cd[i-1]]&&AP[cd[i]]&&cd[i]!==cd[i-1]){ const k=[cd[i-1],cd[i]].sort().join('|'); (R[k]=R[k]||new Set()).add(f.id); } });
+  const pop=h=>{ const d=document.createElement('div'); d.innerHTML=h; d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ close(); go({view:'airport',ap:b.dataset.ap}); }); return d; };
+  Object.entries(R).forEach(([k,ids])=>{ const [a,b]=k.split('|'), l=[AP[a].slice(0,2),AP[b].slice(0,2)]; L.polyline(l,{color:'#fff',weight:7,opacity:.8,interactive:false}).addTo(map); L.polyline(l,{color:C('--accent'),weight:Math.min(7,3.5+ids.size*.5),interactive:false}).addTo(map);
+    L.polyline(l,{weight:30,opacity:0}).addTo(map).bindPopup(pop(`<b class="num">${esc(a)} – ${esc(b)}</b><div class="muted small">${Math.round(hav(AP[a],AP[b]))} NM · ${nFl(ids.size)}</div>`)); });
+  const vis=c=>flights.filter(f=>codesOf(f).includes(c)).length; [...codes].sort((a,b)=>vis(b)-vis(a)).forEach(c=>{ const ll=AP[c].slice(0,2), fl=flights.filter(f=>codesOf(f).includes(c)); bnd.push(ll); const cm=L.circleMarker(ll,{radius:7,color:'#fff',weight:3,fillColor:C('--accent'),fillOpacity:1}).addTo(map).bindTooltip(c,{permanent:true,direction:'right',offset:[8,0],className:'al'}).bindPopup(pop(`<b>${esc(apName(c)||c)}</b><div class="muted small"><span class="num">${esc(c)}</span> · ${nFl(fl.length)} · ${landingsAt(c,fl)} Ldg</div><button class="btn sm" data-ap="${esc(c)}">Platz öffnen</button>`)); tips.push(cm.getTooltip()); });
+  map.fitBounds(L.latLngBounds(bnd),{padding:[60,60],maxZoom:10.5}); setTiles(); cities(); map.on('moveend',cities);
+  v.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; S.settings.mapMode=mode; save(); v.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); setTiles(); cities(); });
 }
 function parseTrack(txt){ const pts=[]; let m; const tag=/<(?:trkpt|rtept|wpt)\b([^>]*)>/g;
   while((m=tag.exec(txt))){ const la=/lat="([-\d.]+)"/.exec(m[1]),lo=/lon="([-\d.]+)"/.exec(m[1]); if(la&&lo) pts.push([+la[1],+lo[1]]); }
@@ -988,6 +1207,120 @@ function sepReval(){
 }
 
 
+/* ================= Felder beim Eintragen ================= */
+// Schluessel: [Gruppe, Name, Erklaerung, Rollen mit Standard "an"]
+const FIELDS={
+  toldt:['Zeiten','Start und Landung','Take-off und Touchdown, zusätzlich zur Blockzeit',''],
+  night:['Zeiten','Nachtzeit','Zwischen Ende der bürgerlichen Abend- und Beginn der Morgendämmerung','student private pro'],
+  ifr:['Zeiten','IFR-Zeit','Zeit nach Instrumentenflugregeln','pro'],
+  instr:['Zeiten','Fluglehrerzeit','Wenn du selbst als Fluglehrer unterrichtest',''],
+  counter:['Zeiten','Flugzeitzähler','Zählerstand bei Start und Ende','student private'],
+  fno:['Flug','Flugnummer','Zum Beispiel LX1234','pro'],
+  pf:['Flug','Rolle im Cockpit','Pilot Flying oder Pilot Monitoring','pro'],
+  crew2:['Flug','Weitere Crew','Weitere Personen im Cockpit','pro'],
+  apps:['Flug','Anflüge','Art und Anzahl, zum Beispiel ILS oder RNP','pro'],
+  hold:['Flug','Holdings','Anzahl geflogener Warteschleifen',''],
+  pax:['Flug','Passagiere','Anzahl an Bord',''],
+  fuel:['Betrieb','Treibstoff','Benötigt, an Bord und verbraucht',''],
+  deice:['Betrieb','Enteisung','Vor dem Abflug enteist',''],
+  deb:['Notizen','Debriefing','Was lief gut, was nicht, Fokus für den nächsten Flug','student'],
+  photos:['Notizen','Fotos','Bilder zum Flug','student private pro'],
+  track:['Notizen','ForeFlight-Track','GPX- oder KML-Datei für die Karte','student private'],
+  note:['Notizen','Notiz','Freier Text','student private pro'],
+  sig:['Notizen','Unterschrift','Fluglehrer unterschreibt den gesicherten Flug','student']};
+const fieldStd=k=>FIELDS[k][3].split(' ').includes(S.profile.role);
+const fieldOn=k=>{ const f=S.settings.fields||{}; return f[k]??fieldStd(k); };
+const fieldHas=(d,k)=>({toldt:d.to||d.ldt,night:+d.night,ifr:+d.ifr,instr:+d.instr,counter:d.ctr,fno:d.fno,pf:d.pf,crew2:d.crew2,apps:Object.keys(d.apps||{}).length,hold:+d.hold,pax:+d.pax,
+  fuel:+d.fuelReq||+d.fuelBlk||+d.fuelUsed,deice:d.deice,deb:d.deb,photos:(d.photos||[]).length,track:d.track,note:d.note,sig:d.sig})[k];
+function fieldsHtml(){ const g={}; Object.entries(FIELDS).forEach(([k,f])=>(g[f[0]]=g[f[0]]||[]).push([k,f]));
+  return `<div class="muted small">Datum, Flugzeug, Strecke, Blockzeit, Funktion und Landungen sind immer dabei. Schaltest du ein Feld aus, bleiben alte Einträge erhalten.</div>
+    ${Object.entries(g).map(([n,l])=>`<div class="sec"><h2>${n}</h2><div class="rows">${l.map(([k,f])=>`<button class="swr" role="switch" data-act="field" data-v="${k}" aria-checked="${!!fieldOn(k)}" aria-pressed="${!!fieldOn(k)}"><span><b>${f[1]}</b><span class="muted small">${f[2]}</span></span><span class="sw"></span></button>`).join('')}</div></div>`).join('')}
+    <button class="link" data-act="fields-std" style="align-self:flex-start">Standard für ${esc(role().l)} wiederherstellen</button>`; }
+const APPT=['ILS','RNP','LOC','VOR','NDB','Visuell'];
+const appsTxt=a=>Object.entries(a||{}).map(([k,n])=>k+(n>1?' ×'+n:'')).join(', ');
+const phead=(t,sub,act)=>`<div class="phead"><div><h1 class="lt">${t}</h1>${sub?`<div class="psub">${sub}</div>`:''}</div>${act?`<div class="pact">${act}</div>`:''}</div>`;
+
+/* ================= Unterschrift ================= */
+// Die Unterschrift gilt fuer genau diese Angaben. Aendert sich etwas davon, faellt sie weg.
+const sigCore=f=>JSON.stringify([f.date,f.reg,f.type||realType(acOf(f.reg)),f.dep,f.arr,(f.stops||[]).map(x=>[x.icao,x.kind,+x.n,!!x.night]),f.out,f.inn,f.fn,+f.ld||0,+f.ln||0,+f.night||0,+f.ifr||0,f.crew||'']);
+function sigSheet(){ const f=S.flights.find(x=>x.id===ui.id); if(!f) return '';
+  return `<div class="scrim" data-act="sheet-close"><div class="sheet" data-stop="1" role="dialog" aria-label="Unterschrift"><div class="grab"></div><div class="stack">
+    <div><h2>Flug bestätigen</h2><div class="muted small" style="margin-top:4px">${dmid(f.date)} · ${esc(f.reg)} · ${title(f)} · ${fmt(flightMin(f))} · ${landings(f)} Ldg</div></div>
+    <label class="field"><span>Name des Fluglehrers</span><input id="sig-name" value="${esc(f.crew||'')}" autocomplete="off"></label>
+    <div class="field"><span>Unterschrift</span><canvas id="sigpad" class="sigpad" aria-label="Feld zum Unterschreiben mit dem Finger"></canvas></div>
+    <div class="muted small">Änderst du den Flug später, wird die Unterschrift entfernt. Kläre mit deiner Flugschule, ob sie digitale Unterschriften anerkennt.</div>
+    <div class="hrow" style="flex-wrap:nowrap"><button class="btn lg" data-act="sig-clear" style="flex:1">Löschen</button><button class="btn primary lg" data-act="sig-save" style="flex:2">Unterschreiben</button></div></div></div></div>`; }
+function initSig(){ const c=$('#sigpad'); if(!c||c.dataset.on) return; c.dataset.on='1'; const r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1); c.width=r.width*k; c.height=r.height*k;
+  const g=c.getContext('2d'); g.scale(k,k); g.lineWidth=2.4; g.lineCap=g.lineJoin='round'; g.strokeStyle='#14213d'; let on=false,l=null;
+  const pt=e=>{ const b=c.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
+  c.addEventListener('pointerdown',e=>{ e.preventDefault(); on=true; l=pt(e); try{ c.setPointerCapture(e.pointerId); }catch(_){} });
+  c.addEventListener('pointermove',e=>{ if(!on) return; const p=pt(e); g.beginPath(); g.moveTo(...l); g.lineTo(...p); g.stroke(); c.dataset.ink=String((+c.dataset.ink||0)+Math.hypot(p[0]-l[0],p[1]-l[1])); l=p; });
+  ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>on=false)); }
+
+/* ================= Import aus anderen Apps (CSV) ================= */
+const IMPF=[['date','Datum',1,'datum date flightdate dateofflight tag'],['dep','Von',1,'from dep departure departureplace departureairport departureicao depicao abflugort von origin adep place'],['arr','Nach',1,'to arr arrival arrivalplace arrivalairport arrivalicao arricao ankunftort nach destination dest ades'],
+  ['out','Off-Block',0,'offblock offblocks abflugzeit abflugzeitutc out departuretime timeout blockoff blocksoff offblocktime offblockutc chocksoff'],['inn','On-Block',0,'onblock onblocks ankunftzeit ankunftzeitutc in arrivaltime timein blockon blockson onblocktime onblockutc chockson'],
+  ['tot','Gesamtzeit',0,'total totaltime totalflighttime gesamt gesamtflugzeit gesamtzeit block blocktime duration flighttime flugzeit dauer'],['reg','Kennzeichen',1,'reg registration kennzeichen aircraftid tail tailnumber aircraftregistration aircraftreg ident aircraft'],['type','Muster',0,'type aircrafttype muster typecode model makemodel makemodelvariant'],
+  ['fnc','Funktion',0,'function funktion role capacity rolle pilotfunction'],['pic','PIC-Zeit',0,'pic pictime picfunction pilotincommand'],['dual','Dual-Zeit',0,'dual dualtime dualreceived dualrcvd'],['spic','SPIC-Zeit',0,'spic spictime'],['sic','Co-Pilot-Zeit',0,'copilot sic coplt copilottime sictime secondincommand fo'],
+  ['night','Nacht',0,'night nacht nighttime'],['ifr','IFR',0,'ifr ifrtime instrument actualinstrument'],['ld','Landungen Tag',0,'landingsday daylandings landungentag ldgday dayldg landings landungen ldg landingday daylandingsfullstop'],['ln','Landungen Nacht',0,'landingsnight nightlandings landungennacht ldgnight nightldg landingnight nightlandingsfullstop'],
+  ['crew','Name PIC',0,'namepic picname nameofpic pilot1 commander instructor instructorname selectedcrewpic'],['fno','Flugnummer',0,'flightnumber flightno flight flugnummer flightnr'],['stops','Zwischenlandungen',0,'zwischenlandungen'],['note','Bemerkungen',0,'notiz remarks bemerkungen notes comments pilotcomments remark']];
+const impN=x=>norm(x).replace(/[^a-z0-9]/g,'');
+function csvRows(t){ const ln=t.slice(0,4000), d=[';','\t',','].map(c=>[ln.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1]; const out=[]; let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){ const x=t[i]; if(q){ if(x==='"'){ if(t[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=x; } else if(x==='"'&&!c) q=true; else if(x===d){ r.push(c.trim()); c=''; } else if(x==='\n'||x==='\r'){ if(x==='\r'&&t[i+1]==='\n') i++; r.push(c.trim()); if(r.some(Boolean)) out.push(r); r=[]; c=''; } else c+=x; }
+  r.push(c.trim()); if(r.some(Boolean)) out.push(r); return out; }
+function impMap(h){ const n=h.map(impN), m={}; IMPF.forEach(([k,,,syn])=>{ const l=syn.split(' '); let best=-1,bi=99; n.forEach((x,i)=>{ const p=l.indexOf(x); if(p>=0&&p<bi&&!Object.values(m).includes(i)){ bi=p; best=i; } }); if(best>=0) m[k]=best; }); return m; }
+const EMON={jan:1,feb:2,mar:3,mrz:3,maer:3,apr:4,may:5,mai:5,jun:6,jul:7,aug:8,sep:9,oct:10,okt:10,nov:11,dec:12,dez:12};
+function impDate(v,mdy){ v=(v||'').trim(); let m; const ok=(y,mo,d)=>{ y=+y; if(y<100) y+=y>60?1900:2000; const x=new Date(y,mo-1,d); return x.getMonth()===mo-1&&x.getDate()===+d?iso(x):''; };
+  if(m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(v)) return ok(m[1],+m[2],+m[3]);
+  if(m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/.exec(v)) return mdy?ok(m[3],+m[1],+m[2]):ok(m[3],+m[2],+m[1]);
+  if(m=/^(\d{1,2})[ .\-]+([A-Za-zä]{3,})[ .,\-]+(\d{2,4})/.exec(v)) return ok(m[3],EMON[norm(m[2]).slice(0,3)]||0,+m[1]);
+  if(m=/^([A-Za-z]{3,})[ .]+(\d{1,2}),?\s+(\d{4})/.exec(v)) return ok(m[3],EMON[norm(m[1]).slice(0,3)]||0,+m[2]); return ''; }
+const impTime=v=>{ const m=/(?:^|[T ])(\d{1,2}):?(\d{2})(?::\d{2})?\s*(?:Z|UTC)?$/i.exec((v||'').trim()); return m&&+m[1]<24&&+m[2]<60?pad2(+m[1])+':'+m[2]:''; };
+const impReg=v=>(v||'').toUpperCase().replace(/\s/g,'');
+// Eigener Export: auch die Felder uebernehmen, die andere Apps nicht kennen
+function impOwn(r,h,f){ const c=n=>{ const i=h.indexOf(n); return i<0?'':(r[i]||''); }, n=x=>parseFloat(String(c(x)).replace(',','.'))||0;
+  f.to=impTime(c('Start UTC')); f.ldt=impTime(c('Landung UTC')); f.hold=n('Holdings'); f.pax=n('Passagiere'); f.fuelReq=n('Treibstoff benötigt'); f.fuelBlk=n('Treibstoff an Bord'); f.fuelUsed=n('Treibstoff verbraucht'); f.fuelU=c('Treibstoff Einheit')||undefined; f.deice=c('Enteisung')==='ja'; f.crew2=c('Weitere Crew'); f.instr=parseDur(c('Lehrer')); f.crew=c('Crew'); f.pf=c('Rolle');
+  c('Anflüge').split(', ').filter(Boolean).forEach(x=>{ const m=/^(.+?)(?: ×(\d+))?$/.exec(x); if(m) f.apps[m[1]]=+m[2]||1; });
+  if(c('Zähler Start')!==''||c('Zähler Ende')!==''){ f.ctr=true; f.cs=c('Zähler Start')===''?null:n('Zähler Start'); f.ce=c('Zähler Ende')===''?null:n('Zähler Ende'); }
+  try{ const d=JSON.parse(c('Debriefing')); if(d&&Array.isArray(d.pos)&&Array.isArray(d.neg)) f.deb={pos:d.pos.map(String),neg:d.neg.map(String),main:String(d.main||'')}; }catch(e){} }
+function impBuild(){ const I0=ui.imp, m=I0.map, g=(r,k)=>m[k]!=null&&m[k]>=0?(r[m[k]]||''):''; const ds=I0.data.map(r=>g(r,'date'));
+  I0.slash=ds.some(v=>/^\d{1,2}\/\d{1,2}\//.test(v)); const mdy=I0.df?I0.df==='mdy':ds.some(v=>{ const x=/^(\d{1,2})\/(\d{1,2})\//.exec(v); return x&&+x[2]>12; }); I0.mdy=mdy; I0.both=0; I0.diff=[]; const keyset=new Set(); ownFlights().forEach(f=>{ const b=[f.date,f.reg,f.dep,f.arr].join('|'); keyset.add(b+'|'+(f.out||'')); keyset.add(b+'|d'+flightMin(f)); });
+  const own=['Zwischenlandungen','Funktion','Notiz','Zähler Start'].every(x=>I0.head.includes(x)); I0.ok=[]; I0.dup=0; I0.bad=0; I0.notz=new Set(); const seen=new Set();
+  I0.data.forEach((r,i)=>{ const date=impDate(g(r,'date'),mdy), dep=resolveIcao(g(r,'dep')), arr=resolveIcao(g(r,'arr'))||dep, reg=impReg(g(r,'reg')); let day=date, out=impTime(g(r,'out')), inn=impTime(g(r,'inn')); const tot=parseDur(g(r,'tot'));
+    if(!date||!dep||!reg||!(out&&inn||tot)){ I0.bad++; return; }
+    if(I0.tz==='LT'){ [dep,arr].forEach(a=>{ if(!tzKnown(a)) I0.notz.add(a); }); const lo=out; if(out) out=minToHm(hmToMin(out)-tzOffset(tzOf(dep),date)); if(inn) inn=minToHm(hmToMin(inn)-tzOffset(tzOf(arr),date)); if(lo) day=utcDate(date,out,dep); }
+    if(out&&tot&&!inn) inn=minToHm(hmToMin(out)+tot); if(inn&&tot&&!out) out=minToHm(hmToMin(inn)-tot);
+    const fx=(g(r,'fnc')||'').toUpperCase(), note=g(r,'note'), z=k=>parseDur(g(r,k)); let crew=g(r,'crew'); const self=isSelf(crew);
+    const fnc=own&&FN[fx]?fx:/SPIC|PICUS/.test(fx)||z('spic')||/\bSPIC\b/.test(note)?'SPIC':/DUAL|STUD/.test(fx)||z('dual')?'DUAL':/SIC|CO|FO/.test(fx)||z('sic')?'SIC':/PIC/.test(fx)||z('pic')||self?'PIC':S.profile.role==='student'?'DUAL':'PIC';
+    if(self) crew=''; if(z('dual')&&(z('pic')||z('sic'))) I0.both++; if(out&&inn&&tot&&Math.abs(blockMin({out,inn})-tot)>1) I0.diff.push(dnum(date)+' '+dep+' → '+arr);
+    const stops=(g(r,'stops')||'').split('|').map(x=>x.split('*')).filter(x=>/^[A-Z0-9]{4}$/.test(x[0])).map(x=>({icao:x[0],kind:x[1]==='FS'?'FS':'TGO',n:+x[2]||1,...(x[3]==='N'?{night:true}:{})})), sD=stops.reduce((q,x)=>q+(x.night?0:x.n),0), sN=stops.reduce((q,x)=>q+(x.night?x.n:0),0);
+    const f={id:'i'+Date.now()+'_'+i,date:day,reg,type:g(r,'type'),dep,arr,stops,out,inn,dur:out&&inn?0:tot,fn:fnc,ld:Math.max(0,(parseInt(g(r,'ld'))||0)-sD),ln:Math.max(0,(parseInt(g(r,'ln'))||0)-sN),apps:{},crew,note:own?note:note.replace(/^SPIC( · )?/,''),night:z('night'),ifr:z('ifr'),fno:g(r,'fno'),pf:'',track:null,photos:[],ctr:false,cs:null,ce:null};
+    const b=[day,reg,dep,arr].join('|'), ks=[b+'|'+out,b+'|d'+flightMin(f)]; if((out&&keyset.has(ks[0]))||(keyset.has(ks[1]))&&(!out||!S.flights.some(x=>x.date===day&&x.out&&x.out!==out&&x.reg===reg))||(out&&seen.has(ks[0]))){ I0.dup++; return; } seen.add(ks[0]); if(own) impOwn(r,I0.head,f); I0.ok.push(f); }); }
+const isSelf=c=>{ const n=norm(c).replace(/[^a-z ]/g,' ').trim(); if(!n) return false; if(/^(self|selbst|me)$/.test(n)) return true; const me=norm(S.profile.name||'').split(/\s+/).filter(x=>x.length>2); return me.length>0&&n.split(/\s+/).includes(me[me.length-1]); };
+async function impFile(file){ ui.imp={name:file.name,tz:'UTC',err:''}; 
+  try{ if(/\.(xlsx?|pdf|numbers)$/i.test(file.name)) throw 'Diese Datei kann ich noch nicht lesen. Exportiere dein Logbuch in der anderen App als CSV.';
+    const b=await file.arrayBuffer(); let t=new TextDecoder('utf-8').decode(b); if(t.includes('\uFFFD')) t=new TextDecoder('windows-1252').decode(b); t=t.replace(/^\uFEFF/,'');
+    const R=csvRows(t); let hi=-1,hm=null; R.slice(0,25).forEach((r,i)=>{ const m=impMap(r),n=Object.keys(m).length; if(n>=3&&(!hm||n>Object.keys(hm).length)){ hi=i; hm=m; } });
+    if(hi<0){ if(R.length<2||R[0].length<4) throw 'In dieser Datei habe ich keine Flugtabelle gefunden.'; hi=0; hm=impMap(R[0]); }
+    Object.assign(ui.imp,{head:R[hi],data:R.slice(hi+1),map:hm}); impBuild(); }
+  catch(e){ ui.imp.err=typeof e==='string'?e:'Die Datei ließ sich nicht lesen.'; } render(false); }
+function importHtml(){ const m=ui.imp, pick=l=>`<span class="btn ${l?'':'primary '}filebtn">${l||'CSV-Datei wählen'}<input id="imp-file" type="file" accept=".csv,.txt,.tsv,text/csv" aria-label="CSV-Datei wählen"></span>`;
+  if(!m||m.err) return `<div class="card stack"><div><b>Flüge aus einer anderen App übernehmen</b><p class="muted small" style="margin:4px 0 0">Exportiere dein Logbuch dort als CSV-Datei und wähle sie hier aus. Du siehst alles, bevor etwas übernommen wird.</p></div>${m&&m.err?`<div class="hint">${esc(m.err)}</div>`:''}${pick()}</div>`;
+  const miss=IMPF.filter(f=>f[2]&&m.map[f[0]]==null), n=m.ok.length, t=totals(m.ok);
+  return `<div class="card stack"><div><b>${esc(m.name)}</b><div class="muted small">${m.data.length} Zeilen gelesen</div></div>
+      <div class="stats two"><div class="stat" style="background:var(--surface-2)"><b>${n}</b><span>neue Flüge</span></div><div class="stat" style="background:var(--surface-2)"><b>${fmt(t.all)}</b><span>Flugzeit</span></div></div>
+      ${m.dup?`<div class="muted small">${m.dup} ${m.dup===1?'Flug ist':'Flüge sind'} schon im Logbuch und ${m.dup===1?'wird':'werden'} übersprungen.</div>`:''}
+      ${m.bad?`<div class="hint">${m.bad} ${m.bad===1?'Zeile ist':'Zeilen sind'} unvollständig und ${m.bad===1?'bleibt':'bleiben'} außen vor${miss.length?'. Es fehlt die Spalte für: '+miss.map(x=>x[1]).join(', '):' (z. B. Summenzeilen)'}.</div>`:''}
+      ${m.both?`<div class="hint">In ${m.both} ${m.both===1?'Zeile steht':'Zeilen stehen'} Dual und PIC oder Co-Pilot zugleich. Der ganze Flug zählt dann als Dual. Prüf ${m.both===1?'ihn':'sie'} nach dem Import.</div>`:''}
+      ${m.diff.length?`<div class="hint">Bei ${nFl(m.diff.length).replace('Flüge','Flügen')} passt die Gesamtzeit nicht zu Off-Block und On-Block. Übernommen werden die Blockzeiten: ${esc(m.diff.slice(0,3).join(', '))}${m.diff.length>3?' …':''}</div>`:''}
+      ${m.notz.size?`<div class="hint">Von ${esc([...m.notz].slice(0,5).join(', '))} ist die Zeitzone nicht hinterlegt. Diese Zeiten werden als UTC übernommen, bitte prüf sie.</div>`:''}
+      ${m.slash?`<div class="field"><span>Datum in der Datei</span><div class="seg">${[['dmy','Tag/Monat'],['mdy','Monat/Tag']].map(([k,l])=>`<button data-act="imp-df" data-v="${k}" aria-pressed="${m.mdy===(k==='mdy')}">${l}</button>`).join('')}</div></div>`:''}
+      ${S.sample?'<div class="muted small">Die Beispielflüge werden dabei entfernt, deine eigenen bleiben.</div>':''}
+      <div class="field"><span>Zeiten in der Datei</span><div class="seg">${[['UTC','UTC'],['LT','Lokalzeit']].map(([k,l])=>`<button data-act="imp-tz" data-v="${k}" aria-pressed="${m.tz===k}">${l}</button>`).join('')}</div></div>
+      <button class="btn primary lg" data-act="imp-go" ${n?'':'disabled style="opacity:.4"'}>${n?n+(n===1?' Flug':' Flüge')+' übernehmen':'Keine neuen Flüge'}</button>${pick('Andere Datei')}</div>
+    ${n?`<div class="sec"><h2>Vorschau</h2><div class="rows">${m.ok.slice(0,5).map(f=>rowHtml(f,{st:1})).join('')}</div>${n>5?`<div class="muted small">und ${n-5} weitere</div>`:''}</div>`:''}
+    <div class="sec"><h2>Spalten</h2><div class="muted small">Automatisch zugeordnet. Stimmt etwas nicht, ändere es hier.</div><div class="card" style="padding-block:8px">${IMPF.map(([k,l,rq])=>`<label class="maprow"><span>${l}${rq?' *':''}</span><select data-impcol="${k}"><option value="-1">Nicht vorhanden</option>${m.head.map((h,i)=>`<option value="${i}" ${m.map[k]===i?'selected':''}>${esc(h||'Spalte '+(i+1))}</option>`).join('')}</select></label>`).join('')}</div></div>`; }
+
 /* ================= Logbuecher ================= */
 const BKCOL=['var(--pic)','var(--spic)','var(--dual)','var(--sic)','var(--accent)'];
 const COVERS=[['navy','Nachtblau','#1f3156'],['bordeaux','Bordeaux','#6e2233'],['forest','Tanne','#1e4a3a'],['graphite','Graphit','#26272b'],['sky','Himmel','#2c6aa8'],['rust','Rost','#a4492a'],['sand','Sand','#cdb88c'],['ice','Eis','#d6e3ea']];
@@ -997,6 +1330,7 @@ function coverHtml(b,i,cls,inner){ const cv=coverOf(b,i), C=COVERS.find(x=>x[0]=
   return `<span class="cover ${cls||''}${light?' light':''}" data-p="${cv.p}" style="--cv:${C[2]}">${inner??`<span class="cv-top">Pilot Logbook</span><b class="cv-name">${esc(b.name)}</b>`}</span>`; }
 function ensureBooks(s){ s.books=s.books||[]; if(!s.books.length&&!s.flights.length){ s.activeBook=null; return; } if(!s.books.length){ s.books=[{id:'b1',name:'Logbuch 1',fmt:s.settings.book||'EASA',rows:s.settings.rows||12,cap:0,cont:true,closed:false}]; s.activeBook='b1'; }
   if(!s.books.some(b=>b.id===s.activeBook)) s.activeBook=(s.books.find(b=>!b.closed)||s.books[0]).id;
+  { const a=s.books.find(b=>b.id===s.activeBook), o=s.books.find(b=>!b.closed); if(a.closed&&o) s.activeBook=o.id; }
   const ids=new Set(s.books.map(b=>b.id)); s.flights.forEach(f=>{ if(!ids.has(f.book)) f.book=s.activeBook; }); }
 const bookOf=id=>S.books.find(b=>b.id===id);
 const activeBook=()=>bookOf(S.activeBook)||S.books[0];
@@ -1027,7 +1361,8 @@ function booksListHtml(pick){ return `<div class="bklist">${pick&&S.books.length
   ${S.books.map((b,i)=>bookCard(b,i,pick&&(ui.book||S.activeBook)===b.id)).join('')}</div>
   <button class="btn lg" data-act="book-edit" data-v="new" style="width:100%">+ Neues Logbuch</button>
   <div class="muted small">Ist dein Papierlogbuch voll, beginn hier ein neues: Die Summen gehen als Übertrag mit. Getrennte Logbücher eignen sich z. B. für Segelflug oder Ultraleicht.</div>`; }
-function sheetHtml(){ if(!ui.sheet) return '';
+function sheetHtml(){ if(!ui.sheet) return ''; if(ui.sheet==='sig') return sigSheet();
+  if(ui.sheet==='fields') return `<div class="scrim" data-act="sheet-close"><div class="sheet" data-stop="1" role="dialog" aria-label="Felder anpassen"><div class="grab"></div><div class="stack" style="gap:18px"><div class="sechead" style="align-items:center"><h2>Felder beim Eintragen</h2><button class="btn primary sm" data-act="sheet-done">Fertig</button></div>${fieldsHtml()}</div></div></div>`;
   if(ui.sheet==='books') return `<div class="scrim" data-act="sheet-close"><div class="sheet" data-stop="1" role="dialog" aria-label="Logbücher"><div class="grab"></div><div class="stack"><h2 style="margin:0">Logbücher</h2>${booksListHtml(true)}</div></div></div>`;
   const d=ui.bk, isNew=!d.id, idx=isNew?S.books.length:S.books.findIndex(b=>b.id===d.id), first=idx===0, prev=S.books[idx-1];
   const tg=(act,on,l,sub)=>`<button class="toggle" data-act="${act}" aria-pressed="${!!on}" style="background:var(--surface-2)"><span><b>${l}</b>${sub?`<span class="muted small">${sub}</span>`:''}</span><span class="sw"></span></button>`;
@@ -1049,16 +1384,16 @@ function sheetHtml(){ if(!ui.sheet) return '';
     <button class="btn primary lg" data-act="bk-save">${isNew?'Logbuch anlegen':'Sichern'}</button>
     ${!isNew&&S.books.length>1?`<button class="btn" data-act="bk-del">${bookFlights(bookOf(d.id)).length?'Löschen (Flüge wandern ins aktive Logbuch)':'Löschen'}</button>`:''}
   </div></div></div>`; }
-function needBook(after){ if(S.books&&S.books.length) return false; ui.plus=false; const i=0;
+function needBook(after){ if(S.books&&S.books.some(b=>!b.closed)) return false; const had=S.books&&S.books.length; ui.plus=false; const i=0;
   ui.bk={id:null,name:'',rowsAuto:true,fmt:S.settings.book||'EASA',rows:12,cap:0,cont:true,active:true,closed:false,closePrev:false,cover:{c:'navy',p:'topo'},after};
-  ui.sheet='book-edit'; render(false); toast('Leg zuerst ein Logbuch an.'); return true; }
+  ui.sheet='book-edit'; render(false); toast(had?'Dein Logbuch ist abgeschlossen. Leg ein neues an.':'Leg zuerst ein Logbuch an.'); return true; }
 const bkPh=()=>S.books.length&&(!ui.bk||!ui.bk.id||S.books[0].id!==ui.bk.id)?'Logbuch '+(S.books.length+(ui.bk&&ui.bk.id?0:1)):'Mein Logbuch';
 function sheetRefresh(){ const os=document.querySelector('.scrim .sheet'); if(!os){ render(false); return; } const t=document.createElement('div'); t.innerHTML=sheetHtml(); const ns=t.querySelector('.sheet'); if(ns) os.innerHTML=ns.innerHTML; else render(false); }
 function bkSync(){ const d=ui.bk; if(!d) return; const n=$('#bk-name'),c=$('#bk-cap'); if(n) d.name=n.value; if(c) d.cap=Math.max(0,parseInt(c.value)||0); }
 
 
 /* ================= Navigation: Links fuehren hin, Zurueck bringt dich zurueck, Tabs starten neu ================= */
-const PSUB_T={me:'Über dich',docs:'Medical und Lizenzen',remind:'Erinnerungen',books:'Logbücher',carry:'Übertrag',paper:'Scannen',input:'Zeiten und Eingabe',look:'Darstellung',data:'Daten und Export'};
+const PSUB_T={me:'Über dich',docs:'Medical und Lizenzen',remind:'Erinnerungen',books:'Logbücher',carry:'Übertrag',import:'Importieren',fields:'Felder beim Eintragen',paper:'Scannen',input:'Zeiten und Eingabe',look:'Darstellung',data:'Daten und Export'};
 const NAVK=['tab','view','id','ap','book','lib','psub','fview','filter','sub','q','flt','sp','bpage'];
 function snap(){ const o={y:scrollY}; NAVK.forEach(k=>o[k]=ui[k]); return o; }
 function go(ch){ ui.hist=ui.hist||[]; ui.hist.push(snap()); if(ui.hist.length>30) ui.hist.shift(); Object.assign(ui,{askDelete:false},ch); render(); }
@@ -1068,93 +1403,79 @@ function snapLabel(s){ if(!s) return 'Zurück'; if(s.view==='detail'){ const f=S
   if(s.tab==='settings') return s.psub?PSUB_T[s.psub]:'Profil';
   if(s.tab==='flights') return !s.book?'Logbücher':s.book==='all'?'Alle Logbücher':(bookOf(s.book)||{}).name||'Logbuch';
   if(s.tab==='lib') return 'Statistik'; return 'Übersicht'; }
-function backBar(){ const h=ui.hist||[]; return `<div class="topbar"><button class="link backlink" data-act="back">${I.back}<span>${esc(snapLabel(h[h.length-1]))}</span></button><span></span><span></span></div>`; }
+function backBar(){ const h=ui.hist||[]; return `<div class="topbar"><button class="link backlink" data-act="back">${I.back}<span>${esc(snapLabel(h[h.length-1]))}</span></button><span></span>${ui.view==='detail'?'<button class="link r" data-act="edit">Bearbeiten</button>':'<span></span>'}</div>`; }
 function flistView(){ const F=ui.flt||{fn:'all'};
   const ok=f=>F.fn==='all'||(F.fn==='PIC'?(F.sub==='spic'?f.fn==='SPIC':F.sub==='pic'?f.fn==='PIC':(f.fn==='PIC'||f.fn==='SPIC')):f.fn===F.fn);
   const list=sorted().filter(f=>ok(f)&&(!F.from||f.date>=F.from)), t=totals(list);
   return `<div class="wrap" style="padding-top:8px"><div><h1 class="lt">${esc(F.title)}</h1><div class="muted" style="margin-top:6px">${list.length} ${list.length===1?'Flug':'Flüge'} · ${fmt(t.all)}${F.from?' · seit '+dmid(F.from):''}</div></div>
-    ${list.length?`<div class="rows">${list.map(rowHtml).join('')}</div>`:'<div class="card muted">Keine Flüge.</div>'}</div>`; }
+    ${list.length?`<div class="rows">${list.map(f=>rowHtml(f)).join('')}</div>`:'<div class="card muted">Keine Flüge.</div>'}</div>`; }
 
 /* ================= Ansichten ================= */
 function navHtml(){
-  const tab=(k,l)=>`<button class="tab" data-act="tab" data-tab="${k}" ${ui.tab===k&&!ui.view?'aria-current="page"':''}>${I[k]}${l}</button>`;
+  const tab=(k,l)=>`<button class="tab" data-act="tab" data-tab="${k}" ${ui.tab===k?'aria-current="page"':''}>${I[k]}${l}</button>`;
   return `<nav><div>${tab('home','Übersicht')}${tab('flights','Logbuch')}<button class="plus" data-act="plus" aria-label="Hinzufügen">${I.plus}</button>${tab('lib','Statistik')}${tab('settings','Profil')}</div></nav>`;
 }
-function rowHtml(f){ const p=f.date.split('-');
-  return `<button class="ri" data-act="open" data-id="${f.id}"><div class="dt"><b>${p[2]}</b><span>${MON[+p[1]-1]}</span></div>
-    <div><div class="rt">${title(f)}</div><div class="meta"><span class="tag" style="--c:${COL[f.fn]}">${FN[f.fn]}</span>${esc(f.reg)} · ${landings(f)} Ldg${(f.photos||[]).length?' · '+f.photos.length+(f.photos.length===1?' Foto':' Fotos'):''}</div></div>
-    <div class="t">${fmt(flightMin(f))}</div></button>`; }
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+// o.day: Wochentag statt Monat (in Monatslisten). o.same: gleicher Tag wie die Zeile darueber. o.st: nur Anzeige.
+function rowHtml(f,o={}){ if(typeof o!=='object') o={}; const dd=dDate(f), p=dd.split('-'),tg=o.st?'div':'button';
+  return `<${tg} class="ri" ${o.st?'':`data-act="open" data-id="${f.id}"`} aria-label="${esc(dmid(f.date)+', '+f.dep+' nach '+f.arr+', '+fmt(flightMin(f)))}"><div class="dt">${o.same?'':`<b>${p[2]}</b><span>${o.day?WD[new Date(dd+'T12:00:00').getDay()]:MONL[+p[1]-1].slice(0,3)}</span>`}</div>
+    <div><div class="rt">${title(f)}</div><div class="meta"><i class="dot" style="--c:${COL[f.fn]}"></i>${FN[f.fn]} · ${esc(f.reg)}</div></div>
+    <div class="t">${fmt(flightMin(f))}</div></${tg}>`; }
 function greeting(){ const h=new Date().getHours(); return h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend'; }
 
+function monthBars(n=12){ const m=[]; for(let i=n-1;i>=0;i--){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); const k=d.getFullYear()+'-'+pad2(d.getMonth()+1); m.push([k,S.flights.filter(f=>f.date.slice(0,7)===k).reduce((s,f)=>s+flightMin(f),0)]); }
+  const mx=Math.max(1,...m.map(x=>x[1])), top=m.reduce((a,x,i)=>x[1]>m[a][1]?i:a,0);
+  return `<div class="months m12" role="img" aria-label="Stunden der letzten 12 Monate">${m.map(([k,x],i)=>`<div class="${i===n-1?'now':''}"><em>${x&&(i===top||i===n-1)?fmt(x):''}</em><i style="height:${x/mx*52}px"></i><span>${MONL[+k.slice(5)-1].slice(0,1)}</span></div>`).join('')}</div>`; }
 function homeView(){
-  const t=totalsAll(),r=role(),recent=sorted().slice(0,3),hasCarry=carryMin()>0;
-  const hasSpic=t.SPIC>0||S.profile.role==='student';
-  const shown=['DUAL','SPIC','PIC','SIC'].filter(k=>(r.fns.includes(k)||t[k]||(k==='SPIC'&&S.profile.role==='student'))&&!(k==='SPIC'&&merged()));
-  const val=k=>k==='PIC'&&merged()?t.PIC+t.SPIC:(t[k]||0);
-  const lk=addDays(todayIso(),-90),l90=S.flights.filter(f=>f.date>=lk).reduce((s,f)=>s+landings(f),0);
-  const bym={}; S.flights.forEach(f=>{ const k=f.date.slice(0,7); bym[k]=(bym[k]||0)+flightMin(f); });
-  const keys=Object.keys(bym).sort().slice(-6),mx=Math.max(1,...keys.map(k=>bym[k]));
+  const t=totalsAll(),recent=sorted().slice(0,3),hasCarry=carryMin()>0,ym=todayIso().slice(0,7),lk=addDays(todayIso(),-89);
+  const sum=ok=>S.flights.filter(ok).reduce((s,f)=>s+flightMin(f),0);
   const alerts=expiries().filter(e=>e.exp&&daysTo(e.exp)<=S.settings.remind);
-  const photos=[]; sorted().forEach(f=>(f.photos||[]).forEach((p,i)=>photos.push({f,i})));
-  const rows=expiries().map(e=>{ const s=docStatus(e.exp); return `<button class="st" data-act="pick" data-target="${e.key}"><b>${esc(e.l)}</b><span class="pill" style="--c:${s.c}">${s.t}</span></button>`; });
-  if(S.profile.role!=='student'){ const p=passengerRecency(); rows.unshift(`<div class="st"><div><b>Passagiere mitnehmen</b><div class="muted small">3 Starts und Landungen in 90 Tagen</div></div><span class="pill" style="--c:${p.c}">${p.t}</span></div>`); }
-  const rv=S.profile.role!=='student'?sepReval():null;
-  return `<div class="wrap">
-    <div><div class="eyebrow">${greeting()}${S.profile.name?', '+esc(S.profile.name.split(' ')[0]):''}</div><h1 class="lt">Dein Logbuch</h1></div>
-    ${alerts.map(e=>{ const d=daysTo(e.exp),c=d<0?'var(--bad)':'var(--warn)'; return `<div class="alert" style="--c:${c}"><i></i><div><b>${esc(e.l)} ${d<0?'ist abgelaufen':'läuft bald ab'}</b><span class="muted small">${d<0?'Seit '+dnum(e.exp):'Am '+dmid(e.exp)+', in '+d+' Tagen'}</span></div><button class="btn sm" data-act="pick" data-target="${e.key}">Verlängert</button></div>`; }).join('')}
-    ${S.sample?`<div class="sample"><span>Du siehst Beispieldaten.</span><button class="link" data-act="reset-empty">Leer starten</button></div>`:''}
-    <div class="card hero tappable" data-act="stats" role="button" tabindex="0" aria-label="Statistik öffnen"><div class="sechead"><div class="eyebrow">Gesamtflugzeit${hasCarry?' inkl. Übertrag':''}</div><span class="more">Statistik ›</span></div><div class="big">${fmt(t.all)}<small>${S.settings.fmt==='dec'?'Stunden':'h:min'}</small></div>
-      ${t.all?`<div class="split">${shown.filter(k=>val(k)).map(k=>`<i style="--c:${COL[k]};width:${val(k)/t.all*100}%"></i>`).join('')}</div>`:''}
-      <div class="legend">${shown.map(k=>`<div><span><i class="dot" style="--c:${COL[k]}"></i>${FN[k]}</span><b>${fmt(val(k))}</b>${k==='PIC'&&merged()&&t.SPIC?`<small>davon SPIC ${fmt(t.SPIC)}</small>`:''}</div>`).join('')}</div>
-      ${((t.SPIC&&!merged())||t.night||t.ifr)?`<div class="extra">${t.SPIC&&!merged()?`<span>Im Papierlogbuch als PIC <b>${fmt(t.PIC+t.SPIC)}</b></span>`:''}${t.night?`<span>Nacht <b>${fmt(t.night)}</b></span>`:''}${t.ifr?`<span>IFR <b>${fmt(t.ifr)}</b></span>`:''}</div>`:''}
-    </div>
-    ${focusHtml()}
-    <div class="stats"><button class="stat tapstat" data-act="book-sel" data-v="all"><b>${S.flights.length}</b><span>Flüge ›</span></button><button class="stat tapstat" data-act="stats" data-v="all" data-to="st-ldg"><b>${t.ld}</b><span>Landungen ›</span></button><button class="stat tapstat" data-act="stats" data-v="d90" data-to="st-ldg"><b>${l90}</b><span>Ldg. 90 Tage ›</span></button></div>
-    <div class="sec"><div class="sechead"><h2>Letzte Flüge</h2>${S.flights.length>3?`<button class="link" data-act="book-sel" data-v="all">Alle</button>`:''}</div>
-      ${recent.length?`<div class="rows">${recent.map(rowHtml).join('')}</div>`:`<div class="card"><b>Noch keine Flüge</b><p class="muted small" style="margin:4px 0 14px">Tippe unten auf das Plus. Ein Flug ist in unter einer Minute eingetragen. Oder übernimm dein Papierlogbuch per Foto.</p><div class="hrow"><button class="btn primary" data-act="new">Ersten Flug eintragen</button><button class="btn" data-act="scan">Papierlogbuch scannen</button></div></div>`}</div>
-    <div class="sec"><div class="sechead"><h2>Fristen</h2><button class="link" data-act="psub" data-v="docs">Verwalten</button></div>
-      <div class="rows">${rows.join('')}</div>
-      ${rv?`<div class="card"><b>SEP-Verlängerung durch Erfahrung</b><div class="muted small">${dnum(rv.from)} bis ${dnum(rv.to)}</div>
-        ${rv.items.map(([l,v,g,isT])=>`<div style="margin-top:14px"><div class="sechead small"><span>${l}</span><span class="num">${isT?fmt(v):v} / ${isT?fmt(g):g}</span></div><div class="prog"><i style="width:${Math.min(100,v/g*100)}%;--c:${v>=g?'var(--ok)':'var(--ink)'}"></i></div></div>`).join('')}
-        <div class="sechead small" style="margin-top:14px"><span>Übungsflug mit Fluglehrer (1 h)</span><span class="pill" style="--c:${rv.refresher?'var(--ok)':'var(--muted)'}">${rv.refresher?'Erledigt':'Offen'}</span></div></div>`:''}
-    </div>
-    ${keys.length>1?`<div class="sec"><h2>Stunden pro Monat</h2><div class="card"><div class="months">${keys.map(k=>`<div><em>${fmt(bym[k])}</em><i style="height:${bym[k]/mx*72}px"></i><span>${MON[+k.slice(5)-1]}</span></div>`).join('')}</div></div></div>`:''}
+  const nm=S.profile.name?S.profile.name.split(' ')[0]:'';
+  return `<div class="wrap">${phead(greeting()+(nm?', '+esc(nm):''),new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}))}
+    ${alerts.map(e=>{ const d=daysTo(e.exp),c=d<0?'var(--bad)':'var(--warn)'; return `<div class="alert" style="--c:${c}"><i></i><div><b>${esc(e.l)} ${d<0?'ist abgelaufen':'läuft bald ab'}</b><span class="muted small">${d<0?'Seit '+dnum(e.exp):d===0?'Heute':'In '+d+(d===1?' Tag':' Tagen')+', am '+dmid(e.exp)}</span></div><button class="btn sm" data-act="pick" data-target="${e.key}">Verlängert</button></div>`; }).join('')}
+    ${S.sample?`<div class="sample"><span>Du siehst Beispieldaten.</span><button class="link" data-act="sample-off">Beispiele entfernen</button></div>`:''}
+    <div class="stack"><div class="card hero tappable" data-act="stats" data-v="all" role="button" tabindex="0" aria-label="Statistik öffnen"><div class="sechead"><div class="eyebrow">Gesamtflugzeit${hasCarry?' mit Übertrag':''}</div><svg class="chr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+      <div class="big">${fmt(t.all)}</div>${S.flights.length?monthBars():''}</div>
+    <div class="stats two"><button class="stat tapstat" data-act="home-list" data-v="month"><b>${fmt(sum(f=>f.date.slice(0,7)===ym))}</b><span>${MONL[+ym.slice(5)-1]}</span></button><button class="stat tapstat" data-act="home-list" data-v="d90"><b>${fmt(sum(f=>f.date>=lk))}</b><span>Letzte 90 Tage</span></button></div></div>
+    ${fieldOn('deb')?focusHtml():''}
+    <div class="sec"><div class="sechead"><h2>Letzte Flüge</h2>${S.flights.length>3?`<button class="link" data-act="home-list" data-v="all">Alle ansehen</button>`:''}</div>
+      ${recent.length?`<div class="rows">${recent.map((f,i)=>rowHtml(f,{same:i&&dDate(recent[i-1])===dDate(f)})).join('')}</div>`:`<div class="card"><b>Noch keine Flüge</b><p class="muted small" style="margin:4px 0 14px">Trag deinen ersten Flug ein oder übernimm dein bisheriges Logbuch.</p><div class="stack"><button class="btn primary" data-act="new">Ersten Flug eintragen</button><button class="btn" data-act="imp-open">Aus anderer App importieren</button><button class="btn" data-act="scan">Papierlogbuch scannen</button></div></div>`}</div>
   </div>`;
 }
 function flightsView(){
   const q=ui.q.trim().toUpperCase();
   const fnOk=f=>ui.filter==='all'||(ui.filter==='PIC'?(ui.sub==='both'?(f.fn==='PIC'||f.fn==='SPIC'):ui.sub==='pic'?f.fn==='PIC':f.fn==='SPIC'):f.fn===ui.filter);
   const bkOk=f=>ui.book==='all'||f.book===(ui.book||S.activeBook);
-  const list=sorted().filter(f=>bkOk(f)&&fnOk(f)&&(!q||[f.reg,f.type||'',...codesOf(f),f.note||'',f.crew||'',...(f.deb?[...f.deb.pos,f.deb.main,...f.deb.neg]:[])].join(' ').toUpperCase().includes(q)));
-  const g={}; list.forEach(f=>{ const k=f.date.slice(0,7); (g[k]=g[k]||[]).push(f); }); const keys=Object.keys(g);
-  if(ui.open==null) ui.open=new Set(keys.slice(0,1));
+  const list=sorted().filter(f=>bkOk(f)&&fnOk(f)&&(!q||[dnum(f.date),dmid(f.date),FN[f.fn],f.fno||'',realType(acOf(f.reg)),f.reg,f.type||'',...codesOf(f),f.note||'',f.crew||'',...(f.deb?[...f.deb.pos,f.deb.main,...f.deb.neg]:[])].join(' ').toUpperCase().includes(q)));
+  const g={}; list.forEach(f=>{ const k=dDate(f).slice(0,7); (g[k]=g[k]||[]).push(f); }); const keys=Object.keys(g);
+  if(ui.open==null) ui.open=new Set(list.length>200?keys.slice(0,6):keys);
   const fns=['all',...new Set([...role().fns,...S.flights.map(f=>f.fn==='SPIC'?'PIC':f.fn)])]; if(ui.filter==='SPIC') ui.filter='PIC';
   const hasSpic=S.profile.role==='student'||S.flights.some(f=>f.fn==='SPIC');
-  if(!ui.book) return `<div class="wrap"><div class="sechead" style="align-items:center"><h1 class="lt">Logbücher</h1><button class="btn sm" data-act="scan">Scannen</button></div>${booksRootHtml()}</div>`;
+  if(!ui.book) return `<div class="wrap">${phead('Logbücher',S.books.length?S.books.length+(S.books.length===1?' Buch':' Bücher'):'Leg dein erstes Logbuch an')}${booksRootHtml()}</div>`;
   const vb=ui.book==='all'?null:viewBook(), vi=vb?S.books.indexOf(vb):-1, vfl=vb?bookFlights(vb):S.flights;
   if(!vb) ui.fview='list';
-  const head=`<div class="bkhero">${vb?coverHtml(vb,vi,'mini',''):`<span class="stackc">${S.books.slice(0,3).map((b,i)=>coverHtml(b,i,'mini','')).join('')}</span>`}<span><h1 class="lt" style="font-size:28px">${vb?esc(vb.name):'Alle Logbücher'}</h1><span class="muted small">${vfl.length} ${vfl.length===1?'Flug':'Flüge'} · ${fmt(totals(vfl).all)}${vb&&vb.id===S.activeBook&&S.books.length>1?' · aktiv':''}${vb&&vb.closed?' · abgeschlossen':''}</span></span>${vb?`<button class="btn sm" data-act="book-edit" data-v="${vb.id}" style="margin-left:auto;align-self:flex-start">Bearbeiten</button>`:''}</div>
-    ${vb?`<div class="seg"><button data-act="fview" data-v="list" aria-pressed="${ui.fview==='list'}">Liste</button><button data-act="fview" data-v="book" aria-pressed="${ui.fview==='book'}">Logbuch-Ansicht</button></div>`:''}`;
+  const act=ui.fopen||ui.filter!=='all';
+  const head=`${phead(vb?esc(vb.name):'Alle Flüge',`${(q||ui.filter!=='all')&&ui.fview!=='book'?`${list.length} von ${nFl(vfl.length).replace('Flüge','Flügen')} · ${fmt(totals(list).all)}`:`${nFl(vfl.length)} · ${fmt(totals(vfl).all)}`}${vb&&vb.closed?' · abgeschlossen':''}`,`<button class="round" data-act="covers" aria-label="Alle Logbücher">${vb?coverHtml(vb,vi,'tiny',''):I.pbook}</button>${vb?`<button class="round" data-act="book-edit" data-v="${vb.id}" aria-label="Logbuch bearbeiten">${I.more}</button>`:''}`)}
+    ${vb?`<div class="seg"><button data-act="fview" data-v="list" aria-pressed="${ui.fview==='list'}">Liste</button><button data-act="fview" data-v="book" aria-pressed="${ui.fview==='book'}">Papieransicht</button></div>`:''}`;
   if(ui.fview==='book') return `<div class="wrap wide">${head}${bookView()}</div>`;
+  if(!vfl.length) return `<div class="wrap">${head}<div class="card"><b>Noch keine Flüge${vb?' in diesem Logbuch':''}</b><p class="muted small" style="margin:4px 0 14px">Neue, importierte und gescannte Flüge landen hier.</p><div class="stack"><button class="btn primary" data-act="new">Flug eintragen</button><button class="btn" data-act="imp-open">Aus anderer App importieren</button><button class="btn" data-act="scan">Papierlogbuch scannen</button></div></div></div>`;
   return `<div class="wrap">${head}
-    <div class="search">${I.search}<input id="q" type="search" placeholder="Platz, Kennzeichen, Notiz" value="${esc(ui.q)}" autocomplete="off"></div>
-    <div class="chips">${fns.map(k=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${ui.filter===k}">${k==='all'?'Alle':FN[k]}</button>`).join('')}</div>
-    ${ui.filter==='PIC'&&hasSpic?`<div class="subseg"><button data-act="sub" data-v="both" aria-pressed="${ui.sub==='both'}">PIC + SPIC</button><button data-act="sub" data-v="pic" aria-pressed="${ui.sub==='pic'}">Nur PIC</button><button data-act="sub" data-v="spic" aria-pressed="${ui.sub==='spic'}" style="--pic:var(--spic)">Nur SPIC</button></div>`:''}
+    <div class="stack"><div class="sfind"><div class="search">${I.search}<input id="q" type="search" placeholder="Platz, Flugzeug, Monat" aria-label="Flüge durchsuchen" value="${esc(ui.q)}" autocomplete="off"></div><button class="round${act?' on':''}" data-act="fopen" aria-expanded="${!!act}" aria-label="Filter">${I.tune}</button></div>
+    ${act?`<div class="chips">${fns.map(k=>`<button class="chip" data-act="filter" data-v="${k}" aria-pressed="${ui.filter===k}">${k==='all'?'Alle':FN[k]}</button>`).join('')}</div>`:''}
+    ${act&&ui.filter==='PIC'&&hasSpic?`<div class="subseg"><button data-act="sub" data-v="both" aria-pressed="${ui.sub==='both'}">PIC + SPIC</button><button data-act="sub" data-v="pic" aria-pressed="${ui.sub==='pic'}">Nur PIC</button><button data-act="sub" data-v="spic" aria-pressed="${ui.sub==='spic'}">Nur SPIC</button></div>`:''}</div>
     ${keys.length?keys.map(k=>{ const open=q||ui.open.has(k),fl=g[k];
-      return `<div class="sec"><button class="mhead" data-act="month" data-k="${k}" aria-expanded="${!!open}"><span><b>${MONL[+k.slice(5)-1]} ${k.slice(0,4)}</b> <span class="muted small">${fl.length} ${fl.length===1?'Flug':'Flüge'}</span></span>
-        <span class="num" style="font-weight:600">${fmt(totals(fl).all)}</span>${I.chev}</button>${open?`<div class="rows">${fl.map(rowHtml).join('')}</div>`:''}</div>`; }).join('')
-      :vfl.length?`<div class="card muted">Keine Treffer.</div>`:`<div class="card"><b>Noch keine Flüge${vb?' in diesem Logbuch':''}</b><p class="muted small" style="margin:4px 0 14px">Neue Flüge und gescannte Seiten landen hier.</p><div class="hrow"><button class="btn primary" data-act="new">Flug eintragen</button><button class="btn" data-act="scan">Seiten scannen</button></div></div>`}</div>`;
+      return `<div class="sec"><button class="mhead" data-act="month" data-k="${k}" aria-expanded="${!!open}"><b>${MONL[+k.slice(5)-1]} ${k.slice(0,4)}</b><span class="num muted" style="font-weight:600">${fmt(totals(fl).all)}</span>${I.chev}</button>${open?`<div class="rows">${fl.map((f,i)=>rowHtml(f,{day:1,same:i&&dDate(fl[i-1])===dDate(f)})).join('')}</div>`:''}</div>`; }).join('')
+      :'<div class="card muted">Keine Treffer.</div>'}</div>`;
 }
 function detailView(){
   const f=S.flights.find(x=>x.id===ui.id); if(!f){ ui.view=null; return homeView(); }
   const a=acOf(f.reg),cm=ctrMin(f),tz=S.settings.tz;
-  const lands=[...(f.stops||[]).map(s=>`<div class="st"><span><b>${esc(s.icao)}</b> <span class="muted">${KIND[s.kind][0]}</span></span><b class="num">${s.n}×</b></div>`),
+  const lands=[...(f.stops||[]).map(s=>`<div class="st"><span><b>${esc(s.icao)}</b> <span class="muted">${KIND[s.kind][0]}${s.night?', Nacht':''}</span></span><b class="num">${s.n}×</b></div>`),
     `<div class="st"><span><b>${esc(f.arr)}</b> <span class="muted">Zielflugplatz${+f.ln?', Tag':''}</span></span><b class="num">${f.ld||0}×</b></div>`,
     ...(+f.ln?[`<div class="st"><span><b>${esc(f.arr)}</b> <span class="muted">Zielflugplatz, Nacht</span></span><b class="num">${f.ln}×</b></div>`]:[])].join('');
   const crewL=f.fn==='DUAL'?'Fluglehrer':f.fn==='SPIC'?'Aufsicht':f.fn==='SIC'?'Kommandant':'Crew';
   return `<div class="wrap">
-    <div class="topline" style="justify-content:flex-end"><div class="hrow"><button class="btn" data-act="again">Nochmal fliegen</button><button class="btn" data-act="edit">Bearbeiten</button></div></div>
-    <div><div class="eyebrow">${dlong(f.date)}</div><h1 class="lt">${title(f)}</h1></div>
+    ${phead(title(f),dlong(dDate(f))+(f.fno?' · '+esc(f.fno):''))}
     ${(f.photos||[]).length?`<div class="gal">${f.photos.map((p,i)=>`<button data-act="photo" data-group="flight:${f.id}" data-i="${i}" aria-label="Foto ${i+1} öffnen"><img src="${p}" alt="Foto ${i+1}"></button>`).join('')}</div>`:''}
     ${mapSvg(f)}
     <div class="apchips">${[...new Set(codesOf(f))].map(c=>`<button class="chip mono" data-act="open-ap" data-v="${esc(c)}">${esc(c)}${apItems(c).length?` · ${apItems(c).length} Briefing`:''}</button>`).join('')}</div>
@@ -1162,29 +1483,45 @@ function detailView(){
       <div class="kv"><span>Flugzeit</span><b class="num" style="font-size:28px">${fmt(flightMin(f))}</b></div>
       <div class="kv"><span>Funktion</span><b><span class="tag" style="--c:${COL[f.fn]};height:28px;font-size:14px">${f.fn==='SPIC'?'PIC · Solo (SPIC)':FN[f.fn]}</span></b></div>
       ${timeKV(f,'out','Off-Block')}${timeKV(f,'inn','On-Block')}
-      <div class="kv"><span>Flugzeug</span><b>${esc(f.reg)}</b>${(f.type||realType(a))?`<div class="muted small">${esc(f.type||realType(a))}</div>`:''}</div>
+      <div class="kv"><span>Flugzeug</span><b>${esc(f.reg)}</b>${(f.type||realType(a))?`<div class="muted small">${esc(f.type||realType(a))} · ${CLS[acClass(f)]}</div>`:''}</div>
       ${f.crew?`<div class="kv"><span>${crewL}</span><b>${esc(f.crew)}</b></div>`:''}
       ${f.pf?`<div class="kv"><span>Rolle</span><b>${f.pf==='PF'?'Pilot Flying':'Pilot Monitoring'}</b></div>`:''}
       ${+f.night?`<div class="kv"><span>Nacht</span><b class="num">${fmt(+f.night)}</b></div>`:''}
       ${+f.ifr?`<div class="kv"><span>IFR</span><b class="num">${fmt(+f.ifr)}</b></div>`:''}
+      ${+f.instr?`<div class="kv"><span>Fluglehrerzeit</span><b class="num">${fmt(+f.instr)}</b></div>`:''}
+      ${timeKV(f,'to','Start')}${timeKV(f,'ldt','Landung')}
+      ${f.crew2?`<div class="kv"><span>Weitere Crew</span><b>${esc(f.crew2)}</b></div>`:''}
+      ${fieldHas(f,'apps')?`<div class="kv"><span>Anflüge</span><b>${esc(appsTxt(f.apps))}</b></div>`:''}
+      ${+f.hold?`<div class="kv"><span>Holdings</span><b class="num">${+f.hold}</b></div>`:''}
+      ${+f.pax?`<div class="kv"><span>Passagiere</span><b class="num">${+f.pax}</b></div>`:''}
+      ${[['fuelReq','Treibstoff benötigt'],['fuelBlk','Treibstoff an Bord'],['fuelUsed','Treibstoff verbraucht']].map(([k,l])=>+f[k]?`<div class="kv"><span>${l}</span><b class="num">${+f[k]} <small class="muted">${f.fuelU||'l'}</small></b></div>`:'').join('')}
+      ${f.deice?`<div class="kv"><span>Enteisung</span><b>Ja</b></div>`:''}
     </div></div>
+    ${f.sig?`<div class="sec"><h2>Unterschrift</h2><div class="card stack"><div class="sigbox"><img src="${f.sig.img}" alt="Unterschrift ${esc(f.sig.name)}"></div><div class="sechead small"><span class="muted">${esc(f.sig.name||'Fluglehrer')} · ${dnum(f.sig.at)}</span><button class="link" data-act="sig-rm" style="padding:0">Entfernen</button></div></div></div>`
+      :fieldOn('sig')&&(f.fn==='DUAL'||f.fn==='SPIC')?`<button class="card mecard" style="grid-template-columns:minmax(0,1fr) 18px" data-act="sig"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:17px">Unterschreiben lassen</b><span class="muted small">Dein Fluglehrer bestätigt den Flug hier</span></span><svg class="chr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`:''}
     ${f.deb?`<div class="sec"><h2>Debriefing</h2><div class="card stack">${debViewHtml(f.deb)}</div></div>`:''}
     ${f.note?`<div class="card"><div class="eyebrow" style="margin-bottom:4px">Notiz</div>${esc(f.note).replace(/\n/g,'<br>')}</div>`:''}
     <div class="sec"><h2>Landungen <span class="muted num">${landings(f)}</span></h2><div class="rows">${lands}</div></div>
     ${f.ctr?`<div class="sec"><h2>Flugzeitzähler</h2><div class="counter"><div><span>Start</span><b>${fmtC(f.cs)}</b></div><div><span>Ende</span><b>${fmtC(f.ce)}</b></div><div class="d"><span>Differenz</span><b>${cm!=null?fmt(cm):'—'}</b></div></div></div>`:''}
-    <div>${ui.askDelete?`<div class="hrow"><button class="btn" style="background:var(--bad);color:#fff" data-act="delete-yes">Endgültig löschen</button><button class="btn" data-act="delete-no">Abbrechen</button></div>`:`<button class="btn danger" data-act="delete">Flug löschen</button>`}</div>
+    <div>${ui.askDelete?`<div class="hrow"><button class="btn" style="background:var(--bad);color:#fff" data-act="delete-yes">Endgültig löschen</button><button class="btn" data-act="delete-no">Abbrechen</button></div>`:`<div class="stack">${f.dep!==f.arr?'<button class="btn lg" data-act="flight-back">Rückflug eintragen</button>':''}<button class="btn lg" data-act="again">Nochmal eintragen</button><button class="btn danger" data-act="delete" style="align-self:center">Flug löschen</button></div>`}</div>
   </div>`;
 }
 function blankDraft(){
   const last=sorted()[0],r=role();
   let fn=last?last.fn:r.fns[0]; const vbk=ui.tab==='flights'&&ui.book&&bookOf(ui.book), book=vbk&&!vbk.closed?vbk.id:S.activeBook; if(fn==='SPIC'&&S.profile.role!=='student') fn='PIC'; if(!r.fns.includes(fn)&&fn!=='SPIC') fn=r.fns[0];
   return {id:null,date:todayIso(),reg:'',type:'',dep:'',arr:'',stops:[],out:'',inn:'',fn,ld:1,ln:0,crew:'',
-    note:'',night:0,ifr:0,pf:S.profile.role==='pro'?'PF':'',track:null,photos:[],ctr:false,cs:null,ce:null,book};
+    note:'',night:0,ifr:0,pf:fieldOn('pf')?'PF':'',fno:'',crew2:'',apps:{},hold:0,pax:0,to:'',ldt:'',track:null,photos:[],ctr:false,cs:null,ce:null,book};
 }
+// Nacht nach EASA: Sonne mehr als 6 Grad unter dem Horizont, minutenweise entlang der Luftlinie
+function sunAlt(ms,la,lo){ const r=Math.PI/180,d=ms/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*r,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-3.6e-7*d)*r;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dc=Math.asin(Math.sin(e)*Math.sin(L)),h=((18.697374558+24.06570982441908*d)*15+lo)*r-ra; return Math.asin(Math.sin(la*r)*Math.sin(dc)+Math.cos(la*r)*Math.cos(dc)*Math.cos(h))/r; }
+function nightMin(d){ const a=AP[resolveIcao(d.dep)],b=AP[resolveIcao(d.arr)],m=blockMin(d); if(!a||!b||!m) return null; const day=isUtcAt(d.dep)?d.date:utcDate(d.date,d.out,d.dep), t0=Date.parse(day+'T'+d.out+':00Z'); let n=0;
+  for(let i=0;i<m;i++){ const q=(i+.5)/m; if(sunAlt(t0+(i+.5)*6e4,a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q)<-6) n++; } return n; }
 function stepper(k,v,min){ return `<div class="stepper"><button data-act="step" data-k="${k}" data-d="-1" aria-label="Weniger" ${v<=min?'disabled style="opacity:.35"':''}>−</button><b>${v}</b><button data-act="step" data-k="${k}" data-d="1" aria-label="Mehr">+</button></div>`; }
 function typeSugHtml(d){ if(acOf(d.reg)&&realType(acOf(d.reg))) return ''; const s=similarType(d.reg); if(!s||s.type===d.type) return '';
   return `<button class="toggle" style="padding:12px 16px" data-act="type-sug" data-v="${esc(s.type)}"><span><b>${esc(s.type)} übernehmen?</b><span class="muted small">Ähnliches Kennzeichen wie ${esc(s.from)}</span></span><span class="chip" style="height:32px;display:inline-flex;align-items:center">Übernehmen</span></button>`; }
-function updateType(){ const reg=$('#f-reg').value.toUpperCase().trim(),t=$('#f-type'),a=acOf(reg);
+const fixReg=el=>{ const P=regPrefix(),v=el.value.toUpperCase(); if(P&&v.startsWith(P)&&/^([A-Z0-9]{1,2}-|N\d)/.test(v.slice(P.length))) el.value=v.slice(P.length); };
+function updateType(){ fixReg($('#f-reg')); const reg=$('#f-reg').value.toUpperCase().trim(),t=$('#f-type'),a=acOf(reg);
   if(a&&realType(a)){ if(!t.value||t.dataset.auto==='1'){ t.value=realType(a); t.dataset.auto='1'; } }
   else if(t.dataset.auto==='1'){ t.value=''; t.dataset.auto=''; }
   ui.draft.reg=reg; ui.draft.type=t.value; $('#typesug').innerHTML=typeSugHtml(ui.draft); }
@@ -1206,13 +1543,13 @@ function showSugg(inp){ const box=$('#sg-'+inp.id); if(!box) return; const v=inp
   else if(inp.id==='f-reg'){ const q=v.toUpperCase().trim(); html=S.aircraft.filter(a=>a.reg.startsWith(q)&&a.reg!==q).slice(0,5).map(a=>`<button data-act="sugg" data-for="f-reg" data-v="${esc(a.reg)}"><b class="num">${esc(a.reg)}</b><span>${esc(realType(a))}</span></button>`).join(''); }
   box.innerHTML=html; box.hidden=!html; }
 function formRefresh(){ syncDraft(); const d=ui.draft;
-  $('#briefs').innerHTML=briefsHtml(d); $('#times').innerHTML=timesHtml(d); $('#ldlabel').textContent='Am Zielflugplatz'+(d.arr?' '+d.arr:'');
+  $('#briefs').innerHTML=briefsHtml(d); timesRefresh(d); $('#ldlabel').textContent='Am Zielflugplatz'+(d.arr?' '+d.arr:'');
   if($('#ctrsug')) $('#ctrsug').innerHTML=ctrSuggestHtml(d);
   document.querySelectorAll('[data-act="reg"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===d.reg))); }
 const DEBK={pos:['+','var(--ok)','Was lief gut?'],main:['!','var(--warn)','Hauptschwierigkeit'],neg:['−','var(--bad)','Was lief nicht so gut?']};
 function debRow(kind,id,val,rm){ const [sym,c,ph]=DEBK[kind];
   return `<div class="debrow"><i style="--c:${c}">${sym}</i><input id="${id}" value="${esc(val)}" placeholder="${ph}" autocomplete="off">${rm?`<button class="x" data-act="deb-rm" data-v="${id}" aria-label="Punkt entfernen">✕</button>`:'<span></span>'}</div>`; }
-function debFormHtml(b){ return `<div class="card stack">
+function debFormHtml(b){ return `<div class="stack">
   ${b.pos.map((x,i)=>debRow('pos','deb-pos-'+i,x,i>=2)).join('')}
   ${debRow('main','deb-main',b.main,false)}
   ${b.neg.map((x,i)=>debRow('neg','deb-neg-'+i,x,i>=1)).join('')}
@@ -1222,82 +1559,86 @@ function debViewHtml(b){ const row=(k,t)=>{ const [sym,c]=DEBK[k]; return `<div 
   return [...b.pos.map(x=>row('pos',x)),...(b.main?[row('main',b.main)]:[]),...b.neg.map(x=>row('neg',x))].join(''); }
 function lastFocus(){ return sorted().find(f=>f.deb&&f.deb.main); }
 function focusHtml(){ const f=lastFocus(); if(!f) return '';
-  return `<div class="focus"><span class="muted small" style="font-weight:600">Fokus für deinen nächsten Flug</span><b>${esc(f.deb.main)}</b><span class="muted small">${dmid(f.date)} · ${title(f)}</span></div>`; }
-function timesHtml(d){ const isU=S.settings.tz==='UTC';
-  const tb=(k,l)=>{ const u=d[k],loc=u?toLocal(u,k==='out'?d.dep:d.arr,d.date):'';
-    if((S.settings.timeIn||'both')==='wheel') return `<div class="field"><span>${l}</span><button class="datebtn time" data-act="wheel" data-f="${k}">${u?`<span>${isU?u:loc}<small class="tsub">${isU?'Lokal '+loc:'UTC '+u}</small></span>`:'<span class="ph">Wählen</span>'}<em>${isU?'UTC':'Lokal'}</em></button></div>`;
-    return `<div class="field"><span>${l}</span>${timeInputHtml('t-'+k,isU?u:loc,k,null,isU?'UTC':'Lokal')}<small class="tsub" id="ts-${k}">${u?(isU?'Lokal '+loc:'UTC '+u):''}</small></div>`; };
+  return `<div class="focus"><span class="muted small" style="font-weight:600">Fokus für deinen nächsten Flug</span><b>${esc(f.deb.main)}</b></div>`; }
+const isUtcAt=ap=>S.settings.tz==='UTC'||!tzKnown(ap);
+function tsTxt(d,k){ const u=d[k],ap=k==='out'?d.dep:d.arr; if(!u) return ''; if(!tzKnown(ap)) return 'Zeitzone unbekannt'; if(S.settings.tz==='UTC') return 'Lokal '+toLocal(u,ap,d.date);
+  const x=k==='out'?utcDate(d.date,u,ap):d.date; return 'UTC '+u+(x!==d.date?' am '+dnum(x).slice(0,6):''); }
+function timesHtml(d){
+  const tb=(k,l)=>{ const ap=k==='out'?d.dep:d.arr,isU=isUtcAt(ap),u=d[k],loc=u?toLocal(u,ap,d.date):'',lb=`<span id="tl-${k}">${l} ${isU?'UTC':'lokal'}</span>`;
+    if((S.settings.timeIn||'both')==='wheel') return `<div class="field">${lb}<button class="datebtn time" data-act="wheel" data-f="${k}">${u?`<span>${isU?u:loc}</span>`:'<span class="ph">Wählen</span>'}</button><small class="tsub">${tsTxt(d,k)}</small></div>`;
+    return `<div class="field">${lb}${timeInputHtml('t-'+k,isU?u:loc,k,null,isU?'UTC':'Lokal')}<small class="tsub" id="ts-${k}">${tsTxt(d,k)}</small></div>`; };
   return tb('out','Off-Block')+tb('inn','On-Block'); }
+// Beim Wechsel des Platzes nur Texte anpassen, damit der Tipp ins Zeitfeld nicht verloren geht
+function timesRefresh(d){ if((S.settings.timeIn||'both')==='wheel'){ $('#times').innerHTML=timesHtml(d); return; }
+  ['out','inn'].forEach(k=>{ const ap=k==='out'?d.dep:d.arr,isU=isUtcAt(ap),i=$('#t-'+k); $('#tl-'+k).textContent=(k==='out'?'Off-Block ':'On-Block ')+(isU?'UTC':'lokal'); $('#ts-'+k).textContent=tsTxt(d,k); if(i&&document.activeElement!==i&&d[k]) i.value=isU?d[k]:toLocal(d[k],ap,d.date); }); }
 function briefsHtml(d){
   const briefs=[...new Set(codesOf(d).filter(c=>c&&apItems(c).length&&c!==d.dep))];
   return briefs.map(c=>`<div class="brief"><b>Dein Briefing für ${esc(c)}</b> <span class="muted small">${esc(apName(c))}</span><ol>${apItems(c).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
 }
 function ctrSuggestHtml(d){ const lc=lastCounter(d.reg,d.id);
-  return `<p>${lc!=null?`<b>Zählerstand übernehmen?</b><br><span class="muted small">${esc(d.reg)} stand zuletzt auf <span class="num">${fmtC(lc)}</span>.</span>`:`<b>Optional</b><br><span class="muted small">Falls deine Flugschule oder dein Verein Zählerstände verlangt.</span>`}</p><button class="btn primary sm" data-act="ctr-on">Hinzufügen</button>`; }
+  return `<p>${lc!=null?`<b>Zählerstand übernehmen?</b><br><span class="muted small">${esc(d.reg)} stand zuletzt auf <span class="num">${fmtC(lc)}</span>.</span>`:`<span class="muted small">Falls deine Flugschule oder dein Verein Zählerstände verlangt.</span>`}</p><button class="btn sm" data-act="ctr-on">Hinzufügen</button>`; }
 function formView(){
-  const d=ui.draft,r=role(),tz=S.settings.tz;
+  const d=ui.draft,r=role(),on=k=>fieldOn(k)||fieldHas(d,k);
   const isPIC=d.fn==='PIC'||d.fn==='SPIC',segs=[...new Set([...r.fns,d.fn==='SPIC'?'PIC':d.fn])];
-  const crewL=d.fn==='DUAL'?'Fluglehrer':d.fn==='SPIC'?'Aufsicht durch Fluglehrer':d.fn==='SIC'?'Kommandant (PIC)':S.profile.role==='pro'?'Co-Pilot':null;
-  const lc=lastCounter(d.reg,d.id);
-  return `<div class="topbar"><button class="link" data-act="back" style="text-decoration:none;justify-self:start">Abbrechen</button><span class="ttl">${d.id?'Flug bearbeiten':'Neuer Flug'}</span><button class="btn primary sm r" data-act="save-flight">Sichern</button></div>
-  <div class="wrap" style="padding-top:8px">
-   <div class="sec"><h2>Wann und womit</h2>
-    <button class="datebtn" data-act="pick" data-target="flight"><span>${dlong(d.date)}</span>${I.cal}</button>
-    ${S.aircraft.length?`<div class="chips">${S.aircraft.map(a=>`<button class="chip mono" data-act="reg" data-v="${esc(a.reg)}" aria-pressed="${d.reg===a.reg}">${esc(a.reg)}</button>`).join('')}</div>`:''}
+  const crewL=d.fn==='DUAL'?'Fluglehrer':d.fn==='SPIC'?'Aufsicht durch Fluglehrer':d.fn==='SIC'?'Kommandant (PIC)':S.profile.role==='pro'?'Co-Pilot':d.crew?'Crew':null;
+  const sec=(t,c)=>`<div class="sec"><h2>${t}</h2><div class="card stack fsec">${c}</div></div>`;
+  const tin=(k,l)=>{ const u=d[k],isU=isUtcAt(k==='to'?d.dep:d.arr); return `<div class="field"><span>${l} ${isU?'UTC':'lokal'}</span><div class="tfield"><input id="t-${k}" class="mono timein" inputmode="numeric" placeholder="--:--" maxlength="5" data-tk="${k}" value="${u?(isU?u:toLocal(u,k==='to'?d.dep:d.arr,d.date)):''}" autocomplete="off" aria-label="${l}"><em>${isU?'UTC':'Lokal'}</em></div></div>`; };
+  const cnt=(k,l)=>`<div class="ldrow"><b>${l}</b>${stepper(k,+d[k]||0,0)}</div>`;
+  const nums=(k,l)=>`<label class="field"><span>${l}</span><input id="f-${k}" class="mono" inputmode="decimal" placeholder="0" value="${d[k]||''}"></label>`;
+  const flug=[on('fno')?`<label class="field"><span>Flugnummer</span><input id="f-fno" class="mono" value="${esc(d.fno||'')}" placeholder="LX1234" autocomplete="off"></label>`:'',
+    on('crew2')?`<label class="field"><span>Weitere Crew</span><input id="f-crew2" value="${esc(d.crew2||'')}" placeholder="Namen, mit Komma getrennt" autocomplete="off"></label>`:'',
+    on('pax')?cnt('pax','Passagiere'):'',
+    on('hold')?cnt('hold','Holdings'):'',
+    on('apps')?`<div class="field"><span>Anflüge</span>${Object.entries(d.apps||{}).map(([k,n])=>`<div class="ldrow"><b>${k}</b>${stepper('app:'+k,n,0)}</div>`).join('')}<div class="chips wrapchips">${APPT.filter(k=>!(d.apps||{})[k]).map(k=>`<button class="chip" data-act="app-add" data-v="${k}">+ ${k}</button>`).join('')}</div></div>`:'',
+    on('fuel')?`<div class="field"><div class="ldrow"><span class="muted small" style="font-weight:600">Treibstoff</span><div class="subseg">${['l','kg','USG'].map(u=>`<button data-act="fuel-u" data-v="${u}" aria-pressed="${(d.fuelU||S.settings.fuelU||'l')===u}">${u}</button>`).join('')}</div></div><div class="form" style="grid-template-columns:repeat(3,minmax(0,1fr))">${nums('fuelReq','Benötigt')}${nums('fuelBlk','An Bord')}${nums('fuelUsed','Verbraucht')}</div></div>`:'',
+    on('deice')?`<button class="toggle" data-act="deice" aria-pressed="${!!d.deice}"><b>Vor dem Abflug enteist</b><span class="sw"></span></button>`:''].filter(Boolean).join('');
+  const ob=S.books.filter(b=>!b.closed||b.id===d.book);
+  const ph=on('photos'),tr=on('track');
+  const noteOn=d.note||(ui.fx&&ui.fx.has('note'));
+  const noti=[noteOn?`<label class="field"><span>Notiz</span><textarea id="f-note" rows="3" placeholder="Was du sonst noch festhalten willst">${esc(d.note||'')}</textarea></label>`:'',
+    (d.photos||[]).length?`<div class="thumbs">${d.photos.map((p,i)=>`<div><img src="${p}" alt="Foto ${i+1}"><button data-act="rm-photo" data-i="${i}" aria-label="Foto entfernen">✕</button></div>`).join('')}</div>`:'',
+    d.track?`<div class="ldrow"><span>ForeFlight-Track geladen</span><button class="link" data-act="rm-track">Entfernen</button></div>`:''].filter(Boolean).join('');
+  const more=[on('counter')&&!d.ctr?'<button class="chip" data-act="ctr-on">+ Zähler</button>':'',on('deb')&&!d.deb?'<button class="chip" data-act="deb-on">+ Debriefing</button>':'',on('note')&&!noteOn?'<button class="chip" data-act="fx" data-v="note">+ Notiz</button>':'',
+    ph?'<span class="chip filebtn">+ Fotos<input id="f-photo" type="file" accept="image/*" multiple aria-label="Fotos hinzufügen"></span>':'',tr&&!d.track?'<span class="chip filebtn">+ ForeFlight-Track<input id="f-file" type="file" accept=".gpx,.kml,.xml" aria-label="ForeFlight-Track importieren"></span>':''].filter(Boolean).join('');
+  return `<div class="topbar"><button class="link" data-act="back" style="justify-self:start">Abbrechen</button><span class="ttl">${d.id?'Flug bearbeiten':'Neuer Flug'}</span><button class="round" data-act="fields-open" aria-label="Felder anpassen">${I.tune}</button></div>
+  <div class="wrap formpad" style="padding-top:8px">
+   ${sec('Flug',`<button class="datebtn" data-act="pick" data-target="flight"><span>${dlong(d.date)}</span>${I.cal}</button>
+    ${S.aircraft.length?`<div class="chips wrapchips">${S.aircraft.slice(0,6).map(a=>`<button class="chip mono" data-act="reg" data-v="${esc(a.reg)}" aria-pressed="${d.reg===a.reg}">${esc(a.reg)}</button>`).join('')}</div>`:''}
     <div class="form"><label class="field"><span>Kennzeichen</span><input id="f-reg" class="mono sg" value="${esc(d.reg)}" placeholder="${regPrefix()||'D-E'}XXX" autocomplete="off"><div class="sugg" id="sg-f-reg" hidden></div></label>
-     <label class="field"><span>Muster</span><input id="f-type" class="sg" value="${esc(d.type||'')}" placeholder="z. B. DA40 NG" autocomplete="off" data-auto="${d.type&&realType(acOf(d.reg))===d.type?'1':''}"><div class="sugg" id="sg-f-type" hidden></div></label></div>
+     <label class="field"><span>Muster</span><input id="f-type" class="sg" value="${esc(d.type||'')}" placeholder="z. B. DA40" autocomplete="off" data-auto="${d.type&&realType(acOf(d.reg))===d.type?'1':''}"><div class="sugg" id="sg-f-type" hidden></div></label></div>
     <div id="typesug">${typeSugHtml(d)}</div>
-   </div>
-   <div class="sec"><h2>Strecke</h2>
-    <div class="form"><label class="field"><span>Von</span><input id="f-dep" class="mono icao sg" value="${esc(d.dep)}" placeholder="ICAO oder Ort" autocomplete="off"><div class="sugg" id="sg-f-dep" hidden></div></label>
-     <label class="field"><span>Nach</span><input id="f-arr" class="mono icao sg" value="${esc(d.arr)}" placeholder="ICAO oder Ort" autocomplete="off"><div class="sugg" id="sg-f-arr" hidden></div></label></div>
-    ${recentAirports().length?`<div class="chips">${recentAirports().map(c=>`<button class="chip mono" data-act="ap" data-v="${c}">${c}</button>`).join('')}</div>`:''}
+    <div class="form"><label class="field"><span>Von</span><input id="f-dep" class="mono icao sg" value="${esc(d.dep)}" placeholder="ICAO, Ort" autocomplete="off"><div class="sugg" id="sg-f-dep" hidden></div></label>
+     <label class="field"><span>Nach</span><input id="f-arr" class="mono icao sg" value="${esc(d.arr)}" placeholder="ICAO, Ort" autocomplete="off"><div class="sugg" id="sg-f-arr" hidden></div></label></div>
+    ${recentAirports().length?`<div class="chips wrapchips">${recentAirports().slice(0,5).map(c=>`<button class="chip mono" data-act="ap" data-v="${c}">${c}</button>`).join('')}</div>`:''}
     <div id="briefs" class="stack">${briefsHtml(d)}</div>
-   </div>
-   <div class="sec"><h2>Zeiten</h2>
-    <div class="form" id="times">${timesHtml(d)}</div>
-    <div class="result"><span>Flugzeit fürs Logbuch</span><b id="blk">${blockMin(d)!=null?fmt(blockMin(d)):'—'}</b></div>
-    <div class="field"><span>Funktion</span><div class="seg">${segs.map(k=>`<button data-act="fn" data-v="${k}" aria-pressed="${k==='PIC'?isPIC:d.fn===k}">${FN[k]}</button>`).join('')}</div></div>
-    ${isPIC&&S.profile.role==='student'?`<button class="toggle" data-act="spic" aria-pressed="${d.fn==='SPIC'}"><span><b>Solo unter Aufsicht (SPIC)</b><span class="muted small">Zählt im Papierlogbuch als PIC, hier getrennt ausgewertet.</span></span><span class="sw"></span></button>`:''}
-    ${crewL?`<label class="field"><span>${crewL}</span><input id="f-crew" value="${esc(d.crew)}" autocomplete="off"></label>`:''}
-    ${S.profile.role==='pro'?`<div class="field"><span>Rolle im Cockpit</span><div class="seg"><button data-act="pf" data-v="PF" aria-pressed="${d.pf==='PF'}">Pilot Flying</button><button data-act="pf" data-v="PM" aria-pressed="${d.pf==='PM'}">Pilot Monitoring</button></div></div>`:''}
-    <details class="card" style="padding:14px 16px" ${(+d.night||+d.ifr)?'open':''}><summary><span><b>Nacht- und IFR-Zeit</b><br><span class="muted small">${S.profile.role==='student'?'Brauchst du erst mit Nachtflug- oder IR-Ausbildung':'Nur eintragen, wenn zutreffend'}</span></span>${chevSm}</summary>
-     <div class="stack" style="margin-top:14px">
-      <div class="info"><b>Nachtzeit</b> ist die Flugzeit zwischen dem Ende der bürgerlichen Abenddämmerung und dem Beginn der Morgendämmerung, grob ab 30 Minuten nach Sonnenuntergang. Relevant ab der Nachtflugberechtigung (NVFR) bzw. deren Ausbildung.<br><br><b>IFR-Zeit</b> ist die Flugzeit, die du nach Instrumentenflugregeln fliegst, also mit IFR-Flugplan. Dafür brauchst du eine Instrumentenflugberechtigung (IR) oder bist in der Ausbildung dazu.</div>
-      <div class="form"><label class="field"><span>Nacht</span><input id="f-night" class="mono" inputmode="numeric" placeholder="0:00" value="${durIn(+d.night)}"></label>
-       <label class="field"><span>IFR</span><input id="f-ifr" class="mono" inputmode="numeric" placeholder="0:00" value="${durIn(+d.ifr)}"></label>
-       <button class="btn sm" data-act="all-night">Ganzer Flug</button><button class="btn sm" data-act="all-ifr">Ganzer Flug</button></div></div></details>
-   </div>
-   <div class="sec"><h2>Landungen</h2>
-    ${d.stops.map((s,i)=>`<div class="ldcard"><div class="ldtop"><label class="field"><span>Zwischenlandung</span><input id="s-icao-${i}" class="mono icao sg" value="${esc(s.icao)}" placeholder="ICAO oder Ort" autocomplete="off"><div class="sugg" id="sg-s-icao-${i}" hidden></div></label>
+    ${ob.length>1?`<div class="field"><span>Logbuch</span><div class="chips wrapchips">${ob.map(b=>`<button class="chip" data-act="d-book" data-v="${b.id}" aria-pressed="${(d.book||S.activeBook)===b.id}">${esc(b.name)}</button>`).join('')}</div></div>`:''}`)}
+   ${sec('Zeiten',`<div class="form" id="times">${timesHtml(d)}</div>
+    ${on('toldt')?`<div class="form">${tin('to','Start')}${tin('ldt','Landung')}</div>`:''}
+    ${on('night')||on('ifr')?`<div class="form">${on('night')?`<label class="field"><span>Nacht</span><input id="f-night" class="mono" inputmode="numeric" placeholder="0:00" value="${durIn(+d.night)}"><button class="link small" data-act="calc-night" style="align-self:flex-start">Berechnen</button></label>`:''}
+       ${on('ifr')?`<label class="field"><span>IFR</span><input id="f-ifr" class="mono" inputmode="numeric" placeholder="0:00" value="${durIn(+d.ifr)}"><button class="link small" data-act="all-ifr" style="align-self:flex-start">Ganzer Flug</button></label>`:''}</div>`:''}
+    ${on('instr')?`<label class="field"><span>Fluglehrerzeit</span><input id="f-instr" class="mono" inputmode="numeric" placeholder="0:00" value="${durIn(+d.instr)}"></label>`:''}
+    ${d.dur&&!d.out&&!d.inn?`<label class="field"><span>Gesamtzeit (ohne Uhrzeiten)</span><input id="f-dur" class="mono" inputmode="numeric" value="${durIn(+d.dur)}"></label>`:''}`)}
+   ${sec('Landungen',`${d.stops.map((s,i)=>`<div class="ldcard"><div class="ldtop"><label class="field"><span>Zwischenlandung</span><input id="s-icao-${i}" class="mono icao sg" value="${esc(s.icao)}" placeholder="ICAO, Ort" autocomplete="off"><div class="sugg" id="sg-s-icao-${i}" hidden></div></label>
        ${stepper('stop:'+i,s.n,1)}<button class="x" data-act="rm-stop" data-i="${i}" aria-label="Zwischenlandung entfernen">✕</button></div>
-      <div class="seg">${Object.keys(KIND).map(k=>`<button data-act="stop-kind" data-i="${i}" data-v="${k}" aria-pressed="${s.kind===k}">${KIND[k][0]}</button>`).join('')}</div>
-      <div class="muted small">${KIND[s.kind][1]}</div></div>`).join('')}
-    <button class="dashed" data-act="add-stop">+ Zwischenlandung</button>
-    <div class="ldcard"><div class="muted small" style="font-weight:600" id="ldlabel">Am Zielflugplatz${d.arr?' '+esc(d.arr):''}</div>
-     <div class="ldrow"><b>Tag</b>${stepper('ld',d.ld,0)}</div><div class="ldrow"><b>Nacht</b>${stepper('ln',d.ln,0)}</div></div>
-    <div class="result"><span>Landungen gesamt</span><b id="ldg">${landings(d)}</b></div>
-   </div>
-   <div class="sec"><h2>Flugzeitzähler</h2>
-    ${!d.ctr?`<div class="card suggest" id="ctrsug">${ctrSuggestHtml(d)}</div>`
-    :`<div class="form"><label class="field"><span>Start</span><input id="f-cs" class="mono" type="number" step="0.1" inputmode="decimal" value="${d.cs??''}"></label>
+      <div class="seg">${Object.keys(KIND).map(k=>`<button data-act="stop-kind" data-i="${i}" data-v="${k}" aria-pressed="${s.kind===k}">${KIND[k][0]}</button>`).join('')}</div>${on('night')?`<button class="toggle" data-act="stop-night" data-i="${i}" aria-pressed="${!!s.night}"><b>Bei Nacht</b><span class="sw"></span></button>`:''}</div>`).join('')}
+    <div class="muted small" style="font-weight:600" id="ldlabel">Am Zielflugplatz${d.arr?' '+esc(d.arr):''}</div>
+    <div class="ldrow"><b>Tag</b>${stepper('ld',d.ld,0)}</div><div class="ldrow"><b>Nacht</b>${stepper('ln',d.ln,0)}</div>
+    <button class="dashed" data-act="add-stop">+ Zwischenlandung</button>`)}
+   ${sec('Funktion',`<div class="seg">${segs.map(k=>`<button data-act="fn" data-v="${k}" aria-pressed="${k==='PIC'?isPIC:d.fn===k}">${FN[k]}</button>`).join('')}</div>
+    ${isPIC&&S.profile.role==='student'?`<button class="toggle" data-act="spic" aria-pressed="${d.fn==='SPIC'}"><span><b>Solo unter Aufsicht (SPIC)</b><span class="muted small">Zählt im Papierlogbuch als PIC</span></span><span class="sw"></span></button>`:''}
+    ${crewL?`<label class="field"><span>${crewL}</span><input id="f-crew" value="${esc(d.crew)}" placeholder="Name" autocomplete="off"></label>`:''}
+    ${on('pf')?`<div class="field"><span>Rolle im Cockpit</span><div class="seg"><button data-act="pf" data-v="PF" aria-pressed="${d.pf==='PF'}">Pilot Flying</button><button data-act="pf" data-v="PM" aria-pressed="${d.pf==='PM'}">Pilot Monitoring</button></div></div>`:''}`)}
+   ${flug?sec('Weitere Angaben',flug):''}
+   ${d.ctr?sec('Flugzeitzähler',`<div class="form"><label class="field"><span>Start</span><input id="f-cs" class="mono" type="number" step="0.1" inputmode="decimal" value="${d.cs??''}"></label>
       <label class="field"><span>Ende</span><input id="f-ce" class="mono" type="number" step="0.1" inputmode="decimal" value="${d.ce??''}"></label></div>
       <div class="result"><span>Zählerdifferenz</span><b id="ctr-delta">—</b></div><div id="ctrhint" class="hint" hidden></div>
-      <button class="link" data-act="ctr-off" style="align-self:flex-start">Zähler entfernen</button>`}
-   </div>
-   <div class="sec"><h2>Debriefing <span class="muted" style="font-size:14px;font-weight:600">optional</span></h2>
-    ${d.deb?debFormHtml(d.deb):`<button class="dashed" data-act="deb-on">+ Debriefing hinzufügen</button><div class="muted small">Was lief gut, was war die Hauptschwierigkeit, was lief nicht so gut? Die Hauptschwierigkeit erscheint beim nächsten Flug als Fokus.</div>`}
-   </div>
-   <div class="sec"><h2>Fotos und Notiz</h2>
-    ${(d.photos||[]).length?`<div class="thumbs">${d.photos.map((p,i)=>`<div><img src="${p}" alt="Foto ${i+1}"><button data-act="rm-photo" data-i="${i}" aria-label="Foto entfernen">✕</button></div>`).join('')}</div>`:''}
-    <div class="hrow"><span class="btn filebtn">Fotos hinzufügen<input id="f-photo" type="file" accept="image/*" multiple aria-label="Fotos hinzufügen"></span>
-     <span class="btn filebtn">${d.track?'Track ersetzen':'ForeFlight-Track'}<input id="f-file" type="file" accept=".gpx,.kml,.xml" aria-label="ForeFlight-Track importieren"></span>
-     ${d.track?`<button class="link" data-act="rm-track">Track entfernen</button>`:''}</div>
-    ${(()=>{ const ob=S.books.filter(b=>!b.closed||b.id===d.book); return ob.length>1?`<div class="field"><span>Logbuch</span><div class="chips wrapchips">${ob.map(b=>`<button class="chip" data-act="d-book" data-v="${b.id}" aria-pressed="${(d.book||S.activeBook)===b.id}">${esc(b.name)}</button>`).join('')}</div></div>`:''; })()}
-    <label class="field"><span>Notiz zum Flug</span><textarea id="f-note" rows="3" placeholder="Was du sonst noch festhalten willst">${esc(d.note)}</textarea></label>
-   </div>
-   <button class="btn primary lg" data-act="save-flight">Flug sichern</button>
-  </div>`;
+      <button class="link" data-act="ctr-off" style="align-self:flex-start">Zähler entfernen</button>`):''}
+   ${d.deb?sec('Debriefing',debFormHtml(d.deb)):''}
+   ${noti?sec('Notiz und Dateien',noti):''}
+   ${more?`<div class="sec"><h2>Noch etwas?</h2><div class="chips wrapchips">${more}</div></div>`:''}
+   <button class="link" data-act="fields-open" style="align-self:center">Felder anpassen</button>
+  </div>
+  <div class="savebar fb"><div><div class="sum"><b id="blk">${flightMin(d)?fmt(flightMin(d)):'—'}</b><span id="ldg">${landings(d)} Ldg</span></div><button class="btn primary lg" data-act="save-flight">Flug sichern</button></div></div>`;
 }
 function libView(){
   const L=ui.lib||'num', sb=(k,l,on)=>`<button data-act="lib" data-v="${k}" aria-pressed="${on}">${l}</button>`;
@@ -1323,8 +1664,9 @@ function libView(){
      return `<div class="acc" id="ac-${esc(a.reg)}"><div class="img${a.photo?'':' empty'}">${a.photo?`<button data-act="photo" data-group="ac:${esc(a.reg)}" data-i="0" aria-label="Foto öffnen"><img src="${a.photo}" alt="${esc(a.reg)}"></button>`:`<span class="reg">${esc(a.reg)}</span>`}
        <label class="btn sm filebtn">${a.photo?'Foto ändern':'Foto'}<input type="file" accept="image/*" data-ac="${esc(a.reg)}"></label></div>
        <div class="body"><div style="min-width:0"><b style="font-size:18px" class="num">${esc(a.reg)}</b><input class="tinput" data-actype="${esc(a.reg)}" value="${esc(realType(a))}" placeholder="Muster eintragen" aria-label="Muster von ${esc(a.reg)}"></div>
-       ${lc!=null?`<div style="text-align:right"><span class="muted small">Zähler</span><div class="num" style="font-weight:600">${fmtC(lc)}</div></div>`:''}</div>
-       <div class="mini4"><div><b>${fl.length}</b><span>Flüge</span></div><div><b>${fmt(t.all)}</b><span>Stunden</span></div><div><b>${t.ld}</b><span>Landungen</span></div><div><b>${fl.length?dnum(fl.map(f=>f.date).sort().pop()).slice(0,5):'—'}</b><span>Zuletzt</span></div></div></div>`; }).join('')}</div>
+       ${lc!=null?`<div style="text-align:right;flex:none"><span class="muted small">Zähler</span><div class="num" style="font-weight:600">${fmtC(lc)}</div></div>`:''}</div>
+       <div style="padding:0 16px 14px"><div class="seg">${Object.entries({SE:'Einmot',ME:'Mehrmot',MP:'Multi-Pilot'}).map(([k,l])=>`<button data-act="ac-cls" data-reg="${esc(a.reg)}" data-v="${k}" aria-pressed="${acClass({reg:a.reg,type:realType(a)})===k}">${l}</button>`).join('')}</div></div>
+       <div class="mini4"><div><b>${fl.length}</b><span>Flüge</span></div><div><b>${fmt(t.all)}</b><span>Stunden</span></div><div><b>${t.ld}</b><span>Ldg</span></div><div><b>${fl.length?dnum(fl.map(f=>f.date).sort().pop()).slice(0,5):'—'}</b><span>Zuletzt</span></div></div></div>`; }).join('')}</div>
    <div class="sec"><h2>Flugzeug hinzufügen</h2><div class="card form">
     <label class="field"><span>Kennzeichen</span><input id="n-reg" class="mono" placeholder="${regPrefix()||'D-E'}XXX" autocomplete="off"></label>
     <label class="field"><span>Muster</span><input id="n-type" class="sg" placeholder="z. B. Cessna 172S" autocomplete="off"><div class="sugg" id="sg-n-type" hidden></div></label>
@@ -1337,9 +1679,9 @@ function airportView(){
   const ld=landingsAt(c,fl), dep=fl.filter(f=>f.dep===c).length, tgo=fl.reduce((s,f)=>s+(f.stops||[]).filter(x=>x.icao===c&&x.kind==='TGO').reduce((t,x)=>t+(+x.n||0),0),0);
   const regs=[...new Set(fl.map(f=>f.reg))], first=fl.length?fl[fl.length-1].date:null;
   return `<div class="wrap">
-    <div><div class="eyebrow num">${esc(c)}</div><h1 class="lt">${esc(apName(c)||c)}</h1></div>
-    <div class="stats"><div class="stat"><b>${fl.length}</b><span>Flüge</span></div><div class="stat"><b>${ld}</b><span>Landungen</span></div><div class="stat"><b style="font-size:17px;line-height:29px">${fl.length?dnum(fl[0].date):'—'}</b><span>Zuletzt</span></div></div>
-    ${fl.length?`<div class="rows"><div class="st"><span>Abflüge von hier</span><b class="num">${dep}</b></div><div class="st"><span>Davon Touch-and-Go</span><b class="num">${tgo}</b></div><div class="st"><span>Erster Besuch</span><b class="num">${dnum(first)}</b></div><div class="st"><span>Mit Flugzeugen</span><b class="num" style="text-align:right">${esc(regs.join(', '))}</b></div></div>`:''}
+    ${phead(esc(apName(c)||c),esc(c))}
+    <div class="stats"><div class="stat"><b>${fl.length}</b><span>Flüge</span></div><div class="stat"><b>${ld}</b><span>Landungen</span></div><div class="stat"><b>${fl.length?dnum(fl[0].date).slice(0,6):'—'}</b><span>Zuletzt</span></div></div>
+    ${fl.length?`<div class="rows"><div class="st"><span>Abflüge von hier</span><b class="num">${dep}</b></div><div class="st"><span>Touch-and-Go hier</span><b class="num">${tgo}</b></div><div class="st"><span>Erster Besuch</span><b class="num">${dnum(first)}</b></div><div class="st"><span>Mit Flugzeugen</span><b class="num" style="text-align:right">${esc(regs.join(', '))}</b></div></div>`:''}
     <div class="sec"><h2>Briefing-Punkte</h2>
       <div class="muted small">Was solltest du vor dem nächsten Anflug wissen? Rollwege, Freigaben, Pistenneigung, Verfahren.</div>
       ${a.items.length?`<div class="rows">${a.items.map((x,i)=>`<div class="bullet"><i>${i+1}</i><span>${esc(x)}</span><button data-act="rm-item" data-i="${i}" aria-label="Punkt entfernen">✕</button></div>`).join('')}</div>`:''}
@@ -1354,7 +1696,7 @@ function settingsView(){
   const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l,s])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`;
   const ms=docStatus(p.medical.exp), have=new Set(p.licenses.map(l=>l.t));
   const chevR='<svg class="chr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
-  const T={me:'Über dich',docs:'Medical und Lizenzen',remind:'Erinnerungen',books:'Logbücher',carry:'Übertrag',paper:'Scannen',input:'Zeiten und Eingabe',look:'Darstellung',data:'Daten und Export'};
+  const T={me:'Über dich',docs:'Medical und Lizenzen',remind:'Erinnerungen',books:'Logbücher',carry:'Übertrag',import:'Importieren',fields:'Felder beim Eintragen',paper:'Scannen',input:'Zeiten und Eingabe',look:'Darstellung',data:'Daten und Export'};
   const k=ui.psub;
   if(k&&T[k]){ let c='';
     if(k==='me') c=`<div class="card stack">
@@ -1364,7 +1706,7 @@ function settingsView(){
       <div class="field"><span>Ich bin</span>${seg('role',p.role,Object.entries(ROLES).map(([k,v])=>[k,v.l]))}</div>
       <div class="field"><span>${r.licQ}</span><div class="chips wrapchips">${r.lics.map(l=>`<button class="chip mono" data-act="lic" data-v="${l}" aria-pressed="${p.lic===l}">${l}</button>`).join('')}</div></div>
       ${LICINFO[p.lic]?`<div class="info"><b>${p.lic}</b> · ${LICINFO[p.lic]}</div>`:''}</div>`;
-    if(k==='docs') c=`<div class="sec"><h2>Medical</h2><div class="card stack">
+    if(k==='docs') c=(p.role!=='student'?(()=>{ const q=passengerRecency(),rv=sepReval(); return `<div class="sec"><h2>Aktuelle Flugerfahrung</h2><div class="rows"><div class="st"><div><b>Passagiere mitnehmen</b><div class="muted small">3 Starts und Landungen in 90 Tagen</div></div><span class="pill" style="--c:${q.c}">${q.t}</span></div></div>${rv?`<div class="card"><b>SEP-Verlängerung durch Erfahrung</b><div class="muted small">${dnum(rv.from)} bis ${dnum(rv.to)}</div>${rv.items.map(([l,v,g,isT])=>`<div style="margin-top:14px"><div class="sechead small"><span>${l}</span><span class="num">${isT?fmt(v):v} / ${isT?fmt(g):g}</span></div><div class="prog"><i style="width:${Math.min(100,v/g*100)}%;--c:${v>=g?'var(--ok)':'var(--ink)'}"></i></div></div>`).join('')}<div class="sechead small" style="margin-top:14px"><span>Übungsflug mit Fluglehrer (1 h)</span><span class="pill" style="--c:${rv.refresher?'var(--ok)':'var(--muted)'}">${rv.refresher?'Erledigt':'Offen'}</span></div></div>`:''}</div>`; })():'')+`<div class="sec"><h2>Medical</h2><div class="card stack">
       ${seg('medcls',p.medical.cls,Object.entries(MEDS).map(([k,v])=>[k,v]))}
       <div class="muted small">${MEDINFO[p.medical.cls]}</div>
       <button class="datebtn" data-act="pick" data-target="med"><span>${p.medical.exp?'Gültig bis '+dmid(p.medical.exp):'<span class="ph">Ablaufdatum wählen</span>'}</span><span class="pill" style="--c:${ms.c}">${ms.t}</span></button></div></div>
@@ -1375,8 +1717,10 @@ function settingsView(){
           <button class="x" data-act="rm-lic" data-v="${l.id}" aria-label="Entfernen">✕</button></div>`; }).join('')}</div>`:'<div class="muted small">Füge hinzu, was in deiner Lizenz eingetragen ist. Die App erinnert dich vor Ablauf.</div>'}
       <div class="chips wrapchips">${Object.entries(LICTYPES).filter(([k])=>k==='TR'||!have.has(k)).map(([k,v])=>`<button class="chip" data-act="add-lic" data-v="${k}">+ ${v.l}</button>`).join('')}</div></div>`;
     if(k==='remind') c=`<div class="card stack"><div class="field"><span>Hinweis vor Ablauf</span>${seg('remind',S.settings.remind,[[30,'30 Tage'],[60,'60 Tage'],[90,'90 Tage']])}</div>
-      <div class="muted small">Gilt für Medical, Lizenzen und Berechtigungen. Im Prototyp erscheint die Erinnerung oben in der Übersicht, in der fertigen App zusätzlich als Mitteilung.</div></div>`;
+      <div class="muted small">Gilt für Medical, Lizenzen und Berechtigungen. Läuft etwas bald ab, steht es oben in der Übersicht.</div></div>`;
     if(k==='books') c=booksRootHtml();
+    if(k==='import') c=importHtml();
+    if(k==='fields') c=fieldsHtml();
     if(k==='carry') c=`<div class="card stack">
       <div class="muted small">Summen aus deinen bisherigen Aufzeichnungen, die du nicht Flug für Flug eintragen willst. Sie zählen in Gesamtzeit und Statistik mit und stehen als Übertrag auf der ersten Seite von „${esc(S.books[0]?S.books[0].name:'deines ersten Logbuchs')}“.</div>
       <button class="datebtn" data-act="pick" data-target="carry"><span>${S.carry&&S.carry.date?'Stand vom '+dmid(S.carry.date):'<span class="ph">Stand vom (Datum wählen)</span>'}</span>${I.cal}</button>
@@ -1392,16 +1736,15 @@ function settingsView(){
       <div class="field"><span>Uhrzeit eingeben</span>${seg('timein',S.settings.timeIn||'both',[['both','Beides','tippen + Rad'],['type','Tippen','0915'],['wheel','Drehen','Rad']])}</div>
       <div class="field"><span>Klick beim Drehen am Uhrzeit-Rad</span>${seg('haptic',S.settings.haptic===false?'off':'on',[['on','An'],['off','Aus']])}</div></div>`;
     if(k==='look') c=`<div class="card stack">
-      <div class="field"><span>Erscheinungsbild</span>${seg('theme',S.settings.theme,[['system','System'],['light','Hell'],['dark','Dunkel']])}</div>
-      <div class="field"><span>PIC und SPIC</span>${seg('merge-set',merged()?'on':'off',[['on','Zusammen','wie Papierlogbuch'],['off','Getrennt','SPIC einzeln']])}</div></div>`;
+      <div class="field"><span>Erscheinungsbild</span>${seg('theme',S.settings.theme,[['system','System'],['light','Hell'],['dark','Dunkel']])}</div></div>`;
     if(k==='data') c=`<div class="card stack">
       <p class="muted small" style="margin:0">Deine Einträge liegen nur auf diesem Gerät. Speichere regelmäßig eine Sicherung, z. B. in iCloud Drive. Mit ihr ziehst du dein Logbuch auch auf ein anderes Gerät um.</p>
       <button class="btn primary" data-act="backup-save">Sicherung speichern</button>
       <span class="btn filebtn">Sicherung laden<input id="backup-file" type="file" accept=".json,application/json" aria-label="Sicherung laden"></span>
       <div class="muted small">${S.settings.lastBackup?'Letzte Sicherung: '+dmid(S.settings.lastBackup)+'. ':''}Laden ersetzt die Daten auf diesem Gerät.</div></div>
-      <div class="sec"><h2>Export</h2><div class="card stack"><button class="btn" data-act="export">Als CSV exportieren (Logbuch-Spalten)</button></div></div>
+      <div class="sec"><h2>Export</h2><div class="card stack"><button class="btn" data-act="export">Als CSV exportieren</button></div></div>
       <div class="sec"><h2>Prototyp</h2><div class="card stack"><button class="btn" data-act="reset-sample">Beispieldaten laden</button><button class="btn" data-act="reset-empty">Leer starten</button><button class="btn" data-act="restart-ob">Einrichtung neu starten</button></div></div>`;
-    return `<div class="wrap" style="padding-top:8px"><h1 class="lt">${T[k]}</h1>${c}</div>`; }
+    return `<div class="wrap" style="padding-top:8px">${phead(T[k])}${c}</div>`; }
   const ini=(p.name||'?').split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'?';
   const lic=p.licenses.map(l=>({l,s:docStatus(l.exp,!LICTYPES[l.t].exp)})), soon=[{s:ms},...lic].filter(x=>x.s.c!=='var(--ok)'&&x.s.c!=='var(--muted)');
   const row=(k,ic,l,val)=>`<button class="prow" data-act="psub" data-v="${k}"><i class="pico">${I[ic]}</i><span>${l}</span><span class="pv">${val||''}</span>${chevR}</button>`;
@@ -1415,12 +1758,14 @@ function settingsView(){
     <div class="sec"><h2>Logbuch</h2><div class="group">
       ${row('books','pbook','Logbücher',S.books.length>1?S.books.length+' Bücher':S.books[0]?esc(S.books[0].name):'Keins')}
       ${row('carry','psum','Übertrag',carryMin()?fmt(carryMin()):'Keiner')}
-      ${row('paper','pscan','Scannen','')}</div></div>
+      ${row('paper','pscan','Papierlogbuch scannen','')}
+      ${row('import','imp','Aus anderer App importieren','')}</div></div>
     <div class="sec"><h2>App</h2><div class="group">
+      ${row('fields','tune','Felder beim Eintragen',Object.keys(FIELDS).filter(fieldOn).length+' an')}
       ${row('input','pclock','Zeiten und Eingabe',S.settings.tz==='LT'?'Lokalzeit':'UTC')}
       ${row('look','psun','Darstellung',{system:'System',light:'Hell',dark:'Dunkel'}[S.settings.theme])}
       ${row('data','pdata','Daten und Export','')}</div></div>
-    <div class="muted small" style="text-align:center">Prototyp · Version 16</div>
+    <div class="muted small" style="text-align:center">Prototyp · Version 22</div>
   </div>`;
 }
 function onboardingView(){
@@ -1441,7 +1786,7 @@ function onboardingView(){
     <div class="seg">${Object.entries(MEDS).map(([k,v])=>`<button data-act="medcls" data-v="${k}" aria-pressed="${p.medical.cls===k}">${v}</button>`).join('')}</div>
     <div class="muted small">${MEDINFO[p.medical.cls]}</div>
     <button class="datebtn" data-act="pick" data-target="med"><span>${p.medical.exp?'Gültig bis '+dmid(p.medical.exp):'<span class="ph">Ablaufdatum wählen</span>'}</span>${I.cal}</button>
-    <div class="obfoot"><button class="btn primary lg" data-act="ob-next">Weiter</button><button class="btn lg" data-act="ob-next">Überspringen</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`;
+    <div class="obfoot"><button class="btn ${p.medical.exp?'primary ':''}lg" data-act="ob-next">${p.medical.exp?'Weiter':'Überspringen'}</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`;
   if(false){ const b=ui.obBook||(ui.obBook=S.books&&S.books[0]?{name:S.books[0].name,cover:coverOf(S.books[0],0),fmt:S.books[0].fmt||'EASA'}:{name:'Mein Logbuch',cover:{c:'navy',p:'topo'},fmt:'EASA'});
     body=`${bar}<h1 class="lt">Dein erstes Logbuch</h1><p class="muted" style="margin:0">Gib ihm einen Namen und ein Design. Weitere Logbücher, z. B. wenn dein Papierlogbuch voll ist, legst du später an.</p>
     <div class="cvprev">${coverHtml(b,0,'',`<span class="cv-top">Pilot Logbook</span><b class="cv-name">${esc(b.name||'Logbuch')}</b>`)}</div>
@@ -1450,9 +1795,9 @@ function onboardingView(){
     <div class="field"><span>Muster</span><div class="patlist">${PATS.map(([k,l])=>`<button class="patb" data-act="ob-bcover" data-k="p" data-v="${k}" aria-pressed="${b.cover.p===k}">${coverHtml({cover:{c:b.cover.c,p:k}},0,'tiny','')}<span>${l}</span></button>`).join('')}</div></div>
     <div class="field"><span>Format</span><div class="chips wrapchips">${Object.entries(BOOKS).map(([k,v])=>`<button class="chip" data-act="ob-bfmt" data-v="${k}" aria-pressed="${b.fmt===k}">${v.l}</button>`).join('')}</div></div>
     <div class="obfoot"><button class="btn primary lg" data-act="ob-book">Logbuch anlegen</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`; }
-  if(st>=5) body=`<div class="steps">${'<i class="on"></i>'.repeat(total)}</div><h1 class="lt">Alles bereit${p.name?', '+esc(p.name.split(' ')[0]):''}.</h1><p class="muted" style="margin:0;font-size:17px">Mit einem leeren Logbuch starten oder erst mit Beispieldaten herumprobieren?</p>
-    <div class="obfoot">${S.prev?`<button class="btn primary lg" data-act="ob-finish" data-v="prev">Meine bisherigen ${S.prev.flights.length} Flüge behalten</button>`:''}
-    <button class="btn ${S.prev?'':'primary'} lg" data-act="ob-finish" data-v="empty">Leer starten</button><button class="btn lg" data-act="ob-finish" data-v="sample">Mit Beispieldaten</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`;
+  if(st>=5) body=`<div class="steps">${'<i class="on"></i>'.repeat(total)}</div><h1 class="lt">Alles bereit${p.name?', '+esc(p.name.split(' ')[0]):''}.</h1><p class="muted" style="margin:0;font-size:17px">${ownFlights().length?'Deine bisherigen Flüge sind noch da.':'Mit einem leeren Logbuch starten oder erst mit Beispieldaten herumprobieren?'}</p>
+    ${ownFlights().length?`<div class="obfoot"><button class="btn primary lg" data-act="ob-finish" data-v="keep">Weiter mit meinem Logbuch (${nFl(ownFlights().length)})</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`:`<div class="obfoot">${S.prev?`<button class="btn primary lg" data-act="ob-finish" data-v="prev">Meine bisherigen ${S.prev.flights.length} Flüge behalten</button>`:''}
+    <button class="btn ${S.prev?'':'primary'} lg" data-act="ob-finish" data-v="empty">Leer starten</button><button class="btn lg" data-act="ob-finish" data-v="sample">Mit Beispieldaten</button><button class="btn lg" style="background:none" data-act="ob-back">Zurück</button></div>`}`;
   return `<div class="ob">${body}</div>`;
 }
 function pickerHtml(){
@@ -1532,7 +1877,7 @@ function unlockAudio(){ if(S.settings.haptic===false) return;
 function stopSilent(){ try{ if(silentEl) silentEl.pause(); }catch(e){} }
 function openWheelFor(f,mode,next){ const sc=ui.wheel&&ui.wheel.scan!=null?ui.wheel.scan:null, d=sc!=null?ui.scan.rows[sc]:ui.draft,ap=f==='out'?d.dep:d.arr; let u=hmToMin(d[f]);
   if(u==null){ const o=hmToMin(d.out); if(f==='inn'&&o!=null) u=o+60; else { const n=new Date(); u=Math.round((n.getUTCHours()*60+n.getUTCMinutes())/5)*5; } }
-  let mm=mode==='UTC'?u:u+tzOffset(tzOf(ap),d.date); mm=((mm%1440)+1440)%1440;
+  if(sc==null&&!tzKnown(ap)) mode='UTC'; let mm=mode==='UTC'?u:u+tzOffset(tzOf(ap),d.date); mm=((mm%1440)+1440)%1440;
   ui.wheel={f,ap,mode,h:Math.floor(mm/60),m:mm%60,next:!!next,scan:sc}; render(false); }
 function storeWheel(){ const w=ui.wheel,o=wObj(); let m=w.h*60+w.m; if(w.mode==='LT') m-=tzOffset(tzOf(w.ap),o.date); o[w.f]=minToHm(m); if(w.scan!=null&&blockMin(o)) o.dur=blockMin(o); }
 function commitWheel(advance){ const w=ui.wheel; if(!w) return; storeWheel();
@@ -1617,18 +1962,19 @@ const carryMin=()=>+(S.carry&&S.carry.all)||0;
 function totalsAll(){ const t=totals(S.flights),c=S.carry||{};
   t.all+=+c.all||0; t.PIC+=Math.max(0,(+c.PIC||0)-(+c.SPIC||0)); t.SPIC+=+c.SPIC||0; t.DUAL+=+c.DUAL||0; t.SIC+=+c.SIC||0;
   t.night+=+c.night||0; t.ifr+=+c.ifr||0; t.ld+=(+c.ld||0)+(+c.ln||0); return t; }
-function acClass(f){ const t=norm(f.type||realType(acOf(f.reg)));
-  if(/airbus a|boeing|embraer e|crj|atr 72|dash 8|saab 340/.test(t)) return 'MP';
-  if(/da42|da62|pa-34|pa-44|seneca|seminole|baron|p2006|twin|king air|citation|phenom/.test(t)) return 'ME';
+function guessClass(t){ t=norm(t).replace(/[^a-z0-9]/g,'');
+  if(/airbus|boeing|embraere|crj|bombardier|atr(42|72)|dash8|q400|saab340|fokker|^a(19n|20n|21n|22\d|3[0-9][0-9]|3[0-9]k?n?)$|a(220|318|319|320|321|330|340|350|380)|^b(38m|39m|37m|7[0-9][0-9a-z])|b?7[0-8]7|^e(170|175|190|195|75l|75s|290|295|145|135)|^at(4|7)\d|^dh8|^bcs|^f(70|100)$|^sf34|^rj/.test(t)) return 'MP';
+  if(/da42|da62|pa(23|30|31|34|39|44)|seneca|seminole|navajo|aztec|baron|duchess|be(55|58|76|90|20|9l|30)|^b200|kingair|p2006|p06t|^p68|partenavia|twin|islander|bn2|c(303|310|337|340|402|404|414|421|441)|cessna(303|310|337|340|402|404|414|421|441)|citation|c(510|525)|phenom|e50p|e55p|learjet|pc24|tecnamp2006/.test(t)) return 'ME';
   return 'SE'; }
+function acClass(f){ const a=acOf(f.reg); return a&&a.cls||guessClass(f.type||realType(a)); }
 const CLS={SE:'Einmotorig',ME:'Mehrmotorig',MP:'Multi-Pilot'};
 const SUMK=['se','me','mp','tot','ld','ln','night','ifr','fpic','fcop','fdual','finstr'];
 function bookRow(f){ const m=flightMin(f),cls=acClass(f),isPic=f.fn==='PIC'||f.fn==='SPIC';
   return {f,date:f.date,dep:f.dep,out:f.out||'',arr:f.arr,inn:f.inn||'',type:f.type||realType(acOf(f.reg)),reg:f.reg,
     se:cls==='SE'?m:0,me:cls==='ME'?m:0,mp:cls==='MP'?m:0,tot:m,pic:isPic?'SELF':(f.crew||''),
-    ld:(f.stops||[]).reduce((s,x)=>s+(+x.n||0),0)+(+f.ld||0),ln:+f.ln||0,night:+f.night||0,ifr:+f.ifr||0,
-    fpic:isPic?m:0,fcop:f.fn==='SIC'?m:0,fdual:f.fn==='DUAL'?m:0,finstr:0,
-    rem:[f.fn==='SPIC'?'SPIC':'',(f.stops||[]).length?'via '+f.stops.map(s=>s.icao).join(', '):''].filter(Boolean).join(' · ')}; }
+    ld:(f.stops||[]).reduce((s,x)=>s+(x.night?0:+x.n||0),0)+(+f.ld||0),ln:(f.stops||[]).reduce((s,x)=>s+(x.night?+x.n||0:0),0)+(+f.ln||0),night:+f.night||0,ifr:+f.ifr||0,
+    fpic:isPic?m:0,fcop:f.fn==='SIC'?m:0,fdual:f.fn==='DUAL'?m:0,finstr:+f.instr||0,
+    rem:[f.fn==='SPIC'?'SPIC':'',(f.stops||[]).length?'via '+f.stops.map(s=>s.icao).join(', '):'',f.sig?'signiert '+f.sig.name:''].filter(Boolean).join(' · ')}; }
 function carryRow(){ const c=S.carry||{}; return {se:0,me:0,mp:0,tot:+c.all||0,ld:+c.ld||0,ln:+c.ln||0,night:+c.night||0,ifr:+c.ifr||0,fpic:+c.PIC||0,fcop:+c.SIC||0,fdual:+c.DUAL||0,finstr:0}; }
 const addRows=(a,b)=>{ const o={}; SUMK.forEach(k=>o[k]=(a[k]||0)+(b[k]||0)); return o; };
 function bookView(){
@@ -1654,25 +2000,25 @@ function bookView(){
       <tbody>${body}</tbody>
       <tfoot>${sum('Summe dieser Seite',page)}${sum(pg===1?(bi>0&&B.cont?'Übertrag aus '+esc(S.books[bi-1].name):carryMin()&&bi===0?'Übertrag aus früheren Aufzeichnungen':'Übertrag'):'Übertrag vorherige Seiten',prev)}${sum('Gesamt',tot,'grand')}</tfoot></table></div>
     ${lastF&&cur.length<per&&!B.closed?`<div class="pageend"><span><b>${early?'Seite endet hier':'Seite hier beenden?'}</b><span class="muted small">${early?'Die restlichen Zeilen bleiben frei, der nächste Flug beginnt auf Seite '+(pg+1)+'.':'Lässt die restlichen '+(per-cur.length)+' Zeilen frei, z. B. wenn ein neuer Ausbildungsabschnitt beginnt.'}</span></span><button class="btn sm${early?'':' primary'}" data-act="bk-end" data-v="${lastF.id}">${early?'Rückgängig':'Seite beenden'}</button></div>`:''}
-    <div class="muted small">Tippe auf eine Zeile, um den Flug zu öffnen. SPIC steht wie im Papierlogbuch unter PIC und ist in den Bemerkungen markiert. Single-/Multi-Pilot leitet die App aus dem Muster ab.</div>`;
+    <div class="muted small">Tippe auf eine Zeile, um den Flug zu öffnen. SPIC steht wie im Papierlogbuch unter PIC und ist in den Bemerkungen markiert. Einmotorig, mehrmotorig oder Multi-Pilot stellst du unter Statistik, Flugzeuge ein.</div>`;
 }
 const localDl={ async save({filename,data}){ const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.csv')?'text/csv':filename.endsWith('.json')?'application/json':'application/octet-stream'});
     const file=new File([blob],filename,{type:blob.type});
     if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return {status:'saved'}; }catch(e){ if(e&&e.name==='AbortError'){ const x=new Error('declined'); x.code='declined'; throw x; } } }
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); return {status:'saved'}; } };
 async function getDl(){ try{ const d=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(d) return d; }catch(e){} return localDl; }
-async function backupSave(){ const dl=await getDl(); const data=JSON.stringify({app:'logbuch',v:1,saved:new Date().toISOString(),S});
-  try{ await dl.save({filename:'logbuch-sicherung-'+todayIso()+'.json',data}); S.settings.lastBackup=todayIso(); save(); rr(); toast('Sicherung gespeichert'); }catch(e){ if(e&&e.code!=='declined') toast('Sicherung hat nicht geklappt.'); } }
-async function backupLoad(file){ try{ const o=JSON.parse(await file.text()); if(!o||o.app!=='logbuch'||!o.S||!Array.isArray(o.S.flights)) throw 0;
-    S=migrate(o.S); S.onboarded=true; save(); ui.hist=[]; ui.tab='home'; ui.view=null; ui.psub=null; ui.book=null; render(); toast(S.flights.length+' Flüge aus der Sicherung geladen'); }
+async function backupSave(){ await photosReady; const [,miss]=await resolveRefs(S); const dl=await getDl(); const data=JSON.stringify({app:'logbuch',v:1,saved:new Date().toISOString(),S});
+  try{ await dl.save({filename:'logbuch-sicherung-'+todayIso()+'.json',data}); S.settings.lastBackup=todayIso(); save(); render(false); toast(miss?'Gesichert, aber '+miss+(miss===1?' Foto fehlt':' Fotos fehlen')+' auf diesem Gerät.':'Sicherung gespeichert'); }catch(e){ if(e&&e.code!=='declined') toast('Sicherung hat nicht geklappt.'); } }
+async function backupLoad(file,sure){ if(!sure&&ownFlights().length){ askFirst({t:'Logbuch ersetzen?',x:'Auf diesem Gerät '+(ownFlights().length===1?'ist 1 Flug':'sind '+ownFlights().length+' Flüge')+' gespeichert. Die Sicherung ersetzt das ganze Logbuch.',b:'Sicherung laden',backup:true,go:()=>backupLoad(file,true)}); return; } try{ const o=JSON.parse(await file.text()); if(!o||o.app!=='logbuch'||!o.S||!Array.isArray(o.S.flights)) throw 0;
+    S=migrate(o.S); S.onboarded=true; await offload(); save(); ui.hist=[]; ui.tab='home'; ui.view=null; ui.psub=null; ui.book=null; render(); toast(S.flights.length+' Flüge aus der Sicherung geladen'); }
   catch(e){ toast('Das ist keine Logbuch-Sicherung.'); } }
 async function exportCsv(){
   let dl=await getDl();
   if(!dl){ toast('Export ist in dieser Ansicht nicht verfügbar.'); return; }
   const rows=[...S.flights].sort((a,b)=>(a.date+(a.out||'')).localeCompare(b.date+(b.out||''))).map(bookRow);
-  const h=['Datum','Abflug Ort','Abflug Zeit UTC','Ankunft Ort','Ankunft Zeit UTC','Muster','Kennzeichen','SP SE','SP ME','Multi-Pilot','Gesamtflugzeit','Name PIC','Landungen Tag','Landungen Nacht','Nacht','IFR','PIC','Co-Pilot','Dual','Lehrer','Bemerkungen'];
+  const h=['Datum','Abflug Ort','Abflug Zeit UTC','Ankunft Ort','Ankunft Zeit UTC','Muster','Kennzeichen','SP SE','SP ME','Multi-Pilot','Gesamtflugzeit','Name PIC','Landungen Tag','Landungen Nacht','Nacht','IFR','PIC','Co-Pilot','Dual','Lehrer','Bemerkungen','Flugnummer','Start UTC','Landung UTC','Anflüge','Holdings','Passagiere','Treibstoff benötigt','Treibstoff an Bord','Treibstoff verbraucht','Treibstoff Einheit','Enteisung','Weitere Crew','Zwischenlandungen','Funktion','Notiz','Crew','Rolle','Zähler Start','Zähler Ende','Debriefing'];
   const q=v=>{ v=String(v??''); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }, t=v=>v?Math.floor(v/60)+':'+pad2(v%60):'';
-  const lines=[h.join(';'),...rows.map(r=>[dnum(r.date),r.dep,r.out,r.arr,r.inn,r.type,r.reg,t(r.se),t(r.me),t(r.mp),t(r.tot),r.pic,r.ld||'',r.ln||'',t(r.night),t(r.ifr),t(r.fpic),t(r.fcop),t(r.fdual),t(r.finstr),[r.rem,r.f.note||''].filter(Boolean).join(' · ')].map(q).join(';'))];
+  const lines=[h.join(';'),...rows.map(r=>[dnum(r.date),r.dep,r.out,r.arr,r.inn,r.type,r.reg,t(r.se),t(r.me),t(r.mp),t(r.tot),r.pic,r.ld||'',r.ln||'',t(r.night),t(r.ifr),t(r.fpic),t(r.fcop),t(r.fdual),t(r.finstr),[r.rem,r.f.note||''].filter(Boolean).join(' · '),r.f.fno,r.f.to,r.f.ldt,appsTxt(r.f.apps),r.f.hold||'',r.f.pax||'',r.f.fuelReq||'',r.f.fuelBlk||'',r.f.fuelUsed||'',fieldHas(r.f,'fuel')?r.f.fuelU||'l':'',r.f.deice?'ja':'',r.f.crew2,(r.f.stops||[]).map(x=>[x.icao,x.kind,x.n,...(x.night?['N']:[])].join('*')).join('|'),r.f.fn,r.f.note||'',r.f.crew||'',r.f.pf||'',r.f.ctr?r.f.cs??'':'',r.f.ctr?r.f.ce??'':'',r.f.deb?JSON.stringify(r.f.deb):''].map(q).join(';'))];
   try{ await dl.save({filename:'logbuch-'+todayIso()+'.csv',data:'﻿'+lines.join('\r\n')}); toast('Export gespeichert'); }
   catch(e){ if(e&&e.code!=='declined') toast('Export hat nicht geklappt.'); }
 }
@@ -1682,7 +2028,7 @@ function typesView(seg){
   return `<div class="wrap">${seg}
     ${list.length?`<div class="summary"><div class="stat"><b>${list.length}</b><span>Muster geflogen</span></div><div class="stat"><b>${new Set(list.map(x=>acClass(x.fl[0]))).size}</b><span>Klassen</span></div><div class="stat"><b>${list.reduce((s,x)=>s+x.regs.length,0)}</b><span>Kennzeichen</span></div></div>`:''}
     ${list.map(x=>`<div class="acc"><div class="body" style="padding-bottom:12px"><div style="min-width:0"><b style="font-size:18px">${esc(x.t)}</b><div class="muted small">${CLS[acClass(x.fl[0])]} · ${x.regs.map(esc).join(', ')}</div></div></div>
-      <div class="mini4"><div><b>${x.fl.length}</b><span>Flüge</span></div><div><b>${fmt(x.tt.all)}</b><span>Stunden</span></div><div><b>${x.tt.ld}</b><span>Landungen</span></div><div><b>${dnum(x.last).slice(0,5)}</b><span>Zuletzt</span></div></div></div>`).join('')||'<div class="card muted">Noch keine Flüge.</div>'}
+      <div class="mini4"><div><b>${x.fl.length}</b><span>Flüge</span></div><div><b>${fmt(x.tt.all)}</b><span>Stunden</span></div><div><b>${x.tt.ld}</b><span>Ldg</span></div><div><b>${dnum(x.last).slice(0,5)}</b><span>Zuletzt</span></div></div></div>`).join('')||'<div class="card muted">Noch keine Flüge.</div>'}
   </div>`;
 }
 
@@ -1747,8 +2093,8 @@ function pageCmp(g){ const sc=ui.scan,c=sc.checks.find(x=>x.grp===g)||{},pt=c.pt
 const fmtV=(x,v)=>x.isT?fmt(v):String(v);
 function cmpTable(pc,full){ if(!pc.lines.length) return '';
   return `<div class="cmp"><span></span><span>Erkannt</span><span>Logbuch</span>${pc.lines.map(x=>`<b>${x.l}</b><span class="mono">${fmtV(x,x.sum)}</span><span class="mono ${x.ok===false?'bad':x.ok?'good':''}">${x.want==null?'–':fmtV(x,x.want)}<i>${x.ok===false?'!':x.ok?'✓':''}</i></span>${full&&x.ok===false?`<em>${x.sum<x.want?fmtV(x,x.want-x.sum)+' zu wenig erkannt':fmtV(x,x.sum-x.want)+' zu viel erkannt'}</em>`:''}`).join('')}</div>`; }
-function markDup(r){ const lt=ui.scan.tz==='LT', o=toUtcIf(r.out,r.dep,r.date,lt);
-  r.dup=S.flights.some(f=>f.date===r.date&&f.dep===resolveIcao(r.dep)&&f.arr===resolveIcao(r.arr)&&(f.out||'')===o); }
+function markDup(r){ const lt=ui.scan.tz==='LT', o=toUtcIf(r.out,r.dep,r.date,lt), rd=lt?utcDate(r.date,o,resolveIcao(r.dep)):r.date;
+  r.dup=S.flights.some(f=>f.date===rd&&f.dep===resolveIcao(r.dep)&&f.arr===resolveIcao(r.arr)&&(f.out||'')===o); }
 const normName=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 function knownVals(){ const regs=[...new Set(S.aircraft.map(a=>a.reg).filter(Boolean))], aps=[...new Set([S.profile.home,...S.flights.flatMap(codesOf)].filter(Boolean))], names=[...new Set(S.flights.map(f=>f.crew).filter(Boolean))];
   return {regs:regs.slice(0,40),aps:aps.slice(0,40),names:names.slice(0,20),fix:(S.scanFix||[]).slice(-20)}; }
@@ -1918,7 +2264,7 @@ async function scanFinish(){ const sc=ui.scan; sc.rows.forEach(finishRow);
   sc.ctl=null; sc.step=sc.checks.length?'review':'setup'; if(sc.step==='setup'&&!sc.err) sc.err='Das Auslesen wurde abgebrochen.';
   if(ui.view==='scan') render(); }
 async function runScan(){ const sc=ui.scan; if(!sc||!sc.files.length) return;
-  const sample=await sampleFn(); if(!sample){ sc.err='Scannen geht in dieser Version nicht, weil das Auslesen über Claude läuft. Nutz dafür den Prototyp in der Claude-App und übertrag die Flüge mit einer Sicherung.'; render(false); return; }
+  const sample=await sampleFn(); if(!sample){ sc.avail=false; render(); return; }
   const lim=await sample.limits().catch(()=>null), max=lim&&lim.images?lim.images.maxCount:0;
   if(!max){ sc.err=scanErr('images_unavailable'); render(false); return; }
   sc.step='reading'; sc.err=''; sc.prog={i:0,n:0,label:'Fotos werden vorbereitet'}; sc.ctl=new AbortController(); render(false);
@@ -1938,14 +2284,15 @@ function importScan(){ syncScan(); const sc=ui.scan,lt=sc.tz==='LT'; let n=0,ski
   sc.rows.forEach((r,i)=>{ if(!r.on) return; if(rowMissing(r).length){ skip++; return; }
     const dep=resolveIcao(r.dep),arr=resolveIcao(r.arr);
     if(r.orig){ S.scanFix=S.scanFix||[]; [['reg',r.reg],['dep',dep],['arr',arr]].forEach(([k,v])=>{ const a=r.orig[k]; if(a&&v&&a!==v&&!S.scanFix.some(x=>x.a===a&&x.b===v)) S.scanFix.push({a,b:v}); }); if(S.scanFix.length>40) S.scanFix=S.scanFix.slice(-40); }
-    const f={id:'i'+Date.now()+'-'+i,book:sc.book||S.activeBook,date:r.date,reg:r.reg,type:r.type,dep,arr,stops:[],out:toUtcIf(r.out,dep,r.date,lt),inn:toUtcIf(r.inn,arr,r.date,lt),dur:r.dur,fn:r.fn,ld:r.ld,ln:r.ln,
+    const sout=toUtcIf(r.out,dep,r.date,lt);
+    const f={id:'i'+Date.now()+'-'+i,book:sc.book||S.activeBook,date:lt?utcDate(r.date,sout,dep):r.date,reg:r.reg,type:r.type,dep,arr,stops:[],out:toUtcIf(r.out,dep,r.date,lt),inn:toUtcIf(r.inn,arr,r.date,lt),dur:r.dur,fn:r.fn,ld:r.ld,ln:r.ln,
       crew:r.crew,note:r.rem,night:r.night,ifr:r.ifr,pf:'',track:null,photos:[],ctr:false,cs:null,ce:null,src:'scan'};
     const a=acOf(f.reg); if(!a) S.aircraft.push({reg:f.reg,type:f.type||NOTYPE,photo:''}); else if(f.type&&!realType(a)) a.type=f.type;
     S.flights.push(f); n++; lastOf[r.grp]=f; });
   // Jede gescannte Seite endet im App-Logbuch dort, wo sie auf Papier endet
   Object.values(lastOf).forEach(f=>f.pe=true);
   if(n&&sc.rpp){ const B=bookOf(sc.book)||activeBook(); if(sc.rppSet){ B.rows=sc.rpp; B.rowsAuto=false; } else if(B.rowsAuto!==false&&sc.rppDet){ B.rows=sc.rppDet; B.rowsDet=true; } }
-  if(n) S.sample=false; save();
+  if(n&&S.sample) dropSample(); save();
   if(skip&&!n){ toast('Die ausgewählten Flüge sind noch unvollständig. Rot markierte Felder ergänzen.'); render(false); return; }
   ui.hist=[]; ui.book=sc.book||S.activeBook; ui.scan=null; ui.view=null; ui.tab='flights'; ui.fview='list'; ui.open=null; render(); toast(n+(n===1?' Flug':' Flüge')+' übernommen'+(skip?', '+skip+' unvollständig übersprungen':'')); }
 function scanView(){ const sc=ui.scan;
@@ -2029,6 +2376,7 @@ function scanView(){ const sc=ui.scan;
   const nGroups=sc.mode==='spread'?sc.files.length:Math.ceil(sc.files.length/2);
   return top+`<div class="wrap" style="padding-top:8px">
     <div><h1 class="lt">Papierlogbuch übernehmen</h1><p class="muted" style="margin:8px 0 0">Fotografiere dein Logbuch. Claude liest die Flüge aus, du prüfst sie und wählst aus, was übernommen wird.</p></div>
+    ${sc.avail===false?`<div class="warnbox"><b>Scannen geht in dieser Version nicht</b><span>Das Auslesen läuft über Claude. Öffne dafür den Prototyp in der Claude-App und hol die Flüge danach mit einer Sicherung hierher.</span></div>`:''}
     <div class="field"><span>So fotografierst du</span><div class="seg"><button data-act="scan-mode" data-v="spread" aria-pressed="${sc.mode==='spread'}">Doppelseite</button><button data-act="scan-mode" data-v="single" aria-pressed="${sc.mode==='single'}">Einzelseiten</button></div>
       <div class="muted small" style="margin-top:6px">${sc.mode==='spread'?'Beide Seiten auf einem Foto. Die App teilt es automatisch in links und rechts.':'Erst die linke, dann die rechte Seite fotografieren. Genauer bei kleiner Schrift.'}</div></div>
     <div class="field"><span>Zeiten in deinem Logbuch sind</span>${tzSeg}</div>
@@ -2042,7 +2390,6 @@ function scanView(){ const sc=ui.scan;
       <div class="muted small">${sc.files.length?'':'Eine Seite nach der anderen auslösen, ohne zwischendurch zurückzuspringen.'}</div>`}
     <span class="btn filebtn">Aus Fotos wählen<input id="scan-files" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Aus Fotos wählen"></span>
     <div class="info"><b>Tipps:</b> gerade von oben, gutes Licht ohne Schatten, die ganze Seite mit Spaltenköpfen und Seitensumme im Bild.</div>
-    ${sc.avail===false?`<div class="hint">Das Auslesen funktioniert nur, wenn du den Prototyp in der Claude-App oder auf claude.ai öffnest.</div>`:''}
     ${sc.err?`<div class="hint">${esc(sc.err)}</div>`:''}
     <button class="btn primary lg" data-act="scan-go" ${sc.files.length?'':'disabled style="opacity:.4"'}>${sc.files.length?`Auslesen (${nGroups} ${nGroups===1?'Seite':'Seiten'})`:'Erst Fotos hinzufügen'}</button>
     <div class="muted small">Die Fotos werden zum Auslesen an Claude geschickt und nicht in der App gespeichert.</div>
@@ -2069,41 +2416,40 @@ function reviewData(pk){
   const regs={}; fl.forEach(f=>regs[f.reg]=(regs[f.reg]||0)+flightMin(f)); const favAc=Object.entries(regs).sort((a,b)=>b[1]-a[1])[0];
   return {pk,from,to,fl,t,aps:Object.values(aps),routes:Object.values(routes),nm:Math.round(nm),newAps,longest,favAp,favAc};
 }
+// Mercator, wie bei allen gaengigen Karten. minSpan: kleinster Ausschnitt in Breitengraden
 function mapFrame(pts,W,H,P,minSpan){
   if(!pts.length) pts=[[48.1,11.3]];
-  let a=Math.min(...pts.map(p=>p[0])),b=Math.max(...pts.map(p=>p[0])),c=Math.min(...pts.map(p=>p[1])),d=Math.max(...pts.map(p=>p[1]));
-  const k=Math.cos((a+b)/2*Math.PI/180); let sx=(d-c)*k,sy=b-a; const ms=minSpan||.3;
-  if(sx<ms){const m=(c+d)/2;c=m-ms/2/k;d=m+ms/2/k;sx=ms;} if(sy<ms*.7){const m=(a+b)/2;a=m-ms*.35;b=m+ms*.35;sy=ms*.7;}
-  const sc=Math.min((W-2*P)/sx,(H-2*P)/sy),ox=(W-sx*sc)/2,oy=(H-sy*sc)/2;
-  return {X:lo=>ox+(lo-c)*k*sc,Y:la=>oy+(b-la)*sc};
+  let a=Math.min(...pts.map(p=>mercD(p[0]))),b=Math.max(...pts.map(p=>mercD(p[0]))),c=Math.min(...pts.map(p=>p[1])),d=Math.max(...pts.map(p=>p[1]));
+  const ms=(minSpan||.3)/Math.cos(pts[0][0]*Math.PI/180), sc=Math.min((W-2*P)/Math.max(d-c,ms),(H-2*P)/Math.max(b-a,ms*.7)), mx=(c+d)/2, my=(a+b)/2;
+  return {X:lo=>W/2+(lo-mx)*sc,Y:la=>H/2-(mercD(la)-my)*sc,lon:x=>mx+(x-W/2)/sc,lat:y=>unmerc(my-(y-H/2)/sc)};
 }
 function arcCtrl(x1,y1,x2,y2){ const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,o=Math.min(.22*len,120); return [mx-dy/len*o,my+dx/len*o-0]; }
 function reviewHtml(){
-  const pk=ui.rp||'m', R=reviewData(pk), W=640,H=440;
+  const pk=ui.rp||'m', R=reviewData(pk), W=640,H=480;
   const chips=`<div class="chips">${Object.entries(PERIODS).map(([k,v])=>`<button class="chip" data-act="rp" data-v="${k}" aria-pressed="${pk===k}">${v[0]}</button>`).join('')}</div>`;
   const range=PERIODS[pk][1]?`${dmid(R.from)} bis ${dmid(R.to)}`:(R.fl.length?`seit ${dmid(R.from)}`:'');
   if(!R.fl.length) return `<div class="sec"><h2>Rückblick</h2>${chips}<div class="card review-empty"><b>In diesem Zeitraum keine Flüge</b><p class="muted small" style="margin:6px 0 0">Wähle einen längeren Zeitraum oder trag deinen nächsten Flug ein.</p></div></div>`;
   const known=R.aps.filter(a=>AP[a.c]);
-  const F=mapFrame(known.map(a=>AP[a.c]),W,H,60,.3);
+  const F=mapFrame(known.map(a=>AP[a.c]),W,H,80,.42);
   const sel=ui.mapSel, animNow=ui.mapDrawn!==(ui.mapKey||0)+'|'+pk; ui.mapDrawn=(ui.mapKey||0)+'|'+pk;
   const routes=R.routes.filter(r=>AP[r.a]&&AP[r.b]).map((r,i)=>{ const x1=F.X(AP[r.a][1]),y1=F.Y(AP[r.a][0]),x2=F.X(AP[r.b][1]),y2=F.Y(AP[r.b][0]);
     const k=r.a+'>'+r.b, on=sel&&sel.t==='rt'&&sel.k===k, d=r.a===r.b?`M ${x1} ${y1} m 0 0 a 16 16 0 1 0 0.1 0`:(()=>{ const [cx,cy]=arcCtrl(x1,y1,x2,y2); return `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; })();
     const dd=r.a===r.b?`M ${x1} ${y1-16} a 16 16 0 1 0 0.1 0`:d;
-    return `<path class="rt${on?' on':''}" d="${dd}" pathLength="1" style="animation-delay:${(i*Math.min(.35,2.4/Math.max(1,R.routes.length))).toFixed(2)}s;stroke-width:${Math.min(7,2.5+r.n*.6)}"/>
+    return `<path class="rt case" d="${dd}" pathLength="1" style="animation-delay:${(i*Math.min(.35,2.4/Math.max(1,R.routes.length))).toFixed(2)}s;stroke-width:${Math.min(7,2.5+r.n*.6)+4}"/><path class="rt${on?' on':''}" d="${dd}" pathLength="1" style="animation-delay:${(i*Math.min(.35,2.4/Math.max(1,R.routes.length))).toFixed(2)}s;stroke-width:${Math.min(7,2.5+r.n*.6)}"/>
       <path class="hit" d="${dd}" data-act="map-sel" data-t="rt" data-k="${esc(k)}"/>`; }).join('');
   const maxV=Math.max(...known.map(a=>a.visits));
-  const labelSet=new Set([...known].sort((a,b)=>b.visits-a.visits).slice(0,8).map(a=>a.c));
-  const dots=known.map(a=>{ const x=F.X(AP[a.c][1]),y=F.Y(AP[a.c][0]),r=6+Math.round(a.visits/maxV*6),on=sel&&sel.t==='ap'&&sel.k===a.c,l=x>W-120;
+  const rad=a=>6+Math.round(a.visits/maxV*6), LB=placeLabels([...known].sort((a,b)=>b.visits-a.visits).map(a=>({c:a.c,x:F.X(AP[a.c][1]),y:F.Y(AP[a.c][0]),r:rad(a)})),W,H);
+  const dots=known.map(a=>{ const x=F.X(AP[a.c][1]),y=F.Y(AP[a.c][0]),r=rad(a),on=sel&&sel.t==='ap'&&sel.k===a.c,l=x>W-120;
     return `<g class="apdot${on?' on':''}" data-act="map-sel" data-t="ap" data-k="${a.c}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r+10}" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" class="d1"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(2.5,r-4)}" class="d2"/>
-      ${labelSet.has(a.c)||on?`<text class="maptxt" x="${(l?x-r-8:x+r+8).toFixed(1)}" y="${(y+7).toFixed(1)}" text-anchor="${l?'end':'start'}">${a.c}</text>`:''}</g>`; }).join('');
+      ${LB.t[a.c]||''}</g>`; }).join('');
   let pop='';
   if(sel&&sel.t==='ap'){ const a=R.aps.find(x=>x.c===sel.k); if(a) pop=`<div class="mappop"><div><b class="num">${esc(a.c)}</b> <span class="muted">${esc(apName(a.c))}</span><div class="muted small">${a.visits} ${a.visits===1?'Besuch':'Besuche'} · ${a.ld} Landungen im Zeitraum</div></div><button class="btn sm" data-act="open-ap" data-v="${esc(a.c)}">Öffnen</button></div>`; }
   if(sel&&sel.t==='rt'){ const r=R.routes.find(x=>x.a+'>'+x.b===sel.k); if(r) pop=`<div class="mappop col"><div><b class="num">${r.a===r.b?esc(r.a)+' · Platzrunden':esc(r.a)+' → '+esc(r.b)}</b><div class="muted small">${r.fl.length} ${r.fl.length===1?'Flug':'Flüge'}${AP[r.a]&&AP[r.b]&&r.a!==r.b?' · '+Math.round(hav(AP[r.a],AP[r.b]))+' NM':''}</div></div><div class="rows" style="width:100%">${r.fl.slice(-3).reverse().map(rowHtml).join('')}</div></div>`; }
   const st=(v,l,act)=>`<${act?'button':'div'} class="stat${act?' tapstat':''}" ${act||''}><b>${v}</b><span>${l}</span></${act?'button':'div'}>`;
   return `<div class="sec"><div class="sechead"><h2>Rückblick</h2><span class="muted small">${range}</span></div>${chips}
-    <div class="rmapwrap"><svg class="rmap${animNow?' anim':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Karte deiner Flüge"><defs><pattern id="rdg" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--map-dot)"/></pattern></defs>
-      <rect width="${W}" height="${H}" fill="url(#rdg)" data-act="map-sel" data-t="none"/><g>${routes}</g><g>${dots}</g></svg>
-      <div class="mapbar"><span class="muted small">Tippe auf einen Platz oder eine Strecke</span><span class="hrow" style="gap:8px"><button class="btn sm" data-act="map-replay">Abspielen</button><button class="btn sm primary" data-act="story">Als Story teilen</button></span></div></div>
+    <div class="rmapwrap"><div class="mapwrap"><svg class="rmap${animNow?' anim':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Karte deiner Flüge">
+      ${baseMap(F,W,H,LB.used)}<rect width="${W}" height="${H}" fill="transparent" data-act="map-sel" data-t="none"/><g>${routes}</g><g>${dots}</g></svg></div>
+      <div class="mapbar"><span class="muted small">Tippe auf einen Platz oder eine Strecke</span><span class="hrow" style="gap:8px"><button class="round" data-act="bigmap" data-v="review" aria-label="Karte vergrößern">${zoomBtn}</button><button class="btn sm" data-act="map-replay">Abspielen</button><button class="btn sm primary" data-act="story">Als Story teilen</button></span></div></div>
     ${pop}
     <div class="summary">${st(R.fl.length,'Flüge')}${st(fmt(R.t.all),'Stunden')}${st(R.t.ld,'Landungen')}</div>
     <div class="summary">${st(R.aps.length,'Flugplätze')}${st(R.nm?R.nm+'<small> NM</small>':'—','Strecke')}${st(R.newAps.length,'Neue Plätze')}</div>
@@ -2203,7 +2549,7 @@ function statsBody(){
   const fl=S.flights.filter(f=>!from||f.date>=from), hasC=!from&&carryMin()>0, useC=hasC&&ui.carryIn!==false;
   const t=totals(fl), c=useC?(S.carry||{}):{};
   const v={all:t.all+(+c.all||0),PIC:t.PIC+Math.max(0,(+c.PIC||0)-(+c.SPIC||0)),SPIC:t.SPIC+(+c.SPIC||0),DUAL:t.DUAL+(+c.DUAL||0),SIC:t.SIC+(+c.SIC||0),night:t.night+(+c.night||0),ifr:t.ifr+(+c.ifr||0)};
-  let ldD=+c.ld||0,ldN=+c.ln||0,tgo=0,fs=0; fl.forEach(f=>{ (f.stops||[]).forEach(s=>{ ldD+=+s.n||0; if(s.kind==='TGO') tgo+=+s.n||0; else fs+=+s.n||0; }); ldD+=+f.ld||0; ldN+=+f.ln||0; });
+  let ldD=+c.ld||0,ldN=+c.ln||0,tgo=0,fs=0; fl.forEach(f=>{ (f.stops||[]).forEach(s=>{ if(s.night) ldN+=+s.n||0; else ldD+=+s.n||0; if(s.kind==='TGO') tgo+=+s.n||0; else fs+=+s.n||0; }); ldD+=+f.ld||0; ldN+=+f.ln||0; });
   const cls={SE:0,ME:0,MP:0}; fl.forEach(f=>cls[acClass(f)]+=flightMin(f));
   const ty={}; fl.forEach(f=>{ const k=f.type||realType(acOf(f.reg))||'Muster unbekannt'; ty[k]=(ty[k]||0)+flightMin(f); }); const tyl=Object.entries(ty).sort((a,b)=>b[1]-a[1]);
   const mon=[]; for(let i=11;i>=0;i--){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); const k=d.getFullYear()+'-'+pad2(d.getMonth()+1); mon.push([k,S.flights.filter(f=>f.date.slice(0,7)===k).reduce((s,f)=>s+flightMin(f),0)]); }
@@ -2228,7 +2574,7 @@ function statsBody(){
     <div class="sec"><h2>Betriebszeit</h2><div class="rows">${plain('Nacht',fmt(v.night))}${plain('IFR',fmt(v.ifr))}</div></div>
     <div class="sec"><h2>Nach Klasse</h2><div class="rows">${plain('Einmotorig (SE)',fmt(cls.SE))}${plain('Mehrmotorig (ME)',fmt(cls.ME))}${plain('Multi-Pilot (MP)',fmt(cls.MP))}</div>${useC?'<div class="muted small">Ohne Übertrag, da die Klasse dort nicht bekannt ist.</div>':''}</div>
     ${tyl.length?`<div class="sec"><h2>Nach Muster</h2><div class="rows">${tyl.map(([k,x])=>plain(esc(k),fmt(x),`data-act="lib" data-v="types"`)).join('')}</div></div>`:''}
-    <div class="sec"><h2>Letzte 12 Monate</h2><div class="card"><div class="months m12">${mon.map(([k,x],i)=>`<div><em>${x?fmt(x):''}</em><i style="height:${x/mx*72}px;${i===11?'background:var(--ink)':''}"></i><span>${MON[+k.slice(5)-1].slice(0,1)}</span></div>`).join('')}</div></div></div>`;
+    <div class="sec"><h2>Letzte 12 Monate</h2><div class="card">${monthBars()}</div></div>`;
 }
 
 /* ================= Zeiteingabe ================= */
@@ -2240,8 +2586,8 @@ function commitTime(el,advance){ const k=el.dataset.tk, raw=el.value.trim(), v=n
   if(raw&&!v){ el.closest('.tfield').classList.add('bad'); return; } el.closest('.tfield').classList.remove('bad'); if(v) el.value=v;
   if(el.dataset.scan!=null){ const i=el.dataset.scan,r=ui.scan.rows[+i]; r[k]=v; if(blockMin(r)){ r.dur=blockMin(r); const du=$(`#sc-${i}-dur`); if(du) du.value=durIn(r.dur); }
     if(advance&&k==='out'){ const n=$(`#sc-${i}-inn`); if(n){ n.focus(); n.select&&n.select(); } } return; }
-  const d=ui.draft; if(!v){ d[k]=''; } else { const m=hmToMin(v); d[k]=S.settings.tz==='LT'?minToHm(m-tzOffset(tzOf(k==='out'?d.dep:d.arr),d.date)):v; }
-  const ts=$('#ts-'+k); if(ts) ts.textContent=d[k]?(S.settings.tz==='UTC'?'Lokal '+toLocal(d[k],k==='out'?d.dep:d.arr,d.date):'UTC '+d[k]):'';
+  const d=ui.draft; if(!v){ d[k]=''; } else { const m=hmToMin(v); d[k]=!isUtcAt(k==='out'||k==='to'?d.dep:d.arr)?minToHm(m-tzOffset(tzOf(k==='out'||k==='to'?d.dep:d.arr),d.date)):v; }
+  const ts=$('#ts-'+k); if(ts) ts.textContent=tsTxt(d,k);
   const bm=blockMin(d); if($('#blk')) $('#blk').textContent=bm!=null?fmt(bm):'—';
   if(advance&&k==='out'){ const n=$('#t-inn'); if(n){ n.focus(); n.select&&n.select(); } } }
 const wObj=()=>ui.wheel&&ui.wheel.scan!=null?ui.scan.rows[ui.wheel.scan]:ui.draft;
@@ -2251,6 +2597,7 @@ function plusHtml(){ if(!ui.plus) return ''; const last=sorted()[0];
       <button class="pbig" data-act="new"><i>${I.plus}</i><span><b>Flug eintragen</b><span>Neuer Eintrag, in unter einer Minute</span></span></button>
       ${last?`<button class="pbig" data-act="again-last"><i>${I.repeat}</i><span><b>Letzten Flug wiederholen</b><span>${title(last)} · ${esc(last.reg)}</span></span></button>`:''}
       <button class="pbig" data-act="scan"><i>${I.scan}</i><span><b>Papierlogbuch scannen</b><span>Seiten fotografieren und Flüge übernehmen</span></span></button>
+      <button class="pbig" data-act="imp-open"><i>${I.imp}</i><span><b>Aus anderer App importieren</b><span>CSV-Datei, zum Beispiel aus deinem bisherigen Logbuch</span></span></button>
     </div></div></div>`; }
 function againFrom(f){ ui.draft={...blankDraft(),reg:f.reg,type:f.type||realType(acOf(f.reg)),dep:f.dep,arr:f.arr,stops:(f.stops||[]).map(x=>({...x})),fn:f.fn,crew:f.crew||'',pf:f.pf||''}; ui.draftInit=null; ui.plus=false; go({view:'form'}); toast('Route und Flugzeug übernommen'); }
 /* ================= Rendern ================= */
@@ -2268,15 +2615,15 @@ function render(top=true){
   else if(ui.tab==='flights'&&ui.book&&ui.book!=='all'&&bookOf(ui.book)&&ui.land) body=paperView();
   else body={home:homeView,flights:flightsView,lib:libView,settings:settingsView}[ui.tab]()+navHtml();
   if(S.onboarded&&(ui.hist||[]).length&&ui.view!=='form'&&ui.view!=='scan'&&!(ui.land&&body.startsWith('<div class="paper"'))) body=backBar()+body;
-  $('#app').innerHTML=body+pickerHtml()+wheelHtml()+confirmHtml()+storyHtml()+plusHtml()+sheetHtml();
+  $('#app').innerHTML=body+pickerHtml()+wheelHtml()+confirmHtml()+askHtml()+storyHtml()+plusHtml()+sheetHtml();
   if(ui.story) startStoryPreview(); else cancelAnimationFrame(storyRaf);
-  if(ui.view==='form'&&S.onboarded){ updateCalc(); if(ui.draftInit==null) ui.draftInit=JSON.stringify(ui.draft); }
+  if(ui.view==='form'&&S.onboarded){ updateCalc(); if(ui.draftInit==null) ui.draftInit=JSON.stringify(ui.draft); else keepDraft(); }
   if(ui.wheel) initWheel();
   if(top) window.scrollTo(0,0);
 }
 function updateCalc(){
   syncDraft(); const d=ui.draft,bm=blockMin(d);
-  $('#blk').textContent=bm!=null?fmt(bm):'—'; $('#ldg').textContent=landings(d);
+  $('#blk').textContent=flightMin(d)?fmt(flightMin(d)):'—'; $('#ldg').textContent=landings(d)+' Ldg';
   if(!d.ctr) return;
   const cm=ctrMin(d); $('#ctr-delta').textContent=cm!=null&&cm>0?fmt(cm):'—';
   let msg=''; const lc=lastCounter(d.reg,d.id);
@@ -2287,8 +2634,10 @@ function updateCalc(){
 }
 function syncDraft(){
   if(!$('#f-reg')) return; const d=ui.draft,g=id=>{ const e=$('#'+id); return e?e.value:null; },num=v=>v===''||v==null?null:+v;
-  Object.assign(d,{reg:g('f-reg').toUpperCase().trim(),type:(g('f-type')||'').trim(),dep:g('f-dep').toUpperCase().trim(),arr:g('f-arr').toUpperCase().trim(),note:g('f-note')});
-  if(g('f-night')!=null) d.night=parseDur(g('f-night')); if(g('f-ifr')!=null) d.ifr=parseDur(g('f-ifr'));
+  Object.assign(d,{reg:g('f-reg').toUpperCase().trim(),type:(g('f-type')||'').trim(),dep:g('f-dep').toUpperCase().trim(),arr:g('f-arr').toUpperCase().trim()});
+  ['note','fno','crew2'].forEach(k=>{ const x=g('f-'+k); if(x!=null) d[k]=k==='fno'?x.toUpperCase().trim():x; });
+  ['fuelReq','fuelBlk','fuelUsed'].forEach(k=>{ const x=g('f-'+k); if(x!=null){ d[k]=Math.max(0,parseFloat(x.replace(',','.'))||0); d.fuelU=d.fuelU||S.settings.fuelU||'l'; } });
+  if(g('f-night')!=null) d.night=parseDurIn(g('f-night')); if(g('f-ifr')!=null) d.ifr=parseDurIn(g('f-ifr')); if(g('f-instr')!=null) d.instr=parseDurIn(g('f-instr')); if(g('f-dur')!=null) d.dur=parseDurIn(g('f-dur'));
   if(g('f-crew')!=null) d.crew=g('f-crew');
   if(d.ctr){ d.cs=num(g('f-cs')); d.ce=num(g('f-ce')); }
   d.stops.forEach((s,i)=>{ const v=g('s-icao-'+i); if(v!=null) s.icao=v.toUpperCase().trim(); });
@@ -2298,32 +2647,56 @@ function confirmHtml(){ if(!ui.confirm) return '';
   return `<div class="scrim" data-act="cf-keep"><div class="sheet" role="alertdialog" aria-label="Änderungen verwerfen?" data-stop="1"><div class="grab"></div>
     <h2>${ui.draft&&ui.draft.id?'Änderungen verwerfen?':'Flug verwerfen?'}</h2><p class="muted" style="margin:8px 0 18px">${ui.draft&&ui.draft.id?'Deine Änderungen an diesem Flug gehen verloren.':'Alles, was du für diesen Flug eingetragen hast, geht verloren.'}</p>
     <div class="stack"><button class="btn lg" style="background:var(--bad);color:#fff" data-act="cf-discard">Verwerfen</button><button class="btn primary lg" data-act="cf-keep">Weiter bearbeiten</button></div></div></div>`; }
-function closeSheet(){ stopSilent(); const sh=document.querySelector('.scrim'); const done=()=>{ ui.picker=null; ui.wheel=null; ui.confirm=false; ui.plus=false; ui.sheet=null; ui.bk=null; render(false); };
+function askHtml(){ const a=ui.ask; if(!a) return '';
+  return `<div class="scrim" data-act="ask-no"><div class="sheet" role="alertdialog" aria-label="${esc(a.t)}" data-stop="1"><div class="grab"></div><h2>${esc(a.t)}</h2><p class="muted" style="margin:8px 0 18px">${a.x}</p>
+    <div class="stack"><button class="btn lg${a.soft?' primary':''}" ${a.soft?'':'style="background:var(--bad);color:#fff"'} data-act="ask-yes">${esc(a.b)}</button>${a.backup?'<button class="btn lg" data-act="ask-backup">Erst Sicherung speichern</button>':''}<button class="btn lg" data-act="ask-cancel">Abbrechen</button></div></div></div>`; }
+function askFirst(o){ ui.ask=o; render(false); }
+const nFl=n=>n+(n===1?' Flug':' Flüge');
+function closeSheet(){ stopSilent(); const sh=document.querySelector('.scrim'); const done=()=>{ ui.picker=null; ui.wheel=null; ui.confirm=false; ui.ask=null; ui.plus=false; ui.sheet=null; ui.bk=null; render(false); };
   if(!sh||reduce) return done();
   sh.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
   sh.firstElementChild.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=done; }
 
 /* ================= Ereignisse ================= */
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]')) return;
   const el=e.target.closest('[data-act]'); if(!el) return; const act=el.dataset.act,v=el.dataset.v;
   const rr=()=>render(false);
   switch(act){
-  case 'tab': { const t=el.dataset.tab; ui.hist=[]; ui.tab=t; ui.view=null; ui.askDelete=false; ui.psub=null; ui.flt=null; if(t==='flights'){ ui.book=null; ui.bpage=null; ui.open=null; ui.filter='all'; ui.q=''; } render(); break; }
-  case 'filter': ui.filter=v; rr(); break;
+  case 'tab': { const t=el.dataset.tab; ui.hist=[]; ui.tab=t; ui.view=null; ui.askDelete=false; ui.psub=null; ui.flt=null; if(t==='flights'){ ui.book=S.books&&S.books.length?S.activeBook:null; ui.fopen=false; ui.fview='list'; ui.bpage=null; ui.open=null; ui.filter='all'; ui.q=''; } render(); break; }
+  case 'filter': ui.filter=v; if(v==='all') ui.fopen=true; rr(); break;
+  case 'fopen': if(ui.fopen||ui.filter!=='all'){ ui.fopen=false; ui.filter='all'; } else ui.fopen=true; rr(); break;
+  case 'covers': go({book:null}); break;
+  case 'home-list': { const t=todayIso(); go({view:'flist',flt:v==='month'?{fn:'all',title:MONL[+t.slice(5,7)-1]+' '+t.slice(0,4),from:t.slice(0,7)+'-01'}:v==='d90'?{fn:'all',title:'Letzte 90 Tage',from:addDays(t,-89)}:{fn:'all',title:'Alle Flüge'}}); break; }
+  case 'field': S.settings.fields=S.settings.fields||{}; S.settings.fields[v]=!fieldOn(v); save(); el.setAttribute('aria-pressed',String(!!fieldOn(v))); el.setAttribute('aria-checked',String(!!fieldOn(v))); break;
+  case 'fields-std': S.settings.fields={}; save(); if(ui.sheet) sheetRefresh(); else rr(); toast('Standard wiederhergestellt'); break;
+  case 'fields-open': syncDraft(); ui.sheet='fields'; rr(); break;
+  case 'app-add': syncDraft(); ui.draft.apps=ui.draft.apps||{}; ui.draft.apps[v]=1; rr(); break;
+  case 'fuel-u': syncDraft(); ui.draft.fuelU=v; S.settings.fuelU=v; save(); rr(); break;
+  case 'deice': syncDraft(); ui.draft.deice=!ui.draft.deice; rr(); break;
+  case 'sig': ui.sheet='sig'; rr(); initSig(); break;
+  case 'sig-clear': { const c=$('#sigpad'); c.getContext('2d').clearRect(0,0,c.width,c.height); c.dataset.ink='0'; break; }
+  case 'sig-save': { const c=$('#sigpad'),f=S.flights.find(x=>x.id===ui.id),n=$('#sig-name').value.trim(); if(!n){ toast('Bitte den Namen des Fluglehrers eintragen.'); break; } if((+c.dataset.ink||0)<30){ toast('Bitte im weißen Feld unterschreiben.'); break; } if(!f.crew) f.crew=n; f.sig={img:c.toDataURL('image/png'),name:n,at:todayIso(),h:sigCore(f)}; save(); closeSheet(); toast('Flug unterschrieben'); break; }
+  case 'sig-rm': { const f=S.flights.find(x=>x.id===ui.id); const old=f.sig; f.sig=null; save(); rr(); toast('Unterschrift entfernt'); break; }
+  case 'imp-open': if(needBook('imp-open')) break; ui.plus=false; ui.imp=null; go({view:null,tab:'settings',psub:'import'}); break;
+  case 'imp-df': ui.imp.df=v; impBuild(); rr(); break;
+  case 'imp-tz': ui.imp.tz=v; impBuild(); rr(); break;
+  case 'imp-go': { const L=ui.imp.ok,n=L.length; if(!n) break; if(S.sample) dropSample(); const bk=S.activeBook||S.books[0].id;
+    L.forEach(f=>{ f.book=bk; const a=acOf(f.reg); if(!a) S.aircraft.push({reg:f.reg,type:f.type||NOTYPE,photo:''}); else if(!f.type) f.type=realType(a); S.flights.push(f); }); save(); ui.imp=null; ui.hist=[]; Object.assign(ui,{tab:'flights',view:null,psub:null,book:bk,fview:'list',open:null,filter:'all',q:''}); render(); toast(n+(n===1?' Flug':' Flüge')+' übernommen'); break; }
   case 'lib': ui.lib=v; rr(); break;
   case 'sub': ui.sub=v; rr(); break;
   case 'fview': ui.fview=v; ui.bpage=null; rr(); break;
   case 'bpage': ui.bpage=+v; rr(); break;
   case 'rp': ui.rp=v; ui.mapSel=null; ui.mapKey=(ui.mapKey||0)+1; rr(); break;
   case 'map-sel': { const t=el.dataset.t; if(t==='none'){ if(ui.mapSel){ ui.mapSel=null; rr(); } break; } const k=el.dataset.k; ui.mapSel=(ui.mapSel&&ui.mapSel.k===k)?null:{t,k}; rr(); break; }
+  case 'bigmap': bigMap(v); break;
   case 'map-replay': { const svg=document.querySelector('.rmap'); if(svg){ svg.classList.remove('play'); void svg.getBoundingClientRect(); svg.classList.add('play'); } break; }
   case 'story': ui.story={D:storyData(),t:0,busy:'',webm:false}; rr(); break;
   case 'story-close': if(e.target===el&&!(ui.story&&ui.story.rec)){ ui.story=null; rr(); } break;
   case 'story-png': storyPng(); break;
   case 'story-video': storyVideo(); break;
   case 'scrollto': { const t=$('#'+v); if(t) t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); break; }
-  case 'again': againFrom(S.flights.find(x=>x.id===ui.id)); break;
+  case 'again': if(needBook('again')) break; againFrom(S.flights.find(x=>x.id===ui.id)); break;
   case 'export': exportCsv(); break;
   case 'rowsstep': S.settings.rows=Math.max(5,Math.min(40,(S.settings.rows||12)+(+v))); save(); rr(); break;
   case 'rowsauto': S.settings.rowsAuto=v==='on'; save(); rr(); break;
@@ -2354,10 +2727,10 @@ document.addEventListener('click',e=>{
   case 'open': go({view:'detail',id:el.dataset.id}); break;
   case 'open-ap': go({view:'airport',ap:v}); break;
   case 'back':
-    if(ui.view==='form'){ syncDraft(); if(ui.draftInit!=null&&JSON.stringify(ui.draft)!==ui.draftInit){ ui.confirm=true; rr(); break; } ui.draft=null; ui.draftInit=null; }
+    if(ui.view==='form'){ syncDraft(); if(ui.draftInit!=null&&JSON.stringify(ui.draft)!==ui.draftInit){ ui.confirm=true; rr(); break; } dropDraft(); ui.draft=null; ui.draftInit=null; }
     goBack(); break;
   case 'cf-keep': if(e.target===el) closeSheet(); break;
-  case 'cf-discard': ui.confirm=false; ui.draft=null; ui.draftInit=null; goBack(); break;
+  case 'cf-discard': dropDraft(); ui.confirm=false; ui.draft=null; ui.draftInit=null; goBack(); break;
   case 'sugg': { const inp=$('#'+el.dataset.for); if(!inp) break; inp.value=v; $('#sg-'+inp.id).hidden=true;
     if(inp.id==='f-type'||inp.id==='n-type') inp.dataset.auto='';
     if(inp.id==='p-home'){ S.profile.home=v; save(); }
@@ -2367,7 +2740,7 @@ document.addEventListener('click',e=>{
   case 'deb-off': syncDraft(); ui.draft.deb=null; rr(); break;
   case 'deb-add': syncDraft(); ui.draft.deb[v].push(''); rr(); $('#deb-'+v+'-'+(ui.draft.deb[v].length-1))?.focus(); break;
   case 'deb-rm': { syncDraft(); const [,k,i]=v.split('-'); ui.draft.deb[k].splice(+i,1); rr(); break; }
-  case 'new': if(needBook('new')) break; ui.plus=false; ui.draft=blankDraft(); ui.draftInit=null; go({view:'form'}); break;
+  case 'new': if(needBook('new')) break; ui.plus=false; ui.draft=blankDraft(); ui.fx=new Set(); ui.draftInit=null; go({view:'form'}); break;
   case 'plus': ui.plus=true; rr(); break;
   case 'plus-close': if(e.target===el) closeSheet(); break;
   case 'again-last': if(needBook('again-last')) break; againFrom(sorted()[0]); break;
@@ -2385,8 +2758,9 @@ document.addEventListener('click',e=>{
   case 'd-book': syncDraft(); ui.draft.book=v; rr(); break;
   case 'books': ui.sheet='books'; rr(); break;
   case 'sheet-close': if(e.target===el) closeSheet(); break;
-  case 'book-sel': if(!v){ goBack(); break; } if(!ui.sheet){ go({tab:'flights',view:null,psub:null,book:v,bpage:null,open:null,fview:'list',filter:'all',q:''}); break; } ui.book=v||null; ui.bpage=null; ui.open=null; if(v==='all') ui.fview='list'; if(ui.sheet) closeSheet(); else { ui.tab='flights'; ui.psub=null; render(); } break;
-  case 'book-edit': { if(v==='new'){ const a=activeBook()||{fmt:S.settings.book||'EASA',rows:12,cap:0}; ui.bk={id:null,name:'',fmt:a.fmt||'EASA',rows:a.rows||12,rowsAuto:a.rowsAuto!==false,cap:a.cap||0,cont:true,active:true,closed:false,closePrev:true}; }
+  case 'sheet-done': closeSheet(); break;
+  case 'book-sel': if(!v){ goBack(); break; } if(!ui.sheet&&ui.tab==='flights'&&!ui.view&&!ui.book){ ui.hist=[]; Object.assign(ui,{book:v,bpage:null,open:null,fview:'list',filter:'all',q:''}); render(); break; } if(!ui.sheet){ go({tab:'flights',view:null,psub:null,book:v,bpage:null,open:null,fview:'list',filter:'all',q:''}); break; } ui.book=v||null; ui.bpage=null; ui.open=null; if(v==='all') ui.fview='list'; if(ui.sheet) closeSheet(); else { ui.tab='flights'; ui.psub=null; render(); } break;
+  case 'book-edit': { if(v==='new'){ const a=activeBook()||{fmt:S.settings.book||'EASA',rows:12,cap:0}; ui.bk={id:null,name:'',fmt:a.fmt||'EASA',rows:a.rows||12,rowsAuto:a.rowsAuto!==false,cap:a.cap||0,cont:true,active:true,closed:false,closePrev:false}; }
     else { const b=bookOf(v); ui.bk={...b,active:S.activeBook===b.id}; } ui.sheet='book-edit'; render(false); break; }
   case 'bk-fmt': bkSync(); ui.bk.fmt=v; sheetRefresh(); break;
   case 'bk-rowsauto': bkSync(); ui.bk.rowsAuto=v==='1'; sheetRefresh(); break;
@@ -2403,21 +2777,25 @@ document.addEventListener('click',e=>{
   case 'bk-del': { const id=ui.bk.id; S.books=S.books.filter(b=>b.id!==id); ensureBooks(S); save(); if(ui.book===id) ui.book=null; ui.sheet=null; ui.bk=null; render(false); toast('Logbuch gelöscht'); break; }
   case 'scan-tz': { syncScan(); ui.scan.tz=v; S.settings.scanTz=v; save(); if(ui.scan.rows) ui.scan.rows.forEach(r=>{ const was=r.dup; markDup(r); if(r.dup&&!was) r.on=false; }); rr(); break; }
   case 'scan-all': syncScan(); ui.scan.rows.forEach(r=>{ if(ui.scan.page==null||r.grp===ui.scan.page) r.on=v==='1'&&!r.dup; }); rr(); break;
-  case 'edit': ui.draft=JSON.parse(JSON.stringify(S.flights.find(x=>x.id===ui.id))); ui.draftInit=null; go({view:'form'}); break;
+  case 'edit': ui.draft=JSON.parse(JSON.stringify(S.flights.find(x=>x.id===ui.id))); if(!ui.draft.type) ui.draft.type=realType(acOf(ui.draft.reg)); if(!isUtcAt(ui.draft.dep)) ui.draft.date=locDate(ui.draft.date,ui.draft.out,ui.draft.dep); ui.fx=new Set(); ui.draftInit=null; go({view:'form'}); break;
   case 'delete': ui.askDelete=true; rr(); break;
   case 'delete-no': ui.askDelete=false; rr(); break;
   case 'delete-yes': S.flights=S.flights.filter(f=>f.id!==ui.id); save(); ui.open=null; goBack(); toast('Flug gelöscht'); break;
   case 'photo': openViewer(el.dataset.group,+el.dataset.i,el.querySelector('img')); break;
   case 'reg': syncDraft(); ui.draft.reg=v; ui.draft.type=realType(acOf(v)); if(ui.draft.ctr&&ui.draft.cs==null) ui.draft.cs=lastCounter(v,ui.draft.id); rr(); break;
   case 'ap': { syncDraft(); const id=ui.lastIcao&&$('#'+ui.lastIcao)?ui.lastIcao:(ui.draft.dep?'f-arr':'f-dep'); $('#'+id).value=v; syncDraft(); rr(); break; }
-  case 'fn': syncDraft(); ui.draft.fn=(v==='PIC'&&S.profile.role==='student')?(S.settings.lastPic||'PIC'):v; rr(); break;
+  case 'fn': syncDraft(); { const D=ui.draft,was=D.fn; if(v==='PIC'&&(was==='DUAL'||was==='SIC')){ D.crewWas=D.crew; D.crew=''; } else if((v==='DUAL'||v==='SIC')&&was!==v&&!D.crew&&D.crewWas) D.crew=D.crewWas; } ui.draft.fn=(v==='PIC'&&S.profile.role==='student')?(S.settings.lastPic||'PIC'):v; rr(); break;
   case 'spic': syncDraft(); ui.draft.fn=ui.draft.fn==='SPIC'?'PIC':'SPIC'; S.settings.lastPic=ui.draft.fn; save(); rr(); break;
   case 'pf': syncDraft(); ui.draft.pf=v; rr(); break;
   case 'all-night': syncDraft(); ui.draft.night=blockMin(ui.draft)||0; rr(); break;
   case 'all-ifr': syncDraft(); ui.draft.ifr=blockMin(ui.draft)||0; rr(); break;
   case 'step': { syncDraft(); const k=el.dataset.k,d=+el.dataset.d;
-    if(k.startsWith('stop:')){ const s=ui.draft.stops[+k.slice(5)]; s.n=Math.max(1,s.n+d); } else ui.draft[k]=Math.max(0,(+ui.draft[k]||0)+d); rr(); break; }
+    if(k.startsWith('stop:')){ const s=ui.draft.stops[+k.slice(5)]; s.n=Math.max(1,s.n+d); } else if(k.startsWith('app:')){ const a=ui.draft.apps, t=k.slice(4); a[t]=(a[t]||0)+d; if(a[t]<=0) delete a[t]; } else ui.draft[k]=Math.max(0,(+ui.draft[k]||0)+d); rr(); break; }
   case 'stop-kind': syncDraft(); ui.draft.stops[+el.dataset.i].kind=v; rr(); break;
+  case 'stop-night': syncDraft(); ui.draft.stops[+el.dataset.i].night=!ui.draft.stops[+el.dataset.i].night; rr(); break;
+  case 'calc-night': { syncDraft(); const n=nightMin(ui.draft); if(n==null){ toast('Dafür brauche ich Off-Block, On-Block und zwei bekannte Plätze.'); break; } ui.draft.night=n; rr(); toast(n?'Nachtzeit '+durIn(n)+' berechnet':'Der Flug liegt ganz am Tag'); break; }
+  case 'fx': syncDraft(); ui.fx=ui.fx||new Set(); ui.fx.add(v); rr(); $('#f-'+v)?.focus(); break;
+  case 'flight-back': if(needBook('flight-back')) break; { const f=S.flights.find(x=>x.id===ui.id); againFrom({...f,dep:f.arr,arr:f.dep,stops:[]}); ui.draft.date=isUtcAt(f.arr)?f.date:locDate(f.date,f.out,f.dep); ui.draftInit=null; render(); toast('Rückflug vorbereitet'); break; }
   case 'add-stop': syncDraft(); ui.draft.stops.push({icao:'',kind:'TGO',n:1}); rr(); $('#s-icao-'+(ui.draft.stops.length-1))?.focus(); break;
   case 'rm-stop': syncDraft(); ui.draft.stops.splice(+el.dataset.i,1); rr(); break;
   case 'ctr-on': syncDraft(); ui.draft.ctr=true; if(ui.draft.cs==null) ui.draft.cs=lastCounter(ui.draft.reg,ui.draft.id); rr(); $('#f-ce')?.focus(); break;
@@ -2428,16 +2806,23 @@ document.addEventListener('click',e=>{
     d.dep=resolveIcao(d.dep); d.arr=resolveIcao(d.arr); d.stops.forEach(s=>s.icao=resolveIcao(s.icao));
     if(d.deb){ d.deb.pos=d.deb.pos.map(x=>x.trim()).filter(Boolean); d.deb.neg=d.deb.neg.map(x=>x.trim()).filter(Boolean); d.deb.main=(d.deb.main||'').trim(); if(!d.deb.pos.length&&!d.deb.neg.length&&!d.deb.main) d.deb=null; }
     if(!d.reg||/-$/.test(d.reg)||d.reg.replace(/[^A-Z0-9]/g,'').length<3){ toast('Welches Flugzeug? Kennzeichen fehlt oder ist unvollständig.'); return; }
-    if(!$('#f-crew')) d.crew='';
     if(!ic.test(d.dep)||!ic.test(d.arr)){ toast('Von und Nach brauchen einen ICAO-Code.'); return; }
     if(d.stops.some(s=>!ic.test(s.icao))){ toast('Jede Zwischenlandung braucht einen ICAO-Code.'); return; }
-    if(!blockMin(d)){ toast('Bitte Off-Block und On-Block wählen.'); return; }
     if(d.ctr&&ctrMin(d)!=null&&ctrMin(d)<=0){ toast('Zähler: Ende muss größer sein als Start.'); return; }
+    if(!d.out&&!d.inn&&d.dur){} else if(!blockMin(d)){ toast('Bitte Off-Block und On-Block wählen.'); return; } else d.dur=0;
+    { const bm=flightMin(d); for(const [k,l] of [['night','Nachtzeit'],['ifr','IFR-Zeit'],['instr','Fluglehrerzeit']]) if((+d[k]||0)>bm){ toast(l+' ('+durIn(+d[k])+') ist länger als der Flug ('+durIn(bm)+').'); return; } }
+    if(!ui.sure){ const w=[], bm=blockMin(d); if(d.date>addDays(todayIso(),1)) w.push('Das Datum liegt in der Zukunft: '+dmid(d.date)+'.'); if(bm>840) w.push('Der Flug dauert '+durIn(bm)+'. Sind Off-Block und On-Block vertauscht?');
+      const rel=t=>{ const a=hmToMin(d.out),x=hmToMin(t); return a==null||x==null?null:((x-a)%1440+1440)%1440; }, a=rel(d.to), b=rel(d.ldt); if((a!=null&&a>bm)||(b!=null&&b>bm)||(a!=null&&b!=null&&a>b)) w.push('Start und Landung liegen nicht zwischen Off-Block und On-Block.');
+      if(w.length){ ui.ask={t:'Stimmt das so?',x:w.map(esc).join('<br>'),b:'Trotzdem sichern',soft:true,go:()=>{ ui.sure=true; render(false); document.querySelector('[data-act="save-flight"]').click(); }}; rr(); break; } } ui.sure=false;
+    delete d.crewWas; const shown=d.date; if(!isUtcAt(d.dep)) d.date=utcDate(d.date,d.out,d.dep); let oldId=null; const isNew=!d.id, undo={fl:[...S.flights],ac:S.aircraft.map(a=>({...a}))};
     { const a=acOf(d.reg); if(!a) S.aircraft.push({reg:d.reg,type:d.type||NOTYPE,photo:''}); else if(d.type&&a.type!==d.type) a.type=d.type; }
     if(!d.type) d.type=realType(acOf(d.reg));
     if(!d.book) d.book=S.activeBook;
+    if(/^s\d$/.test(d.id||'')){ const o=d.id; oldId=o; d.id='f'+Date.now(); const x=S.flights.findIndex(y=>y.id===o); if(x>=0) S.flights[x]=d; if(ui.id===o) ui.id=d.id; (ui.hist||[]).forEach(h=>{ if(h.id===o) h.id=d.id; }); }
+    let msg='Flug gesichert'; if(d.sig&&d.sig.h!==sigCore(d)){ d.sig=null; msg='Gesichert. Unterschrift entfernt, weil sich der Flug geändert hat.'; }
     if(d.id){ S.flights[S.flights.findIndex(x=>x.id===d.id)]=d; } else { d.id='f'+Date.now(); S.flights.push(d); }
-    save(); ui.draft=null; ui.draftInit=null; ui.open=null; { const h=ui.hist||[], top=h[h.length-1]; if(top&&top.view==='detail'&&top.id===d.id) goBack(); else { ui.view='detail'; ui.id=d.id; render(); } } toast('Flug gesichert'); break; }
+    if(!save()&&!(await offload()&&save())){ S.flights=undo.fl; S.aircraft=undo.ac; if(isNew) d.id=null; else if(oldId){ const nid=d.id; d.id=oldId; if(ui.id===nid) ui.id=oldId; (ui.hist||[]).forEach(h=>{ if(h.id===nid) h.id=oldId; }); } d.date=shown; toast('Nicht gesichert: Der Speicher ist voll. Entferne Fotos und versuch es nochmal.'); return; }
+    dropDraft(); resolveRefs(S); ui.draft=null; ui.draftInit=null; ui.open=null; { const h=ui.hist||[], top=h[h.length-1]; if(top&&top.view==='detail'&&top.id===d.id) goBack(); else { ui.view='detail'; ui.id=d.id; render(); } } toast(msg); break; }
   case 'wheel': { unlockAudio(); const si=el.dataset.scan;
     if(si!=null){ syncScan(); ui.wheel={scan:+si}; openWheelFor(el.dataset.f,'RAW',false); } else { syncDraft(); ui.wheel=null; openWheelFor(el.dataset.f,S.settings.tz,false); } break; }
   case 'wh-now': { const n=new Date(); let u=n.getUTCHours()*60+n.getUTCMinutes(); if(ui.wheel.mode==='LT') u+=tzOffset(tzOf(ui.wheel.ap),wObj().date); wheelTo(u); break; }
@@ -2450,23 +2835,31 @@ document.addEventListener('click',e=>{
   case 'tz': S.settings.tz=v; save(); rr(); break;
   case 'haptic': S.settings.haptic=v==='on'; save(); rr(); if(v==='on') tick(true); break;
   case 'type-sug': { const t=$('#f-type'); t.value=v; t.dataset.auto=''; syncDraft(); $('#typesug').innerHTML=''; break; }
-  case 'wh-mode': { const w=ui.wheel; if(w.mode===v) break; const off=tzOffset(tzOf(w.ap),wObj().date); let cur=w.h*60+w.m+(v==='LT'?off:-off); cur=((cur%1440)+1440)%1440; w.mode=v; w.h=Math.floor(cur/60); w.m=cur%60; rr(); break; }
+  case 'wh-mode': { const w=ui.wheel; if(w.mode===v) break; if(v==='LT'&&!tzKnown(w.ap)){ toast('Die Zeitzone von '+w.ap+' ist nicht hinterlegt. Bitte in UTC eintragen.'); break; } const off=tzOffset(tzOf(w.ap),wObj().date); let cur=w.h*60+w.m+(v==='LT'?off:-off); cur=((cur%1440)+1440)%1440; w.mode=v; w.h=Math.floor(cur/60); w.m=cur%60; rr(); break; }
   case 'merge-set': S.settings.merge=v==='on'; save(); rr(); break;
   case 'remind': S.settings.remind=+v; save(); rr(); break;
   case 'role': S.profile.role=v; if(!ROLES[v].lics.includes(S.profile.lic)) S.profile.lic=ROLES[v].lics[v==='student'?1:0]; if(v==='pro') S.profile.medical.cls='1'; save(); rr(); break;
-  case 'lic': S.profile.lic=v; save(); rr(); break;
+  case 'lic': S.profile.lic=v; if(!S.profile.medical.exp) S.profile.medical.cls=v==='LAPL'?'LAPL':v==='PPL'?'2':'1'; save(); rr(); break;
   case 'medcls': S.profile.medical.cls=v; save(); rr(); break;
   case 'add-lic': S.profile.licenses.push({id:'l'+Date.now(),t:v,exp:'',lab:''}); save(); rr(); break;
   case 'rm-lic': S.profile.licenses=S.profile.licenses.filter(l=>l.id!==v); save(); rr(); break;
   case 'add-ac': { const reg=$('#n-reg').value.toUpperCase().trim(),type=$('#n-type').value.trim();
     if(!reg){ toast('Kennzeichen fehlt.'); return; } if(acOf(reg)){ toast('Dieses Flugzeug gibt es schon.'); return; }
     S.aircraft.push({reg,type:type||'Muster noch eintragen',photo:''}); save(); rr(); toast(reg+' hinzugefügt'); break; }
+  case 'ac-cls': { const a=acOf(el.dataset.reg); a.cls=v; save(); rr(); toast(a.reg+' zählt als '+CLS[v]); break; }
   case 'add-ap': { const c=resolveIcao($('#n-ap').value); if(!/^[A-Z0-9]{4}$/.test(c)){ toast('Bitte einen vierstelligen ICAO-Code eingeben.'); return; }
     S.airports[c]=S.airports[c]||{name:AP[c]?AP[c][2]:'',items:[],note:''}; save(); go({view:'airport',ap:c}); break; }
   case 'add-item': { const t=$('#n-item').value.trim(); if(!t) return; const a=S.airports[ui.ap]=S.airports[ui.ap]||{name:apName(ui.ap),items:[],note:''}; a.items.push(t); save(); rr(); $('#n-item').focus(); break; }
   case 'rm-item': S.airports[ui.ap].items.splice(+el.dataset.i,1); save(); rr(); break;
-  case 'reset-empty': Object.assign(S,{aircraft:[],flights:[],airports:{},books:[],activeBook:null,sample:false}); ui.book=null; save(); ui.tab='home'; ui.view=null; ui.open=null; render(); toast('Leeres Logbuch'); break;
-  case 'reset-sample': Object.assign(S,sampleData(),{sample:true}); save(); ui.tab='home'; ui.view=null; ui.open=null; render(); toast('Beispieldaten geladen'); break;
+  case 'ask-no': if(e.target===el) closeSheet(); break;
+  case 'ask-cancel': closeSheet(); break;
+  case 'ask-backup': backupSave(); break;
+  case 'ask-yes': { const f=ui.ask.go; ui.ask=null; f(); break; }
+  case 'sample-off': dropSample(); save(); ui.open=null; render(); toast('Beispiele entfernt'); break;
+  case 'reset-empty': { const n=ownFlights().length, go1=()=>{ Object.assign(S,{aircraft:[],flights:[],airports:{},books:[],activeBook:null,carry:null,sample:false}); ui.book=null; ui.hist=[]; save(); ui.tab='home'; ui.view=null; ui.psub=null; ui.open=null; render(); toast('Leeres Logbuch'); };
+    askFirst({t:n?(n===1?'1 Flug':n+' Flüge')+' löschen?':'Logbuch leeren?',x:'Flüge, Flugzeuge, Logbücher und Übertrag werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.',b:'Alles löschen',backup:n>0,go:go1}); break; }
+  case 'reset-sample': { const n=ownFlights().length, go1=()=>{ Object.assign(S,sampleData(),{sample:true,carry:null,books:[],activeBook:null}); ui.book=null; ui.hist=[]; save(); ui.tab='home'; ui.view=null; ui.psub=null; ui.open=null; render(); toast('Beispieldaten geladen'); };
+    if(!n) go1(); else askFirst({t:nFl(n)+' ersetzen?',x:'Die Beispieldaten ersetzen dein Logbuch auf diesem Gerät.',b:'Ersetzen',backup:true,go:go1}); break; }
   case 'restart-ob': S.onboarded=false; ui.step=0; save(); render(); break;
   case 'ob-next': { const n=$('#ob-name'),h=$('#ob-home'); if(n) S.profile.name=n.value.trim(); if(h) S.profile.home=resolveIcao(h.value); ui.step++; save(); render(); break; }
   case 'ob-back': ui.step=Math.max(0,ui.step-1); render(); break;
@@ -2474,8 +2867,8 @@ document.addEventListener('click',e=>{
   case 'ob-book': { const n=$('#ob-bname'), b=ui.obBook; b.name=((n&&n.value)||b.name||'').trim()||'Mein Logbuch'; S.books=S.books||[];
     if(S.books[0]) Object.assign(S.books[0],{name:b.name,cover:b.cover,fmt:b.fmt}); else S.books.push({id:'b'+Date.now(),name:b.name,cover:b.cover,fmt:b.fmt,rows:12,cap:0,cont:true,closed:false});
     S.activeBook=S.books[0].id; ui.step++; save(); render(); break; }
-  case 'ob-role': { S.profile.role=v; const r=ROLES[v]; if(!r.lics.includes(S.profile.lic)) S.profile.lic=r.lics[v==='student'?1:0]; S.profile.medical.cls=v==='pro'?'1':(S.profile.lic==='LAPL'?'LAPL':'2'); rr(); break; }
-  case 'ob-finish': if(v==='sample') Object.assign(S,sampleData(),{sample:true}); else if(v==='prev') Object.assign(S,S.prev,{sample:false}); else Object.assign(S,{aircraft:[],flights:[],airports:{},books:[],activeBook:null,sample:false});
+  case 'ob-role': { S.profile.role=v; const r=ROLES[v]; if(!r.lics.includes(S.profile.lic)) S.profile.lic=r.lics[v==='student'?1:0]; S.profile.medical.cls=S.profile.lic==='LAPL'?'LAPL':S.profile.lic==='PPL'?'2':'1'; rr(); break; }
+  case 'ob-finish': if(v==='keep'){} else if(v==='sample') Object.assign(S,sampleData(),{sample:true}); else if(v==='prev') Object.assign(S,S.prev,{sample:false}); else Object.assign(S,{aircraft:[],flights:[],airports:{},books:[],activeBook:null,sample:false});
     delete S.prev; S.onboarded=true; ui.tab='home'; ui.view=null; save(); render(); break;
   case 'pick': { if(ui.view==='form') syncDraft(); const tg=el.dataset.target; let cur='',label='';
     if(tg==='flight') cur=ui.draft.date; else if(tg==='carry'){ cur=(S.carry&&S.carry.date)||''; label='Übertrag'; } else if(tg==='med'){ cur=S.profile.medical.exp; label='Medical'; } else { const l=S.profile.licenses.find(x=>'lic:'+x.id===tg); if(!l) return; cur=l.exp; label=LICTYPES[l.t].l; }
@@ -2495,16 +2888,20 @@ document.addEventListener('input',e=>{ const t=e.target;
   if(t.id==='q'){ ui.q=t.value; const pos=t.selectionStart; render(false); const q=$('#q'); q.focus(); q.setSelectionRange(pos,pos); return; }
   if(t.classList&&t.classList.contains('timein')){ if(fmtTyping(t)===4) commitTime(t,true); return; }
   if(t.classList&&t.classList.contains('sg')) showSugg(t);
+  if(t.id==='n-reg') fixReg(t);
+  if(ui.view==='form') keepDraft();
   if(t.id==='f-type') t.dataset.auto='';
   if(t.id==='f-reg') updateType();
   if(ui.view==='form'&&S.onboarded&&t.type!=='file') updateCalc();
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&(ui.picker||ui.wheel)) closeSheet();
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&(ui.picker||ui.wheel||ui.sheet||ui.plus||ui.ask||ui.confirm)) closeSheet(); if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.tappable')){ e.preventDefault(); e.target.click(); }
   if(e.key==='Enter'&&e.target.id==='n-item'){ e.preventDefault(); document.querySelector('[data-act="add-item"]').click(); } });
 document.addEventListener('change',async e=>{ const t=e.target;
+  if(t.id==='imp-file'&&t.files[0]){ impFile(t.files[0]); t.value=''; return; }
+  if(t.dataset&&t.dataset.impcol){ const i=+t.value; if(i<0) delete ui.imp.map[t.dataset.impcol]; else ui.imp.map[t.dataset.impcol]=i; impBuild(); render(false); return; }
   if(t.id==='backup-file'&&t.files[0]){ backupLoad(t.files[0]); t.value=''; return; }
   if(t.id==='p-name'){ S.profile.name=t.value.trim(); save(); }
-  if(t.id==='p-home'){ setTimeout(()=>{ S.profile.home=resolveIcao($('#p-home').value); save(); },200); }
+  if(t.id==='p-home'){ S.profile.home=resolveIcao(t.value); save(); }
   if((t.id==='scan-files'||t.id==='scan-cam')&&t.files.length){ for(const f of t.files) ui.scan.files.push({file:f,url:URL.createObjectURL(f)}); ui.scan.err=''; render(false); }
   if(t.dataset&&t.dataset.carry){ S.carry=S.carry||{}; const k=t.dataset.carry,isT=CARRY.find(c=>c[0]===k)[2]; S.carry[k]=isT?parseDur(t.value):(parseInt(t.value)||0); save(); }
   if(t.dataset&&t.dataset.actype){ const a=acOf(t.dataset.actype); if(a){ a.type=t.value.trim()||NOTYPE; save(); toast('Muster gespeichert'); } }
@@ -2515,10 +2912,15 @@ document.addEventListener('change',async e=>{ const t=e.target;
     if(t.classList.contains('icao')){ const r=resolveIcao(t.value); if(r!==t.value.toUpperCase().trim()) t.value=r; }
     formRefresh(); }
   if(t.id==='f-file'&&t.files[0]){ syncDraft(); const pts=parseTrack(await t.files[0].text()); if(pts.length<2){ toast('Keine Trackpunkte in der Datei gefunden.'); return; } ui.draft.track=pts; render(false); toast(pts.length+' Trackpunkte importiert'); }
-  if(t.id==='f-photo'&&t.files.length){ syncDraft(); for(const f of t.files){ try{ ui.draft.photos.push(await resizeImg(f)); }catch(_){ toast('Bild konnte nicht gelesen werden.'); } } render(false); }
-  if(t.dataset&&t.dataset.ac&&t.files[0]){ try{ acOf(t.dataset.ac).photo=await resizeImg(t.files[0],1400); save(); render(false); }catch(_){ toast('Bild konnte nicht gelesen werden.'); } }
+  if(t.id==='f-photo'&&t.files.length){ syncDraft(); for(const f of t.files){ try{ { const im=await resizeImg(f); await putPhoto(im); ui.draft.photos.push(im); } }catch(_){ toast('Bild konnte nicht gelesen werden.'); } } render(false); }
+  if(t.dataset&&t.dataset.ac&&t.files[0]){ try{ { const im=await resizeImg(t.files[0],1400); await putPhoto(im); acOf(t.dataset.ac).photo=im; } save(); render(false); }catch(_){ toast('Bild konnte nicht gelesen werden.'); } }
 });
-render();
+try{ const r=S.onboarded&&localStorage.getItem(DKEY); if(r){ const d=JSON.parse(r); if(d&&d.date){ ui.draft=d; ui.draftInit='x'; ui.fx=new Set(); ui.view='form'; ui.hist=[{tab:'home',view:null,y:0}]; if(d.id){ ui.hist=[{tab:'flights',view:'detail',id:d.id,book:d.book,y:0}]; ui.tab='flights'; ui.book=d.book; } setTimeout(()=>toast('Dein angefangener Flug ist noch da'),300); } } }catch(e){}
+render(); photosReady=hydrate();
+// Zurueck-Taste und Wischgeste gehen in der App zurueck, statt sie zu verlassen
+if(window.top===window) try{ history.pushState({a:1},''); addEventListener('popstate',()=>{ const open=ui.picker||ui.wheel||ui.confirm||ui.ask||ui.plus||ui.sheet; let done=true;
+  if(document.querySelector('.vclose')) document.querySelector('.vclose').click(); else if(ui.story){ if(!ui.story.rec){ ui.story=null; render(false); } } else if(!S.onboarded&&ui.step>0){ ui.step--; render(); } else if(open) closeSheet(); else if(document.querySelector('.topbar [data-act="back"],.topbar [data-act="scan-back"],.topbar [data-act="scan-cancel"]')) document.querySelector('.topbar [data-act="back"],.topbar [data-act="scan-back"],.topbar [data-act="scan-cancel"]').click(); else if(S.onboarded&&ui.tab!=='home'){ ui.tab='home'; ui.view=null; render(); } else done=false;
+  if(done) history.pushState({a:1},''); else history.back(); }); }catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 
